@@ -1,0 +1,142 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{upgreek}
+\usepackage{dsfont}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 346} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 13.5 Laplace's Equation \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Given a Laplace problem with a pair of opposite homogeneous boundary conditions, set up and solve the PDE.
+
+\item Describe how the behavior of the solution to Laplace's equation matches physical reality.
+
+\item Use superposition to solve Laplace's equation with more than one nonhomogeneous boundary condition.
+
+\item Explain how initial and/or boundary conditions affect solutions to heat, wave, and Laplace's equation.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problem}
+
+Want: Today we investigate Laplace's equation. Mathematically represent the boundary condition given by fixing the temperature on one edge of the plate to $f \left( x \right)$ and $0$ on all other edges. Also, what about fixing the temperature on one edge of the plate to $g \left( x \right)$, insulating the adjacent edges, and $0$ on the remaining edge. \\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Laplace's Equation - Example 1}
+
+We will cover this section with a pair of examples.\\
+
+Given: $u_{xx} + u_{yy} = 0$, $0 < x < a$, $0 < y < b$
+
+$u \left( 0, y \right) = 0$, $u \left( a, y \right) = 0$, $0 < y < b$
+
+$u \left( x, 0 \right) = f \left( x \right)$, $u \left( x , b \right) = 0$, $0 < x < a$\\
+
+Want: Solve the PDE\\
+
+Solve:
+
+\pagebreak
+
+\section{Laplace's Equation - Example 2}
+
+Given: $u_{xx} + u_{yy} = 0$, $0 < x < a$, $0 < y < b$
+
+$u \left( 0, y \right) = 0$, $u \left( a, y \right) = g\left( y \right) $, $0 < y < b$
+
+$u_y \left( x, 0 \right) = 0$, $u_y \left( x , b \right) = 0$, $0 < x < a$\\
+
+Want: Solve the PDE\\
+
+Solve:
+
+\end{document}

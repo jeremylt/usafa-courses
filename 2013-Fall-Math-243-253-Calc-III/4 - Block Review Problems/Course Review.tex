@@ -1,0 +1,153 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 (5/5/12)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker (http://www.howtotex.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Course Review \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+\begin{enumerate}
+
+\item Find the maximum and minimum values of the function $f \left( x, y, z \right) = x ^ 2 + 2 y ^ 2 + 3 z ^ 2$ on the curve of intersection between the surfaces $x + y + z = 1$ and $x - y + 2 z = 2$.
+
+\item A wrench $30$ cm long lies along the positive $y$- axis and grips a bolt at the origin. A force is applied in the direction $\langle 0, 3, -4 \rangle$ at the end of the wrench. Find the magnitude of the force needed to supply $100$ Nm of torque to the bolt.
+
+\item Show that the distance between the parallel planes $a x + b y + c z + d_1 = 0$ and $a x + b y + c z + d_2 = 0$ is
+
+\begin{center}
+
+$D=\frac{\lvert d_1 - d_2 \rvert}{\sqrt{a^2 + b^2 + c^2}}$
+
+\end{center}
+
+\item Reverse the order of integration and evaluate the integral $\int ^ 8 _ 0 \int ^ 2 _ {\sqrt[3]{y}} e ^ {x ^ 4} dx dy$.
+
+\item Find the volume and centroid of the solid $E$ that lies above the cone $z = \sqrt{x ^ 2 + y ^ 2}$ and below the sphere $x ^ 2 + y ^ 2 + z ^ 2 = 1$.
+
+\item Challenge Problem for Motivated Students (Above Final Level): Find the positively oriented simple closed curve $C$ for which the value of the line integral $\oint _ C \left( y ^ 3 - y \right) dx - 2 x ^ 3 dy$ is a maximum.
+
+\item Let $C$ be the curve of intersection of the parabolic cylinder $x^2 = 2 y$ and the surface $3 z = x y$. Find the exact length of $C$ from the origin to the point $\left( 6, 18, 36 \right)$.
+
+\item Find the surface area of the portion of the paraboloid $f \left( x, y \right) = 9 - x ^ 2 - y ^ 2$ in the first octant.
+
+\item Challenge Problem for Motivated Students (Above Final Level): If $\vec{a}$, $\vec{b}$, and $\vec{c}$ are constant vectors and $\vec{r}$ is the position vector, $\vec{r} = \langle x, y, z \rangle$, and $E$ is given by the inequalities $0 \leq \vec{a} \cdot \vec{r} \leq \alpha$, $0 \leq \vec{b} \cdot \vec{r} \leq \beta$, and $0 \leq \vec{c} \cdot \vec{r} \leq \gamma$, show that $\int \int \int _ E \left( \vec{a} \cdot \vec{r} \right) \left( \vec{b} \cdot \vec{r} \right) \left( \vec{c} \cdot \vec{r} \right) dV = \frac{\left( \alpha \beta \gamma \right) ^ 2}{8 \lvert \vec{a} \cdot \left( \vec{b} \times \vec{c} \right) \rvert}$
+
+\item The length, $l$, width, $w$, and height, $h$, of a box change with time. At a certain instant the dimensions are $l = 1$ m and $w = h = 2$ m, and $l$ and $w$ are increasing at a rate of $2$ m/s while $h$ is decreasing at a rate of $3$ m/s. At that instant, find the rates at which the a) volume, b) surface area, and c) length of a diagonal are changing.
+
+\item Find the limit of $f \left( x, y, z \right) = \frac{x y + y z}{x ^ 2 + y ^ 2 + z ^ 2}$ as $\left( x, y, z \right)$ approaches $\left( 0, 0, 0 \right)$ or show that the limit does not exist.
+
+\item Find the mass and center of mass of the solid bounded by the parabolic cylinder $z = 1 - y ^ 2$ and the planes $x + z = 1$, $x = 0$, and $z = 0$, with the density function $\rho \left(x, y, z \right) = 4$.
+
+\item Find the linear approximation of the function $f = 1 - cos \left( \pi y \right) x y$ at $\left( 1, 1 \right)$ and use it to approximate $f \left( 1.02, 0.97 \right)$.
+
+\item Challenge Problem for Motivated Students (Above Final Level): Two surfaces are called orthogonal at a point of intersection if their normal lines are perpendicular at that point. Show that surfaces with equations $F \left( x, y, z \right) = 0$ and $G \left( x, y, z \right) = 0$ are orthogonal at a point $P$ where $\nabla F \neq \vec{0}$ and $\nabla G \neq \vec{0}$ if and only if $F_x G_x + F_y G_y + F_z G_z = 0$ at $P$. Use this result to show that the surfaces $z ^ 2 = x ^ 2 + y ^ 2$ and $x ^ 2 + y ^ 2 + z ^ 2 = r ^ 2$ are orthogonal at every point of intersection. Can you see why this is true without using calculus?
+
+\item Find the work done to move a particle in the vector field $\vec{F} = \langle y z e ^ {x z}, e ^ {x z}, x y e ^ {x z} \rangle$ along the straight line from $\left( 4, 4, 8 \right)$ to $\left( 9, 0, 1 \right)$.
+
+\item Describe the level surface given by $k = 0$ for the function $f \left( x, y, z \right) = \frac{x ^ 2}{4} - y ^ 2 - \frac{z}{3}$.
+
+\item Challenge Problem for Motivated Students (Above Final Level): Let $L_1$ be the line through the origin and the point $\left( 2, 0, -1 \right)$. Let $L_2$ be the line of intersection of the planes $\pi _1$ and $\pi _2$, where $\pi _1$ is the plane $x - y + 2 z + 1 = 0$ and $\pi _2$ is the plane through the points $\left( 3, 2, -1 \right)$, $\left( 0, 0, 1 \right)$, and $\left( 1, 2, 1 \right)$. Calculate the distance between $L_1$ and $L_2$.
+
+\item Suppose the trajectories of two particles are given by the vector functions
+
+\begin{center}
+
+$\vec{r_1} = \langle t^2, 7 t - 12, t^2 \rangle$  $\vec{r_2} = \langle 4 t, t^2, 5 t - 6 \rangle$
+
+\end{center}
+
+for $t \geq 0$. Do the particles collide?
+
+\item A thin metal plate, located in the $xy$ plane, has temperature $T \left( x, y \right)$ at the point $\left( x, y \right)$. The level curves of $T$ are called isothermals because at all points on such a curve the temperature is the same. Sketch some isothermals if the temperature function is given by $T \left( x, y \right) = \frac{100}{1 + x^2 + 2 y ^ 2}$.
+
+\item Evaluate $\oint _ C \vec{F} \cdot d \vec{r}$, where $\vec{F} = \langle e ^ {- x} + y ^ 2, e ^ {- y} + x ^ 2 \rangle$ and $C$ consists of the arc of the curve $y = cos \left( x \right)$ from $\left( - \frac{\pi}{2},0 \right)$ to $\left( \frac{\pi}{2}, 0 \right)$ and the line segment from $\left( \frac{\pi}{2}, 0 \right)$ to $\left( - \frac{\pi}{2},0 \right)$.
+
+\item A lamina occupies the region inside the circle $x ^ 2 + y ^ 2 = 2 y$ but outside the circle $x ^ 2 + y ^ 2 = 1$ with density inversely proportional to the distance from the origin. Find its moments about the $x$ and $y$ axes.
+
+\item Find the area of the region inside the cardioid $r = 1 + cos \left( \theta \right)$ and outside the circle $r = 3 cos \left( \theta \right)$.
+
+\item Calculate the flux of the vector field $\vec{F} = \langle x y e ^ z, x y ^ 2 z ^ 3, - y e ^ z \rangle$ across the surface of the box bounded by the coordinate planes and the three planes $x = 3$, $y = 2$, and $z = 1$.
+
+\item Challenge Problem for Motivated Students (Above Final Level): If $\lceil x \rceil$ is the value of $x$ rounded up to the nearest integer, calculate the integral $\int ^ 3 _ 1 \int ^ 5 _ 2 \lceil x + y \rceil dy dx$.
+
+\item Suppose that all sides of a quadrilateral are equal in length and opposite sides are parallel. Show that the diagonals are perpendicular.
+
+\item Challenge Problem for Motivated Students (Above Final Level): Calculate the flux of the curl of the vector field $\vec{F} = \langle x ^ 2 y, x y ^ 2, z \rangle$ across the surface of the portion of the hyperbolic paraboloid $f \left( x, y \right) = \frac{x ^ 2}{9} - \frac{y ^ 2}{16}$ inside the cylinder $x ^ 2 + y ^ 2 = 9$.
+
+\item The position function of a spaceship is
+
+\begin{center}
+
+$\vec{r} \left( t \right) = \left( 3 + t \right) \hat{\imath} + \left( 2 + ln \left( t \right) \right) \hat{\jmath} + \left( 7 - \frac{4}{t^2 + 1} \right) \hat{k}$
+
+\end{center}
+
+and the coordinates of a space station are $ \left( 6, 4, 9 \right)$. The captain wants the spaceship to coast into the space station. When should the engines be turned off?
+
+\item Calculate the mass of a wire stretched along the path $\vec{r} \left( t \right) = \langle t, t ^ 2, t ^ 2 \rangle$, $0 \leq t \leq 1$, with density given by the function $\rho \left( x, y, z \right) = x y z$.
+
+\end{enumerate}
+
+\end{document}

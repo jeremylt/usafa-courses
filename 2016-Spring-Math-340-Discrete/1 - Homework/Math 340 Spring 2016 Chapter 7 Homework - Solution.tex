@@ -1,0 +1,770 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Chapter 7 Homework \\ % The section title
+\textsc{Solution}\\ %add your name!!
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{Assignment Summary} % Note: This command starts a new section
+
+\subsection{References}
+
+Fill in detailed documentation here
+
+\vspace{-5mm}
+
+\subsection{Self Assessment}
+
+\begin{tabular}{l | l | l} % Note: This code starts a table with three left (l) justified columns separated by lines (|)
+
+Problem & Date Completed & Estimated Grade\\ % Fill in this table with your values
+
+\hline % Note: \hline... as in horizontal line
+
+7.1 \#8 & 31 Dec 2015 & A+ \\ % Note: & separates columns in the table
+
+\hline
+
+7.2 \#7 & & \\% Note: \\ begins a new paragraph, or a new line in a table
+
+\hline
+
+7.3 \#6 & & \\
+
+\hline
+
+7.6 \#16 & & \\
+
+\hline
+
+7.7 \#12 & & \\
+
+\hline
+
+1.5 \#5 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+2.2 \#13 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+3.2 \#10 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+4.5 \#8 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+5.3 \#15 & \multicolumn{1}{c|}{---} &
+
+\end{tabular} % Note: This finished the table
+
+\vspace{-4mm}
+
+\subsection{Instructor Assessment}
+
+\begin{tabular} {l | l | l | l} % I fill this part in
+
+Completion & Timeliness & Selected Problem & Review Problem\\
+
+\hline
+
+ & & &\\
+ 
+ & & &
+
+\end{tabular}\\
+
+\begin{tabular} {l l}
+
+A+ & Perfect\\
+
+A & Exemplary: Few minor errors\\
+
+B & Above Average: Multiple minor errors\\
+
+C & Average: Understand key idea(s)\\
+
+D & Deficient: Misunderstanding key idea(s)\\
+
+F & Failing: Significant progress, no understanding\\
+
+F- & Failing: Some progress on problem\\
+
+0 & Failing: No progress on problem
+
+\end{tabular}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Problems
+%----------------------------------------------------------------------------------------
+
+\section{Problem 7.1 \#8}
+\horrule{0.5pt} \\
+
+Problem: Each of the graphs in Figure 7-21 in the text is not Eulerian. In each case, add the fewest edges possible to create a graph that is Eulerian.\\
+
+Solution:
+
+\begin{enumerate}
+
+\item Graph (a): add $\lbrace 2, 8 \rbrace, \lbrace 3, 7 \rbrace, \lbrace 4, 6 \rbrace$
+
+\item Graph (b): add $\lbrace 1, 2 \rbrace, \lbrace 3, 4 \rbrace, \lbrace 7, 8 \rbrace, \lbrace 9, 10 \rbrace$
+
+\item Graph (c): add $\lbrace 1, 6 \rbrace, \lbrace 2, 7 \rbrace, \lbrace 3, 8 \rbrace, \lbrace 4, 9 \rbrace, \lbrace 5, 10 \rbrace$
+
+\item Graph (d): add $\lbrace 2, 9 \rbrace$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 7.2 \#7}
+\horrule{0.5pt} \\
+
+Problem: Use the pigeonhole principle to prove that every simple graph with at least two vertices must have two vertices with the same degree. (Hint: First explain why a simple graph with $n$ vertices cannot have both a vertex of degree $0$ and a vertex of degree $n - 1$.)\\
+
+Solution: Every simple graph with at least two vertices must have two vertices with the same degree. We will prove this directly.\\
+
+Let $n$ be the number of vertices in a graph. First, notice that a simple graph with both a vertex of degree $0$ and a vertex of degree $n - 1$. If a simple graph has a vertex of degree $n - 1$, then each other vertex has degree at least $1$. Similarly, if a simple graph has a vertex of degree $0$, then each other vertex has degree at most $n - 2$.\\
+
+Thus, each simple graph can have at most $n - 1$ different values for the degrees of its vertices. We have $n$ vertices and $n - 1$ different values for the degrees of these verticies, so by the pigeonhole principle, every simple graph with at least two vertices must have two vertices with the same degree. $\blacksquare$
+
+\newpage
+
+\section{Problem 7.3 \#6}
+\horrule{0.5pt} \\
+
+Problem: Give two examples of a simple, connected graph with eight nodes, each node having degree $4$, that are not isomorphic to each other (and explain why your graphs are not isomorphic). (Hint: Make one graph planar and the other nonplanar.)\\
+
+Solution:\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {1};
+  \node[main node] (2) [right of=1] {2};
+  \node[main node] (3) [below of=1] {3};
+  \node[main node] (4) [right of=3] {4};
+  \node[main node] (5) [below of=3] {5};
+  \node[main node] (6) [right of=5] {6};
+  \node[main node] (7) [below of=5] {7};
+  \node[main node] (8) [right of=7] {8};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    	  edge (4)
+    	  edge (6)
+    	  edge (8)
+    (3) edge (2)
+    	  edge (4)
+    	  edge (6)
+    	  edge (8)
+    (5) edge (2)
+    	  edge (4)
+    	  edge (6)
+    	  edge (8)
+    (7) edge (2)
+    	  edge (4)
+    	  edge (6)
+    	  edge (8);
+\end{tikzpicture} \hspace{10mm} \begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {a};
+  \node[main node] (2) [right of=1] {b};
+  \node[main node] (3) [below of=1] {c};
+  \node[main node] (4) [right of=3] {d};
+  \node[main node] (5) [below of=3] {e};
+  \node[main node] (6) [right of=5] {f};
+  \node[main node] (7) [below of=5] {g};
+  \node[main node] (8) [right of=7] {h};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    	  edge (3)
+    	  edge (4)
+    	  edge [bend right] (7)
+    (2) edge (4)
+        edge [bend left] (8)
+    (3) edge (1)
+    	  edge (4)
+    	  edge (5)
+    	  edge (6)
+    (4) edge (6)
+    (5) edge (3)
+    	  edge (6)
+    	  edge (7)
+    	  edge (8)
+    (6) edge (8)
+    (7) edge (2)
+    	  edge (5)
+    	  edge (8);
+\end{tikzpicture}
+
+\newpage
+
+\section{Problem 7.6 \#16}
+\horrule{0.5pt} \\
+
+Problem: A binary tree of height $h$ is called a complete binary tree if it is either empty, or it has two complete subtrees both of height $h - 1$. (In the picture, all the levels from level $1$ to level $h$ have as many nodes as they can hold.) Prove by induction on $n \geq 0$ that a complete binary tree with height $n$ has $2^n - 1$ total nodes.\\
+
+Solution: A complete binary tree with height $n$ has $2^n - 1$ total nodes. We will prove this by induction.\\
+
+First the base case. A complete binary tree of height $0$ has $0 = 2^0 - 1$ nodes. Thus, the property holds for the base case.\\
+
+Now the induction. We assume that a complete binary tree of height $n - 1$ has $2^{n - 1} - 1$ total nodes for some $n \geq 1$. Consider a complete binary tree of height $n$. This tree has two complete subtrees both of height $n - 1$. Thus, there are $2 \left( 2^{n - 1} - 1 \right) + 1 = 2^n - 1$ total nodes in a complete binary tree of height $n$. The inductive case holds.\\
+
+The property holds for the base case and the inductive case. Therefore, by the principle of mathematical induction, a complete binary tree with height $n$ has $2^n - 1$ total nodes. $\blacksquare$
+
+\newpage
+
+\section{Problem 7.7 \#12}
+\horrule{0.5pt} \\
+
+Problem: Notice that the result of the vertex-greedy algorithm depends on the starting vertex. One way to counteract this is to run the vertex- greedy algorithm starting at each vertex, and taking as our approximate solution the cheapest Hamiltonian cycle out of all those runs. (This multiplies our efforts by the number of vertices in the graph, but this increase is noting compared to the increase in the brute force method of attack.) Try this new version on the graph shown in Figure 7-127 in the book.\\
+
+Solution:
+
+\begin{enumerate}
+
+\item Vertex $a$ - $a, e, b, d, c, f, a$ $1 + 4 + 6 + 8 + 13 + 12 = 44$
+
+\item Vertex $b$ - $b, a, e, d, c, f, b$ $3 + 1 + 5 + 8 + 13 + 12 = 42$
+
+\item Vertex $c$ - $c, e, b, a, d, f, c$ $7 + 4 + 1 + 2 + 15 + 13 = 42$
+
+\item Vertex $d$ - $d, a, e, b, c, f, d$ $2 + 1 + 4 + 9 + 13 + 15 = 44$
+
+\item Vertex $e$ - $e, a, d, b, c, f, e$ $1 + 2 + 6 + 9 + 13 + 11 = 42$
+
+\item Vertex $f$ - $f, e, a, d, b, c, f$ $11 + 1 + 2 + 6 + 9 + 13 = 42$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 1.5 \#5}
+\horrule{0.5pt} \\
+
+Problem: Use truth tables to check if each of the given pairs of symbolic logic statements are equivalent.
+
+\begin{enumerate}
+
+\item $p \rightarrow q$ and $q \rightarrow p$
+
+\item $\neg p \rightarrow \neg q$ and $q \rightarrow p$
+
+\item $p \wedge \left( p \rightarrow q \right)$ and $p \wedge q$
+
+\item $\left( p \vee q \right) \rightarrow r$ and $\left( p \rightarrow r \right) \vee \left( q \rightarrow r \right)$
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item $p \rightarrow q$ and $q \rightarrow p$
+
+\begin{tabular}{c c|c c}
+
+$p$ & $q$ & $p \rightarrow q$ & $q \rightarrow p$\\
+
+\hline
+
+T & T & T & T\\
+
+T & F & F & T\\
+
+F & T & T & F\\
+
+F & F & T & T
+
+\end{tabular}
+
+Not equivalent
+
+\item $\neg p \rightarrow \neg q$ and $q \rightarrow p$
+
+\begin{tabular}{c c|c c}
+
+$p$ & $q$ & $\neg p \rightarrow \neg q$ & $q \rightarrow p$\\
+
+\hline
+
+T & T & T & T\\
+
+T & F & T & T\\
+
+F & T & F & F\\
+
+F & F & T & T
+
+\end{tabular}
+
+Equivalent
+
+\item $p \wedge \left( p \rightarrow q \right)$ and $p \wedge q$
+
+\begin{tabular}{c c|c c}
+
+$p$ & $q$ & $p \wedge \left( p \rightarrow q \right)$ & $p \wedge q$\\
+
+\hline
+
+T & T & T & T\\
+
+T & F & F & F\\
+
+F & T & F & F\\
+
+F & F & F & F
+
+\end{tabular}
+
+Equivalent
+
+\item $\left( p \vee q \right) \rightarrow r$ and $\left( p \rightarrow r \right) \vee \left( q \rightarrow r \right)$
+
+\begin{tabular}{c c c|c c}
+
+$p$ & $q$ & $r$ & $\left( p \vee q \right) \rightarrow r$ & $\left( p \rightarrow r \right) \vee \left( q \rightarrow r \right)$\\
+
+\hline
+
+T & T & T & T & T\\
+
+T & T & F & F & F\\
+
+T & F & T & T & T\\
+
+T & F & F & F & F\\
+
+F & T & T & T & T\\
+
+F & T & F & F & F\\
+
+F & F & T & T & T\\
+
+F & F & F & T & T
+
+\end{tabular}
+
+Equivalent
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 2.2 \#13}
+\horrule{0.5pt} \\
+
+Problem: Suppose that the sequence $a_n$ is defined by the recurrence relation $a_n = a_{n - 1} + 2 n$.
+
+\begin{enumerate}
+
+\item Prove that if $a_{n - 1}$ is even, then so is $a_n$.
+
+\item Write out the first five terms of this sequence with the additional assumption that $a_1 = 10$. Is the statement you proved in (1) true for this sequence?
+
+\item Write out the first five terms of this sequence with the additional assumption that $a_1 = 7$. Is the statement you proved in (1) true for this sequence?
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item If $a_{n - 1}$ is even, then so is $a_n$. We will prove this directly. We assume that $a_{n - 1}$ is even. Thus, $a_{n - 1} = 2 k$, where $k \in \mathbb{Z}$, by the definition of even. Substituting, $a_n = 2 k + 2 n = 2 \left( k + n \right)$. We know $j = k + n$ is an integer, by closure. Thus, $a_n = 2 j$ is even. If $a_{n - 1}$ is even, then so is $a_n$.  $\blacksquare$
+
+\item $10, 14, 34, 76, 162, \dots$ The statement is true for this sequence as the hypothesis and conclusion are both true.
+
+\item $7, 18, 42, 92, 194 \dots$ The statement is also true for this sequence as the hypothesis is false.
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 3.2 \#10}
+\horrule{0.5pt} \\
+
+Problem: Each  of these statements is false. Find a new, specific counterexample for each.
+
+\begin{enumerate}
+
+\item For all sets $A, B,$ and $C$, $A \times \left( B \cup C \right) = \left( A \times B \right) \cap \left( A \times C \right)$.
+
+\item For all sets $A$ and $B$, $A \times \left( B - A \right) = A \times B$.
+
+\item For all sets $A$ and $B$, $\mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) = \mathcal{P} \left( A \cup B \right)$.
+
+\item For all sets $A$ and $B$, if $A - B = \lbrace \rbrace$, then $A = B$.
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item For all sets $A$, $B$, and $C$, $A \times \left( B \cup C \right) = \left( A \times B \right) \cap \left( A \times C \right)$.
+
+$A = \lbrace 0 \rbrace$
+
+$B = \lbrace 1 \rbrace$
+
+$C = \lbrace 2 \rbrace$
+
+$A \times \left( B \cup C \right) = \lbrace \left( 0, 1 \right), \left( 0, 2 \right) \rbrace$
+
+$\left( A \times B \right) \cap \left( A \times C \right) = \lbrace \rbrace$
+
+\item For all sets $A$ and $B$, $A \times \left( B - A \right) = A \times B$.
+
+$A = \lbrace 1 \rbrace, B = \lbrace 0, 1 \rbrace$
+
+$A \times \left( B - A \right) = \lbrace \left( 0, 1 \right) \rbrace$
+
+$A \times B = \lbrace \left( 0, 0 \right), \left( 0, 1 \right) \rbrace$
+
+\item For all sets $A$ and $B$, $\mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) = \mathcal{P} \left( A \cup B \right)$.
+
+$A = \lbrace 0 \rbrace$
+
+$B = \lbrace 1 \rbrace$
+
+$\mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) = \lbrace \lbrace \rbrace, \lbrace 0 \rbrace, \lbrace 1 \rbrace \rbrace$
+
+$\mathcal{P} \left( A \cup B \right) = \lbrace \lbrace \rbrace, \lbrace 0 \rbrace, \lbrace 1 \rbrace, \lbrace 0, 1 \rbrace$
+
+\item For all sets $A$ and $B$, if $A - B = \lbrace \rbrace$, then $A = B$.
+
+$A = \lbrace \rbrace$
+
+$B = \lbrace 1 \rbrace$
+
+$A - B = \lbrace \rbrace$, but $A \not= B$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 4.5 \#8}
+\horrule{0.5pt} \\
+
+Problem: Let $S = \lbrace 1, 2, 3 \rbrace$. For each of the following relations on $\mathcal{P} \left( S \right)$, draw the arrow diagram and decide if the relation is reflexive, symmetric, or transitive. If it is all three (i.e., an equivalence relation), give the corresponding partition of $\mathcal{P} \left( S \right)$.
+
+\begin{enumerate}
+
+\item $R_1 = \lbrace \left( A, B \right) \in \mathcal{P} \left( S \right) \times \mathcal{P} \left( S \right) \vert A \subseteq B \rbrace$
+
+\item $R_2 = \lbrace \left( A, B \right) \in \mathcal{P} \left( S \right) \times \mathcal{P} \left( S \right) \vert A \subset B \rbrace$
+
+\item $R_3 = \lbrace \left( A, B \right) \in \mathcal{P} \left( S \right) \times \mathcal{P} \left( S \right) \vert A \cap B = \lbrace \rbrace \rbrace$
+
+\item $R_4 = \lbrace \left( A, B \right) \in \mathcal{P} \left( S \right) \times \mathcal{P} \left( S \right) \vert A \cap B \neq \lbrace \rbrace \rbrace$
+
+\item $R_5 = \lbrace \left( A, B \right) \in \mathcal{P} \left( S \right) \times \mathcal{P} \left( S \right) \vert n \left( A \right) = n \left( B \right) \rbrace$
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (0) {$\lbrace \rbrace$};
+  \node[main node] (2) [above of=0] {$\lbrace 2 \rbrace$};
+  \node[main node] (1) [left of=2] {$\lbrace 1 \rbrace$};
+  \node[main node] (3) [right of=2] {$\lbrace 3 \rbrace$};
+  \node[main node] (12) [above of=1] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (13) [above of=2] {$\lbrace 1, 3 \rbrace$};
+  \node[main node] (23) [above of=3] {$\lbrace 2, 3 \rbrace$};
+  \node[main node] (123) [above of=13] {$\lbrace 1, 2, 3 \rbrace$};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (0) edge [loop below] (0)
+        edge (1)
+        edge (2)
+        edge (3)
+        edge (12)
+        edge [bend right] (13)
+        edge (23)
+        edge [bend left] (123)
+	 (1) edge [loop left] (1)
+	     edge (12)
+	     edge (13)
+	     edge (123)
+    (2) edge [loop below] (2)
+        edge (12)
+        edge (23)
+        edge [bend right] (123)
+    (3) edge [loop right] (3)
+        edge (13)
+        edge (23)
+        edge (123)
+    (12) edge [loop left] (12)
+         edge (123)
+    (13) edge [loop below] (13)
+         edge (123)
+    (23) edge [loop right] (23)
+         edge (123)
+    (123) edge [loop above] (123);
+\end{tikzpicture}
+
+Reflexive and Transitive
+
+\item \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (0) {$\lbrace \rbrace$};
+  \node[main node] (2) [above of=0] {$\lbrace 2 \rbrace$};
+  \node[main node] (1) [left of=2] {$\lbrace 1 \rbrace$};
+  \node[main node] (3) [right of=2] {$\lbrace 3 \rbrace$};
+  \node[main node] (12) [above of=1] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (13) [above of=2] {$\lbrace 1, 3 \rbrace$};
+  \node[main node] (23) [above of=3] {$\lbrace 2, 3 \rbrace$};
+  \node[main node] (123) [above of=13] {$\lbrace 1, 2, 3 \rbrace$};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (0) edge (1)
+        edge (2)
+        edge (3)
+        edge (12)
+        edge [bend right] (13)
+        edge (23)
+        edge [bend left] (123)
+	 (1) edge (12)
+	     edge (13)
+	     edge (123)
+    (2) edge (12)
+        edge (23)
+        edge [bend right] (123)
+    (3) edge (13)
+        edge (23)
+        edge (123)
+    (12) edge (123)
+    (13) edge (123)
+    (23) edge (123);
+\end{tikzpicture}
+
+Transitive\item \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (0) {$\lbrace \rbrace$};
+  \node[main node] (2) [above of=0] {$\lbrace 2 \rbrace$};
+  \node[main node] (1) [left of=2] {$\lbrace 1 \rbrace$};
+  \node[main node] (3) [right of=2] {$\lbrace 3 \rbrace$};
+  \node[main node] (12) [above of=1] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (13) [above of=2] {$\lbrace 1, 3 \rbrace$};
+  \node[main node] (23) [above of=3] {$\lbrace 2, 3 \rbrace$};
+  \node[main node] (123) [above of=13] {$\lbrace 1, 2, 3 \rbrace$};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (0) edge [loop below] (0)
+        edge (1)
+        edge (2)
+        edge (3)
+        edge (12)
+        edge [bend right] (13)
+        edge (23)
+        edge [bend left] (123)
+	 (1) edge (0)
+	     edge (23)
+    (2) edge (0)
+        edge (13)
+    (3) edge (0)
+        edge (12)
+    (12) edge (0)
+         edge (3)
+    (13) edge [bend left] (0)
+         edge (2)
+    (23) edge (0)
+         edge (1)
+    (123) edge [bend right] (0);
+\end{tikzpicture}
+
+Symmetric\item \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (0) {$\lbrace \rbrace$};
+  \node[main node] (2) [above of=0] {$\lbrace 2 \rbrace$};
+  \node[main node] (1) [left of=2] {$\lbrace 1 \rbrace$};
+  \node[main node] (3) [right of=2] {$\lbrace 3 \rbrace$};
+  \node[main node] (12) [above of=1] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (13) [above of=2] {$\lbrace 1, 3 \rbrace$};
+  \node[main node] (23) [above of=3] {$\lbrace 2, 3 \rbrace$};
+  \node[main node] (123) [above of=13] {$\lbrace 1, 2, 3 \rbrace$};
+
+  \path[every node/.style={font=\sffamily\small}]
+	 (1) edge [loop left] (1)
+	     edge (12)
+	     edge (13)
+	     edge (123)
+    (2) edge [loop below] (2)
+        edge (12)
+        edge (23)
+        edge [bend right] (123)
+    (3) edge [loop right] (3)
+        edge (13)
+        edge (23)
+        edge (123)
+    (12) edge (1)
+         edge (2)
+         edge [loop left] (12)
+         edge (123)
+    (13) edge (1)
+         edge (3)
+         edge [loop below] (13)
+         edge (123)
+    (23) edge (2)
+         edge (3)
+         edge [loop right] (23)
+         edge (123)
+    (123) edge (1)
+          edge [bend left] (2)
+          edge (3)
+          edge (12)
+          edge (13)
+          edge (23)
+          edge [loop above] (123);
+\end{tikzpicture}
+
+Symmetric and Transitive\item \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (0) {$\lbrace \rbrace$};
+  \node[main node] (2) [above of=0] {$\lbrace 2 \rbrace$};
+  \node[main node] (1) [left of=2] {$\lbrace 1 \rbrace$};
+  \node[main node] (3) [right of=2] {$\lbrace 3 \rbrace$};
+  \node[main node] (12) [above of=1] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (13) [above of=2] {$\lbrace 1, 3 \rbrace$};
+  \node[main node] (23) [above of=3] {$\lbrace 2, 3 \rbrace$};
+  \node[main node] (123) [above of=13] {$\lbrace 1, 2, 3 \rbrace$};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (0) edge [loop below] (0)
+	 (1) edge [loop left] (1)
+	     edge (2)
+	     edge [bend left] (3)
+    (2) edge (1)
+        edge [loop below] (2)
+        edge (3)
+    (3) edge [bend right] (1)
+        edge (2)
+        edge [loop right] (3)
+    (12) edge [loop left] (12)
+         edge (13)
+         edge [bend left] (23)
+    (13) edge (12)
+         edge [loop below] (13)
+         edge (23)
+    (23) edge [bend right] (12)
+         edge (13)
+         edge [loop right] (23)
+    (123) edge [loop above] (123);
+\end{tikzpicture}
+
+Reflexive, Symmetric, and Transitive
+
+$P = \lbrace \lbrace \lbrace \rbrace \rbrace, \lbrace \lbrace 1 \rbrace, \lbrace 2 \rbrace, \lbrace 3 \rbrace \rbrace, \lbrace \lbrace 1, 2 \rbrace, \lbrace 1, 3 \rbrace, \lbrace 2, 3 \rbrace \rbrace, \lbrace \lbrace 1, 2, 3 \rbrace \rbrace \rbrace$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 5.3 \#15}
+\horrule{0.5pt} \\
+
+Problem: The $9$ men and $12$ women in the Math Club need to form a fundraising committee.
+
+\begin{enumerate}
+
+\item How many possible committees of four people can be formed?
+
+\item How many of these four-person committees have the same number of women as men?
+
+\item How many four-person committees have more women than men?
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item $C \left( 21, 4 \right)$
+
+\item $C \left( 9, 2 \right) \cdot C \left( 12, 2 \right)$
+
+\item $C \left( 9, 0 \right) \cdot C \left( 12, 4 \right) + C \left( 9, 1 \right) \cdot C \left( 12, 3 \right)$
+
+\end{enumerate}
+
+\end{document}

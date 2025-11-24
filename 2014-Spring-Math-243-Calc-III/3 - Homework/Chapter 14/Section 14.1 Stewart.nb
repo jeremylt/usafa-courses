@@ -1,0 +1,131 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[      4557,        121]
+NotebookOptionsPosition[      4268,        107]
+NotebookOutlinePosition[      4610,        122]
+CellTagsIndexPosition[      4567,        119]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "75.", " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Animate", "[", 
+   RowBox[{
+    RowBox[{"ContourPlot3D", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Exp", "[", 
+         RowBox[{
+          RowBox[{"c", " ", 
+           RowBox[{"x", "^", "2"}]}], " ", "+", 
+          RowBox[{"y", "^", "2"}]}], "]"}], "\[Equal]", "z"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", 
+        RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"z", ",", "0", ",", "10"}], "}"}]}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"c", ",", 
+      RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.5683231586444826`*^9, 3.56832332584699*^9}}],
+
+Cell[BoxData[{
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`c$$ = -1., Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{
+      Hold[$CellContext`c$$], -1, 1}}, Typeset`size$$ = {360., {200., 205.}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`c$959$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`c$$ = -1}, 
+      "ControllerVariables" :> {
+        Hold[$CellContext`c$$, $CellContext`c$959$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      ContourPlot3D[{
+        Exp[$CellContext`c$$ $CellContext`x^2 + $CellContext`y^2] == \
+$CellContext`z}, {$CellContext`x, -5, 5}, {$CellContext`y, -5, 
+         5}, {$CellContext`z, 0, 10}], 
+      "Specifications" :> {{$CellContext`c$$, -1, 1, 
+         AppearanceElements -> {
+          "ProgressSlider", "PlayPauseButton", "FasterSlowerButtons", 
+           "DirectionButton"}}}, 
+      "Options" :> {
+       ControlType -> Animator, AppearanceElements -> None, DefaultBaseStyle -> 
+        "Animate", DefaultLabelStyle -> "AnimateLabel", SynchronousUpdating -> 
+        True, ShrinkingDelay -> 10.}, "DefaultOptions" :> {}],
+     ImageSizeCache->{409., {238., 243.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Animate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"When", " ", "c", " ", "is", " ", "negative"}], ",", " ", 
+    RowBox[{
+    "horizontal", " ", "traces", " ", "of", " ", "the", " ", "graph", " ", 
+     "looks", " ", "like", " ", "a", " ", "hyperbolas", "\[IndentingNewLine]",
+      "When", " ", "c", " ", "is", " ", "zero"}], ",", " ", 
+    RowBox[{
+    "the", " ", "graph", " ", "looks", " ", "like", " ", "a", " ", "trough", 
+     " ", "running", " ", "along", " ", "the", " ", "x", " ", "axis", 
+     "\[IndentingNewLine]", "When", " ", "c", " ", "is", " ", "positive"}], 
+    ",", " ", 
+    RowBox[{
+    "the", " ", "graph", " ", "looks", " ", "more", " ", "like", " ", "an", 
+     " ", "elliptic", " ", "paraboloid"}]}], " ", "*)"}]}]}], "Input",
+ CellChangeTimes->{{3.568323375281489*^9, 3.5683234976587815`*^9}, {
+  3.568323532695396*^9, 3.568323575220996*^9}}]
+},
+WindowSize->{1264, 705},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 871, 25, 52, "Input"],
+Cell[1431, 47, 2833, 58, 572, InheritFromParent]
+}
+]
+*)
+
+(* End of internal cache information *)
+

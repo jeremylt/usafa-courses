@@ -1,0 +1,183 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 16.3 The Fundamental Theorem for Line Integrals \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Determine when an integral can be solved using FTLI and solve integrals using FTLI when appropriate.
+
+\item Articulate that path independence applies to line integrals in conservative vector fields.
+
+\item Calculate potential functions from conservative vector fields and use them to solve work integral using FTLI.
+
+\item Explain why FTLI implies that a line integral of a conservative vector field over a closed loop equals zero.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Write and compare the general equations for a line integral in a scalar field and in a vector field.\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Fundamental Theorem of Line Integrals}
+
+\subsection{Potential Functions}
+
+A conservative vector field is a vector field that:\\
+
+Note: A conservative vector field is also known as a gradient field:\\
+
+If a vector field is conservative, we should be able to find the associated scalar function, or potential function.\\
+
+Given the conservative vector field $\vec{F} = \langle - y sin \left( x y \right) + 5 e ^ {5 x + z}, - x sin \left( x y \right), e ^ {5 x + z} \rangle$, find the potential function.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+\subsection{Test for Conservative Vector Field}
+
+Given a vector field $\vec{F}$, if $curl \left( \vec{F} \right) =  \vec{0}$, then $\vec{F}$ is conservative.
+
+\subsection{The Fundamental Theorem of Line Integrals}
+
+If $\vec{F}$ is a conservative vector field with the potential function $f$, then $\int _ C \vec{F} \cdot \hat{T} ds =$\\
+
+Given $\vec{F} = \langle sin \left( y \right) + y e ^ x, x cos \left( y \right) + e ^ x \rangle$, find $\int _ C \vec{F} \cdot d \vec{r}$, where $\vec{r} \left( t \right) = \langle e ^ t sin \left( t \right), e ^ t cos \left( t \right) \rangle$, $0 \leq t \leq 2 \pi$.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+If $\vec{F} = \langle - y, x \rangle$, then find $\int _ C \vec{F} \cdot d \vec{r}$ where $C$ is the top half of a circle radius $5$ centered at the origin.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+Calculate $\int _ C x y ds$ along the straight line from the origin to $\left( 1, 3, 9 \right)$.
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+\end{document}

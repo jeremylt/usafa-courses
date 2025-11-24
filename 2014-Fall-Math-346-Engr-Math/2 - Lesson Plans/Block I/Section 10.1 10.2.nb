@@ -1,0 +1,771 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     25510,        762]
+NotebookOptionsPosition[     24262,        718]
+NotebookOutlinePosition[     24638,        734]
+CellTagsIndexPosition[     24595,        731]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Section 10.1/10.2", "Title",
+ CellChangeTimes->{{3.629646533007617*^9, 3.629646544396055*^9}}],
+
+Cell[CellGroupData[{
+
+Cell["Warm Up Problem", "Chapter",
+ CellChangeTimes->{{3.6296465470013556`*^9, 3.629646555066866*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"Given", ":", " ", 
+    RowBox[{"X", "'"}]}], "=", 
+   RowBox[{
+    RowBox[{"(", GridBox[{
+       {
+        RowBox[{"-", "1"}], 
+        RowBox[{"-", "1"}], "3"},
+       {"1", "1", 
+        RowBox[{"-", "1"}]},
+       {
+        RowBox[{"-", "1"}], 
+        RowBox[{"-", "1"}], "3"}
+      }], ")"}], "X"}]}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Want", ":", " ", 
+  RowBox[{"General", " ", "solution"}]}]}], "Text",
+ CellChangeTimes->{{3.629646562898367*^9, 3.6296466186085105`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Set", " ", "Up"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+   RowBox[{"A", "=", 
+    RowBox[{"(", GridBox[{
+       {
+        RowBox[{"-", "1"}], 
+        RowBox[{"-", "1"}], "3"},
+       {"1", "1", 
+        RowBox[{"-", "1"}]},
+       {
+        RowBox[{"-", "1"}], 
+        RowBox[{"-", "1"}], "3"}
+      }], ")"}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Eigenvalues", "/", "Eigenvectors"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"sol", "=", 
+    RowBox[{"Eigensystem", "[", "A", "]"}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"General", " ", "Solution"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", "\"\<X=\>\"", "]"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"X", "[", "t_", "]"}], "=", 
+    RowBox[{
+     RowBox[{"c1", " ", 
+      RowBox[{"sol", "[", 
+       RowBox[{"[", 
+        RowBox[{"2", ",", "1"}], "]"}], "]"}], 
+      RowBox[{"E", "^", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"sol", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", "1"}], "]"}], "]"}], "t"}], ")"}]}]}], "+", 
+     RowBox[{"c2", " ", 
+      RowBox[{"sol", "[", 
+       RowBox[{"[", 
+        RowBox[{"2", ",", "2"}], "]"}], "]"}], 
+      RowBox[{"E", "^", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"sol", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", "2"}], "]"}], "]"}], "t"}], ")"}]}]}], "+", 
+     RowBox[{"c3", " ", 
+      RowBox[{"sol", "[", 
+       RowBox[{"[", 
+        RowBox[{"2", ",", "3"}], "]"}], "]"}], 
+      RowBox[{"E", "^", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"sol", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", "3"}], "]"}], "]"}], "t"}], ")"}]}]}]}]}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{3.629646621167009*^9, 3.6296466890944223`*^9}, {
+   3.6296467279975543`*^9, 3.6296467382636175`*^9}, {3.6296467967635183`*^9, 
+   3.629646852989996*^9}, {3.6296468848687963`*^9, 3.629646903251596*^9}, {
+   3.629647320272464*^9, 3.629647323454884*^9}, 3.6296473592535143`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "1"}], ",", 
+     RowBox[{"-", "1"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "1", ",", 
+     RowBox[{"-", "1"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "1"}], ",", 
+     RowBox[{"-", "1"}], ",", "3"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.629646872575996*^9, 3.629646904062796*^9, 
+  3.6296473601583204`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"2", ",", "1", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "1", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "1"}], ",", "1", ",", "0"}], "}"}]}], "}"}]}], 
+  "}"}]], "Output",
+ CellChangeTimes->{3.629646872575996*^9, 3.629646904062796*^9, 
+  3.6296473601739206`*^9}],
+
+Cell[BoxData["\<\"X=\"\>"], "Print",
+ CellChangeTimes->{3.629646904078396*^9, 3.6296473601739206`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", "c3"}], "+", 
+    RowBox[{"c2", " ", 
+     SuperscriptBox["\[ExponentialE]", "t"]}], "+", 
+    RowBox[{"c1", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]]}]}], ",", 
+   RowBox[{"c3", "+", 
+    RowBox[{"c2", " ", 
+     SuperscriptBox["\[ExponentialE]", "t"]}]}], ",", 
+   RowBox[{
+    RowBox[{"c2", " ", 
+     SuperscriptBox["\[ExponentialE]", "t"]}], "+", 
+    RowBox[{"c1", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]]}]}]}], "}"}]], "Output",
+ CellChangeTimes->{3.629646872575996*^9, 3.629646904062796*^9, 
+  3.6296473601739206`*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example 1", "Chapter",
+ CellChangeTimes->{{3.6296465470013556`*^9, 3.629646555066866*^9}, {
+  3.629647021184396*^9, 3.629647022276396*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"Given", ":", " ", 
+    RowBox[{"X", "'"}]}], "=", 
+   RowBox[{
+    RowBox[{"(", GridBox[{
+       {"5", 
+        RowBox[{"-", "4"}], "0", "0", "0"},
+       {"1", "0", "2", "0", "0"},
+       {"0", "2", "5", "0", "0"},
+       {"0", "0", "0", "3", 
+        RowBox[{"-", "13"}]},
+       {"0", "0", "0", "5", "1"}
+      }], ")"}], "X"}]}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Want", ":", " ", 
+  RowBox[{"General", " ", "solution"}]}]}], "Text",
+ CellChangeTimes->{{3.629646562898367*^9, 3.6296466186085105`*^9}, {
+  3.629646947079996*^9, 3.629646984575796*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Set", " ", "Up"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+   RowBox[{"A", "=", 
+    RowBox[{"(", GridBox[{
+       {"5", 
+        RowBox[{"-", "4"}], "0", "0", "0"},
+       {"1", "0", "2", "0", "0"},
+       {"0", "2", "5", "0", "0"},
+       {"0", "0", "0", "3", 
+        RowBox[{"-", "13"}]},
+       {"0", "0", "0", "5", "1"}
+      }], ")"}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Eigenvalues", "/", "Eigenvectors"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"sol", "=", 
+    RowBox[{"Eigensystem", "[", "A", "]"}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Real", " ", "Solution"}], ",", " ", 
+     RowBox[{"eigenvalue", " ", "not", " ", "repeated"}]}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Xreal1", "[", "t_", "]"}], "=", 
+    RowBox[{"c1", " ", 
+     RowBox[{"sol", "[", 
+      RowBox[{"[", 
+       RowBox[{"2", ",", "5"}], "]"}], "]"}], 
+     RowBox[{"E", "^", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"sol", "[", 
+         RowBox[{"[", 
+          RowBox[{"1", ",", "5"}], "]"}], "]"}], "t"}], ")"}]}]}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Real", " ", "Solution"}], ",", " ", 
+     RowBox[{"repeated", " ", "eigenvalue"}]}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"psol", "=", 
+    RowBox[{"Solve", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"A", "-", 
+          RowBox[{
+           RowBox[{"sol", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "3"}], "]"}], "]"}], 
+           RowBox[{"IdentityMatrix", "[", "5", "]"}]}]}], ")"}], ".", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", "b", ",", "c", ",", "d", ",", "e"}], "}"}]}], 
+       "\[Equal]", 
+       RowBox[{"sol", "[", 
+        RowBox[{"[", 
+         RowBox[{"2", ",", "3"}], "]"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"a", ",", "b", ",", "c", ",", "d", ",", "e"}], "}"}]}], 
+     "]"}]}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"a", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"P", "=", 
+    RowBox[{"{", 
+     RowBox[{"a", ",", 
+      RowBox[{"b", "/.", 
+       RowBox[{"psol", "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+      RowBox[{"c", "/.", 
+       RowBox[{"psol", "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+      RowBox[{"d", "/.", 
+       RowBox[{"psol", "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+      RowBox[{"e", "/.", 
+       RowBox[{"psol", "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}]}], "}"}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Xreal2", "[", "t_", "]"}], "=", 
+    RowBox[{
+     RowBox[{"c2", " ", 
+      RowBox[{"sol", "[", 
+       RowBox[{"[", 
+        RowBox[{"2", ",", "3"}], "]"}], "]"}], 
+      RowBox[{"E", "^", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"sol", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", "3"}], "]"}], "]"}], "t"}], ")"}]}]}], "+", 
+     RowBox[{"c3", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"sol", "[", 
+          RowBox[{"[", 
+           RowBox[{"2", ",", "3"}], "]"}], "]"}], "t", " ", 
+         RowBox[{"E", "^", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"sol", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "3"}], "]"}], "]"}], "t"}], ")"}]}]}], "+", 
+        RowBox[{"P", " ", 
+         RowBox[{"E", "^", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"sol", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "3"}], "]"}], "]"}], "t"}], ")"}]}]}]}], 
+       ")"}]}]}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Complex", " ", "Solution"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Xcomplex", "[", "t_", "]"}], "=", 
+    RowBox[{
+     RowBox[{"c4", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Re", "[", 
+          RowBox[{"sol", "[", 
+           RowBox[{"[", 
+            RowBox[{"2", ",", "1"}], "]"}], "]"}], "]"}], 
+         RowBox[{"Cos", "[", 
+          RowBox[{
+           RowBox[{"Im", "[", 
+            RowBox[{"sol", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}], "t"}], "]"}]}], 
+        "-", 
+        RowBox[{
+         RowBox[{"Im", "[", 
+          RowBox[{"sol", "[", 
+           RowBox[{"[", 
+            RowBox[{"2", ",", "1"}], "]"}], "]"}], "]"}], 
+         RowBox[{"Sin", "[", 
+          RowBox[{
+           RowBox[{"Im", "[", 
+            RowBox[{"sol", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}], "t"}], "]"}]}]}], 
+       ")"}], 
+      RowBox[{"E", "^", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Re", "[", 
+          RowBox[{"sol", "[", 
+           RowBox[{"[", 
+            RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}], "t"}], ")"}]}]}], 
+     "+", 
+     RowBox[{"c5", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Im", "[", 
+          RowBox[{"sol", "[", 
+           RowBox[{"[", 
+            RowBox[{"2", ",", "1"}], "]"}], "]"}], "]"}], 
+         RowBox[{"Cos", "[", 
+          RowBox[{
+           RowBox[{"Im", "[", 
+            RowBox[{"sol", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}], "t"}], "]"}]}], 
+        "+", 
+        RowBox[{
+         RowBox[{"Re", "[", 
+          RowBox[{"sol", "[", 
+           RowBox[{"[", 
+            RowBox[{"2", ",", "1"}], "]"}], "]"}], "]"}], 
+         RowBox[{"Sin", "[", 
+          RowBox[{
+           RowBox[{"Im", "[", 
+            RowBox[{"sol", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}], "t"}], "]"}]}]}], 
+       ")"}], 
+      RowBox[{"E", "^", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Re", "[", 
+          RowBox[{"sol", "[", 
+           RowBox[{"[", 
+            RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}], "t"}], 
+        ")"}]}]}]}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"General", " ", "Solution"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", "\"\<X=\>\"", "]"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"X", "[", "t_", "]"}], "=", 
+    RowBox[{
+     RowBox[{"Xreal1", "[", "t", "]"}], "+", 
+     RowBox[{"Xreal2", "[", "t", "]"}], "+", 
+     RowBox[{"Xcomplex", "[", "t", "]"}]}]}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{3.629646621167009*^9, 3.6296466890944223`*^9}, {
+   3.6296467279975543`*^9, 3.6296467382636175`*^9}, {3.6296467967635183`*^9, 
+   3.629646852989996*^9}, {3.6296468848687963`*^9, 3.629646903251596*^9}, 
+   3.6296469887907963`*^9, {3.629647084534396*^9, 3.629647357176701*^9}, {
+   3.6296473916005225`*^9, 3.6296474327325096`*^9}, {3.629651412506715*^9, 
+   3.6296515771376743`*^9}, {3.6298035804875574`*^9, 3.629803582720286*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"5", ",", 
+     RowBox[{"-", "4"}], ",", "0", ",", "0", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "0", ",", "2", ",", "0", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "2", ",", "5", ",", "0", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "0", ",", "3", ",", 
+     RowBox[{"-", "13"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "0", ",", "5", ",", "1"}], "}"}]}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.6298035834534626`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"2", "+", 
+      RowBox[{"8", " ", "\[ImaginaryI]"}]}], ",", 
+     RowBox[{"2", "-", 
+      RowBox[{"8", " ", "\[ImaginaryI]"}]}], ",", "5", ",", "5", ",", "0"}], 
+    "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"8", " ", "\[ImaginaryI]"}]}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", 
+       RowBox[{"1", "-", 
+        RowBox[{"8", " ", "\[ImaginaryI]"}]}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"2", ",", "0", ",", 
+       RowBox[{"-", "1"}], ",", "0", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", "0", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "4"}], ",", 
+       RowBox[{"-", "5"}], ",", "2", ",", "0", ",", "0"}], "}"}]}], "}"}]}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.629803583469062*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", "4"}], " ", "c1"}], ",", 
+   RowBox[{
+    RowBox[{"-", "5"}], " ", "c1"}], ",", 
+   RowBox[{"2", " ", "c1"}], ",", "0", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.629803583469062*^9}],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Solve", "::", "svars"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Equations may not give solutions for all \\\"solve\\\" \
+variables. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\"Link\
+\\\", ButtonFrame->None, ButtonData:>\\\"paclet:ref/message/Solve/svars\\\", \
+ButtonNote -> \\\"Solve::svars\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{
+  3.629647233454505*^9, 3.6296472762253804`*^9, {3.6296473102103987`*^9, 
+   3.6296473326649437`*^9}, 3.6296473673363667`*^9, {3.6296473991061707`*^9, 
+   3.629647416843485*^9}, {3.6296515572473493`*^9, 3.6296515783245583`*^9}, 
+   3.6298035835470595`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"b", "\[Rule]", 
+     RowBox[{"-", 
+      FractionBox["1", "2"]}]}], ",", 
+    RowBox[{"c", "\[Rule]", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox["5", "4"]}], "-", 
+      FractionBox["a", "2"]}]}], ",", 
+    RowBox[{"d", "\[Rule]", "0"}], ",", 
+    RowBox[{"e", "\[Rule]", "0"}]}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.6298035835470595`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1", ",", 
+   RowBox[{"-", 
+    FractionBox["1", "2"]}], ",", 
+   RowBox[{"-", 
+    FractionBox["7", "4"]}], ",", "0", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.6298035835470595`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"2", " ", "c2", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"5", " ", "t"}]]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       SuperscriptBox["\[ExponentialE]", 
+        RowBox[{"5", " ", "t"}]], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["\[ExponentialE]", 
+         RowBox[{"5", " ", "t"}]], " ", "t"}]}], ")"}]}]}], ",", 
+   RowBox[{
+    RowBox[{"-", 
+     FractionBox["1", "2"]}], " ", "c3", " ", 
+    SuperscriptBox["\[ExponentialE]", 
+     RowBox[{"5", " ", "t"}]]}], ",", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "c2"}], " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"5", " ", "t"}]]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{"7", " ", 
+          SuperscriptBox["\[ExponentialE]", 
+           RowBox[{"5", " ", "t"}]]}], "4"]}], "-", 
+       RowBox[{
+        SuperscriptBox["\[ExponentialE]", 
+         RowBox[{"5", " ", "t"}]], " ", "t"}]}], ")"}]}]}], ",", "0", ",", 
+   "0"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.6298035835470595`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "0", ",", "0", ",", 
+   RowBox[{
+    RowBox[{"c4", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Cos", "[", 
+        RowBox[{"8", " ", "t"}], "]"}], "-", 
+       RowBox[{"8", " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"8", " ", "t"}], "]"}]}]}], ")"}]}], "+", 
+    RowBox[{"c5", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"8", " ", 
+        RowBox[{"Cos", "[", 
+         RowBox[{"8", " ", "t"}], "]"}]}], "+", 
+       RowBox[{"Sin", "[", 
+        RowBox[{"8", " ", "t"}], "]"}]}], ")"}]}]}], ",", 
+   RowBox[{
+    RowBox[{"5", " ", "c4", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"8", " ", "t"}], "]"}]}], "+", 
+    RowBox[{"5", " ", "c5", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"8", " ", "t"}], "]"}]}]}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.6298035835470595`*^9}],
+
+Cell[BoxData["\<\"X=\"\>"], "Print",
+ CellChangeTimes->{
+  3.629646904078396*^9, 3.629646992131196*^9, 3.629647037130596*^9, 
+   3.629647233470105*^9, 3.62964727624098*^9, {3.6296473103352*^9, 
+   3.6296473327897444`*^9}, 3.6296473673363667`*^9, {3.6296473992153716`*^9, 
+   3.629647416859085*^9}, {3.6296515572785826`*^9, 3.629651578340175*^9}, 
+   3.6298035835470595`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "4"}], " ", "c1"}], "+", 
+    RowBox[{"2", " ", "c2", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"5", " ", "t"}]]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       SuperscriptBox["\[ExponentialE]", 
+        RowBox[{"5", " ", "t"}]], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["\[ExponentialE]", 
+         RowBox[{"5", " ", "t"}]], " ", "t"}]}], ")"}]}]}], ",", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "5"}], " ", "c1"}], "-", 
+    RowBox[{
+     FractionBox["1", "2"], " ", "c3", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"5", " ", "t"}]]}]}], ",", 
+   RowBox[{
+    RowBox[{"2", " ", "c1"}], "-", 
+    RowBox[{"c2", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"5", " ", "t"}]]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{"7", " ", 
+          SuperscriptBox["\[ExponentialE]", 
+           RowBox[{"5", " ", "t"}]]}], "4"]}], "-", 
+       RowBox[{
+        SuperscriptBox["\[ExponentialE]", 
+         RowBox[{"5", " ", "t"}]], " ", "t"}]}], ")"}]}]}], ",", 
+   RowBox[{
+    RowBox[{"c4", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Cos", "[", 
+        RowBox[{"8", " ", "t"}], "]"}], "-", 
+       RowBox[{"8", " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"8", " ", "t"}], "]"}]}]}], ")"}]}], "+", 
+    RowBox[{"c5", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"8", " ", 
+        RowBox[{"Cos", "[", 
+         RowBox[{"8", " ", "t"}], "]"}]}], "+", 
+       RowBox[{"Sin", "[", 
+        RowBox[{"8", " ", "t"}], "]"}]}], ")"}]}]}], ",", 
+   RowBox[{
+    RowBox[{"5", " ", "c4", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"8", " ", "t"}], "]"}]}], "+", 
+    RowBox[{"5", " ", "c5", " ", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"2", " ", "t"}]], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"8", " ", "t"}], "]"}]}]}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.629646872575996*^9, 3.629646904062796*^9, 3.629646992131196*^9, 
+   3.629647037130596*^9, 3.629647233407705*^9, 3.6296472761941805`*^9, {
+   3.629647310085598*^9, 3.629647332618143*^9}, 3.6296473673207664`*^9, {
+   3.6296473990905704`*^9, 3.6296474168278847`*^9}, {3.629651557216115*^9, 
+   3.629651578308942*^9}, 3.6298035835470595`*^9}]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1280, 758},
+WindowMargins->{{-8, Automatic}, {Automatic, -8}},
+Magnification:>1.5 Inherited,
+FrontEndVersion->"10.0 for Microsoft Windows (64-bit) (December 4, 2014)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 100, 1, 150, "Title"],
+Cell[CellGroupData[{
+Cell[705, 27, 102, 1, 108, "Chapter"],
+Cell[810, 30, 551, 18, 154, "Text"],
+Cell[CellGroupData[{
+Cell[1386, 52, 2253, 63, 421, "Input"],
+Cell[3642, 117, 456, 15, 44, "Output"],
+Cell[4101, 134, 497, 16, 44, "Output"],
+Cell[4601, 152, 102, 1, 32, "Print"],
+Cell[4706, 155, 667, 20, 50, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5422, 181, 145, 2, 108, "Chapter"],
+Cell[5570, 185, 627, 18, 210, "Text"],
+Cell[CellGroupData[{
+Cell[6222, 207, 7174, 208, 1005, "Input"],
+Cell[13399, 417, 907, 21, 73, "Output"],
+Cell[14309, 440, 1352, 35, 73, "Output"],
+Cell[15664, 477, 579, 13, 44, "Output"],
+Cell[16246, 492, 677, 13, 35, "Message"],
+Cell[16926, 507, 749, 19, 65, "Output"],
+Cell[17678, 528, 550, 12, 65, "Output"],
+Cell[18231, 542, 1484, 42, 72, "Output"],
+Cell[19718, 586, 1492, 40, 83, "Output"],
+Cell[21213, 628, 374, 6, 32, "Print"],
+Cell[21590, 636, 2632, 77, 219, "Output"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,526 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     19168,        517]
+NotebookOptionsPosition[     18429,        492]
+NotebookOutlinePosition[     18873,        509]
+CellTagsIndexPosition[     18830,        506]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[TextData[{
+ "Demonstration Problem\n",
+ StyleBox["Maximize the Area of a Fixed Circle of Radius 1 while Removing an \
+Inscribed Circle/Square Combination",
+  FontSize->24]
+}], "Text",
+ CellChangeTimes->{{3.5661489839160585`*^9, 3.5661489843528695`*^9}, {
+  3.56657404422771*^9, 3.566574050046585*^9}},
+ TextAlignment->Center,
+ FontFamily->"Times New Roman",
+ FontSize->36,
+ FontWeight->"Bold",
+ FontColor->GrayLevel[0.5]],
+
+Cell[TextData[{
+ "Part 1:  Equations and Constraints\n\tWe start by defining the area of the \
+inscribed circle and square.  Using the sine and cosine functions follows \
+naturally since we are constrained within a circle.  The optimization problem \
+and constraint are represented by a single variable, ",
+ StyleBox["a,",
+  FontSlant->"Italic"],
+ " which is the angle formed between the point (1,0) and the upper right \
+corner of the inscribed square.  Because the square is inscribed within the \
+unit circle, the angle is restricted to ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    StyleBox[
+     FractionBox["\[Pi]", "4"],
+     FontSize->24], "\[LessEqual]", "a", "\[LessEqual]", 
+    StyleBox[
+     FractionBox["\[Pi]", "2"],
+     FontSize->24]}], TraditionalForm]]]
+}], "Text",
+ CellChangeTimes->{{3.5661500533918867`*^9, 3.566150055107931*^9}, {
+  3.566150159811022*^9, 3.566150242118732*^9}},
+ FontFamily->"Verdana",
+ FontSize->14,
+ FontColor->RGBColor[1, 1, 0],
+ Background->GrayLevel[0.5]],
+
+Cell[BoxData[{
+ RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{
+   "\"\<The area of the inscribed square per the angle a is  areaSquare[a] = \
+\>\"", ",", 
+    RowBox[{
+     RowBox[{"areaSquare", "[", "a_", "]"}], "=", 
+     RowBox[{"4", "*", 
+      SuperscriptBox[
+       RowBox[{"Cos", "[", "a", "]"}], "2"]}]}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"radiusCircle", "[", "a_", "]"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "+", 
+      RowBox[{"Sin", "[", "a", "]"}], "-", 
+      RowBox[{"2", "*", 
+       RowBox[{"Cos", "[", "a", "]"}]}]}], ")"}], "/", "2"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{
+   "\"\<The area of the inscribed circle per the angle a is  areaCircle[a] = \
+\>\"", ",", 
+    RowBox[{
+     RowBox[{"areaCircle", "[", "a_", "]"}], "=", 
+     RowBox[{"\[Pi]", "*", 
+      SuperscriptBox[
+       RowBox[{"radiusCircle", "[", "a", "]"}], "2"]}]}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{
+   "\"\<The area remaining once the inscribed circle/square have been removed \
+is  areaOutside[a] = \>\"", ",", 
+    RowBox[{
+     RowBox[{"areaOutside", "[", "a_", "]"}], "=", 
+     RowBox[{"\[Pi]", "-", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"areaSquare", "[", "a", "]"}], "+", 
+        RowBox[{"areaCircle", "[", "a", "]"}]}], ")"}]}]}]}], "]"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"tMax", "=", "100"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"angle", "[", "t_", "]"}], "=", 
+   RowBox[{
+    FractionBox["\[Pi]", "2"], 
+    RowBox[{"(", 
+     RowBox[{"1", "-", 
+      FractionBox[
+       RowBox[{"(", 
+        RowBox[{"tMax", "-", "t"}], ")"}], 
+       RowBox[{"2", "*", "tMax"}]]}], ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"rPlt", "=", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Red", ",", 
+       RowBox[{"Disk", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0"}], "}"}], ",", "1"}], "]"}]}], "}"}], ",", 
+     RowBox[{"BaseStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"\"\<Verdana\>\"", ",", "12"}], "}"}]}], ",", 
+     RowBox[{"Axes", "\[Rule]", "Automatic"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Show", "[", 
+  RowBox[{"rPlt", ",", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{"{", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"White", ",", 
+        RowBox[{"Disk", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", 
+            RowBox[{
+             RowBox[{"-", "1"}], "+", 
+             RowBox[{"radiusCircle", "[", 
+              RowBox[{"angle", "[", "15", "]"}], "]"}]}]}], "}"}], ",", 
+          RowBox[{"radiusCircle", "[", 
+           RowBox[{"angle", "[", "15", "]"}], "]"}]}], "]"}], ",", 
+        RowBox[{"Rectangle", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", 
+             RowBox[{"Cos", "[", 
+              RowBox[{"angle", "[", "15", "]"}], "]"}]}], ",", 
+            RowBox[{
+             RowBox[{"-", "1"}], "+", 
+             RowBox[{"2", "*", 
+              RowBox[{"radiusCircle", "[", 
+               RowBox[{"angle", "[", "15", "]"}], "]"}]}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"Cos", "[", 
+             RowBox[{"angle", "[", "15", "]"}], "]"}], ",", 
+            RowBox[{"Sin", "[", 
+             RowBox[{"angle", "[", "15", "]"}], "]"}]}], "}"}]}], "]"}]}], 
+       "}"}], ",", "\[IndentingNewLine]", "Blue", ",", 
+      RowBox[{"Text", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"\"\<a\>\"", ",", "Italic", ",", "16"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{".25", ",", ".125"}], "}"}]}], "]"}], " ", ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Arrow", "[", 
+       RowBox[{"BezierCurve", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{".4", ",", "0"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{".4", ",", ".2"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{".4", 
+             RowBox[{"Cos", "[", 
+              RowBox[{"\[Pi]", "*", ".29"}], "]"}]}], ",", 
+            RowBox[{".4", 
+             RowBox[{"Sin", "[", 
+              RowBox[{"\[Pi]", "*", ".29"}], "]"}]}]}], "}"}]}], "}"}], "]"}],
+        "]"}], ",", "\[IndentingNewLine]", "Dashed", ",", "Black", ",", 
+      RowBox[{"Line", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Cos", "[", 
+            RowBox[{"angle", "[", "15", "]"}], "]"}], ",", 
+           RowBox[{"Sin", "[", 
+            RowBox[{"angle", "[", "15", "]"}], "]"}]}], "}"}]}], "}"}], 
+       "]"}]}], "\[IndentingNewLine]", "}"}], " ", "]"}], ",", 
+   RowBox[{
+    StyleBox["BaseStyle",
+     FontWeight->"Plain"], 
+    StyleBox["\[Rule]",
+     FontWeight->"Plain"], 
+    RowBox[{"{", 
+     RowBox[{"\"\<Verdana\>\"", ",", "16"}], "}"}]}], ",", 
+   RowBox[{"PlotLabel", "\[Rule]", "\"\<Maximize the Red Area\>\""}]}], " ", 
+  "]"}]}], "Input",
+ CellChangeTimes->{{3.5661490549446793`*^9, 3.5661490854434614`*^9}, {
+  3.566149154069621*^9, 3.566149202150054*^9}, {3.566149255846631*^9, 
+  3.566149303084642*^9}, {3.5661494511324377`*^9, 3.5661495312716928`*^9}, {
+  3.5661498286369243`*^9, 3.5661499123018694`*^9}, {3.5661502843802156`*^9, 
+  3.5661502911819897`*^9}, {3.5661503858140163`*^9, 3.566150391726568*^9}, {
+  3.5661507456528425`*^9, 3.5661507687726355`*^9}, {3.5665614316279836`*^9, 
+  3.566561463171588*^9}, {3.566561501969285*^9, 3.566561528801629*^9}, {
+  3.5665715403800097`*^9, 3.5665715476029024`*^9}, {3.5665717258507876`*^9, 
+  3.5665717266775985`*^9}, {3.5665719194492693`*^9, 3.566571919792474*^9}, {
+  3.5665720191345477`*^9, 3.566572102299214*^9}, {3.5665721344668264`*^9, 
+  3.5665721355276403`*^9}, {3.566572168350461*^9, 3.5665722371317425`*^9}, {
+  3.566572270547371*^9, 3.5665722871927843`*^9}, {3.5665723263648863`*^9, 
+  3.5665723784227543`*^9}}],
+
+Cell["\<\
+Part 2:  Animation of this Optimization.
+Run the following animation to better understand this optimization problem.  \
+\>", "Text",
+ CellChangeTimes->{{3.566148922965296*^9, 3.5661489297514696`*^9}},
+ FontFamily->"Verdana",
+ FontSize->14,
+ FontColor->RGBColor[1, 1, 0],
+ Background->GrayLevel[0.5]],
+
+Cell[BoxData[{
+ RowBox[{"Print", "[", " ", 
+  RowBox[{"\"\<The angle a is restricted, \>\"", ",", 
+   RowBox[{"angle", "[", "0", "]"}], ",", 
+   "\"\< \[LessEqual] a \[LessEqual] \>\"", ",", 
+   RowBox[{"angle", "[", "tMax", "]"}]}], " ", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Animate", "[", "\n", 
+  RowBox[{
+   RowBox[{"Show", "[", 
+    RowBox[{"rPlt", ",", 
+     RowBox[{"Graphics", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"White", ",", 
+          RowBox[{"Disk", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", 
+              RowBox[{
+               RowBox[{"-", "1"}], "+", 
+               RowBox[{"radiusCircle", "[", 
+                RowBox[{"angle", "[", "t", "]"}], "]"}]}]}], "}"}], ",", 
+            RowBox[{"radiusCircle", "[", 
+             RowBox[{"angle", "[", "t", "]"}], "]"}]}], "]"}], ",", 
+          RowBox[{"Rectangle", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", 
+               RowBox[{"Cos", "[", 
+                RowBox[{"angle", "[", "t", "]"}], "]"}]}], ",", 
+              RowBox[{
+               RowBox[{"-", "1"}], "+", 
+               RowBox[{"2", "*", 
+                RowBox[{"radiusCircle", "[", 
+                 RowBox[{"angle", "[", "t", "]"}], "]"}]}]}]}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"Cos", "[", 
+               RowBox[{"angle", "[", "t", "]"}], "]"}], ",", 
+              RowBox[{"Sin", "[", 
+               RowBox[{"angle", "[", "t", "]"}], "]"}]}], "}"}]}], "]"}]}], 
+         "}"}], ",", "\[IndentingNewLine]", "Dashed", ",", 
+        RowBox[{"Line", "[", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"Cos", "[", 
+              RowBox[{"angle", "[", "t", "]"}], "]"}], ",", 
+             RowBox[{"Sin", "[", 
+              RowBox[{"angle", "[", "t", "]"}], "]"}]}], "}"}]}], "}"}], 
+         "]"}], ",", "\[IndentingNewLine]", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"areaOutside", "[", 
+            RowBox[{"angle", "[", "t", "]"}], "]"}], 
+           "\"\< is the red area.\>\""}], ",", 
+          RowBox[{"{", 
+           RowBox[{".55", ",", 
+            RowBox[{"-", "1.1"}]}], "}"}]}], "]"}]}], "}"}], "]"}], ",", 
+     RowBox[{
+      StyleBox["BaseStyle",
+       FontWeight->"Plain"], 
+      StyleBox["\[Rule]",
+       FontWeight->"Plain"], 
+      RowBox[{"{", 
+       RowBox[{"\"\<Verdana\>\"", ",", "16"}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "\[Rule]", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"angle", "[", "t", "]"}], "/", "\[Pi]"}], 
+       "\"\<\[Pi] radians is the angle.\>\""}]}]}], "\[IndentingNewLine]", 
+    "]"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", "tMax"}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.520278361305888*^9, 3.520278372639537*^9}, {
+   3.5202792363609385`*^9, 3.5202793044488335`*^9}, {3.5661480369561777`*^9, 
+   3.5661480723690863`*^9}, {3.5661481343338747`*^9, 3.566148268653319*^9}, {
+   3.566148357076386*^9, 3.5661485904427695`*^9}, {3.566148633905484*^9, 
+   3.566148666869129*^9}, {3.5661487086470003`*^9, 3.5661487222661495`*^9}, {
+   3.566148766508884*^9, 3.5661488115628395`*^9}, {3.5661488561487827`*^9, 
+   3.566148877630533*^9}, {3.5661491048347588`*^9, 3.566149135770352*^9}, {
+   3.5661493159549723`*^9, 3.566149329402517*^9}, {3.5661503135529633`*^9, 
+   3.566150369574*^9}, {3.566150401773226*^9, 3.566150415626381*^9}, {
+   3.5661507111915593`*^9, 3.5661507425951643`*^9}, 3.5661507750439963`*^9, {
+   3.5665723933053446`*^9, 3.5665725937367144`*^9}, {3.5665726330804186`*^9, 
+   3.566572638836892*^9}, {3.5665727115806255`*^9, 3.5665727121890326`*^9}, {
+   3.5665732272764363`*^9, 3.566573290316845*^9}, {3.5665733394262743`*^9, 
+   3.5665733609077497`*^9}, {3.5665734686115303`*^9, 3.566573581307375*^9}}],
+
+Cell["\<\
+Part 3:  Finding the Optimal Solution 
+\tRecall from Calculus I that the minimum and maximum of a function are found \
+by equating the derivative of the function to zero.  Here the area outside \
+the circle/square and the derivative of the area are graphed.\
+\>", "Text",
+ FontFamily->"Verdana",
+ FontSize->14,
+ FontColor->RGBColor[1, 1, 0],
+ Background->GrayLevel[0.5]],
+
+Cell[BoxData[{
+ RowBox[{"funcPlt", " ", "=", " ", 
+  RowBox[{"Plot", "[", 
+   RowBox[{
+    RowBox[{"areaOutside", "[", "a", "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"a", ",", " ", 
+      RowBox[{"Pi", "/", "4"}], ",", " ", 
+      RowBox[{"Pi", "/", "2"}]}], "}"}], ",", " ", 
+    RowBox[{"PlotRange", " ", "->", " ", "All"}], ",", " ", 
+    RowBox[{"BaseStyle", " ", "->", " ", 
+     RowBox[{"{", 
+      RowBox[{"\"\<Verdana\>\"", ",", " ", "16"}], "}"}]}], ",", " ", 
+    RowBox[{"AxesLabel", " ", "->", " ", 
+     RowBox[{"{", 
+      RowBox[{"\"\<Angle\>\"", ",", " ", "\"\<Area\>\""}], "}"}]}]}], 
+   "]"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"DareaOutside", "[", "x_", "]"}], " ", "=", " ", 
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"areaOutside", "[", "x", "]"}], ",", " ", "x"}], "]"}]}], ";"}],
+   " "}], "\n", 
+ RowBox[{"derPlt", " ", "=", " ", 
+  RowBox[{"Plot", "[", 
+   RowBox[{
+    RowBox[{"DareaOutside", "[", "a", "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"a", ",", " ", 
+      RowBox[{"Pi", "/", "4"}], ",", " ", 
+      RowBox[{"Pi", "/", "2"}]}], "}"}], ",", " ", 
+    RowBox[{"PlotRange", " ", "->", " ", "All"}], ",", " ", 
+    RowBox[{"BaseStyle", " ", "->", " ", 
+     RowBox[{"{", 
+      RowBox[{"\"\<Verdana\>\"", ",", " ", "16"}], "}"}]}], ",", " ", "\n", 
+    "   ", 
+    RowBox[{"AxesLabel", " ", "->", " ", 
+     RowBox[{"{", 
+      RowBox[{"\"\<Angle\>\"", ",", " ", "\"\<Area Rate of Change\>\""}], 
+      "}"}]}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.5202784365771933`*^9, 3.520278466308894*^9}, {
+   3.5661505235655484`*^9, 3.56615067417181*^9}, 3.566150922342973*^9, {
+   3.5661511437906513`*^9, 3.566151173618616*^9}, {3.5661512335085516`*^9, 
+   3.5661512368626375`*^9}}],
+
+Cell["\<\
+Notice the derivative has a root near 1.  Using the FindRoot[] command on the \
+derivative function with an initial guess of 1.0, we find the actual root.  \
+This result gives us the angle used to define the sizes of the inscribed \
+circle and square.\
+\>", "Text",
+ CellChangeTimes->{{3.5661516748526735`*^9, 3.566151685039735*^9}},
+ FontFamily->"Verdana",
+ FontSize->14,
+ FontColor->RGBColor[1, 1, 0],
+ Background->GrayLevel[0.5]],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"derivativeRoot", "=", 
+   RowBox[{"FindRoot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"DareaOutside", "[", "x", "]"}], "==", "0"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "1.0"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<The angle giving maximum area is \>\"", ",", 
+    RowBox[{"angleSol", "=", 
+     RowBox[{"N", "[", 
+      RowBox[{"derivativeRoot", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "2"}], "]"}], "]"}], "]"}]}], ",", 
+    "\"\< radians.\>\""}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<The inscribed circle/square contains the area \>\"", ",", 
+    RowBox[{"areaIN", " ", "=", " ", 
+     RowBox[{
+      RowBox[{"areaSquare", "[", "angleSol", "]"}], "+", 
+      RowBox[{"areaCircle", "[", "angleSol", "]"}]}]}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<The outside area is \>\"", ",", 
+    RowBox[{"areaOUT", "=", 
+     RowBox[{"areaOutside", "[", "angleSol", "]"}]}]}], "]"}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{
+  3.566150493331973*^9, {3.566151256737547*^9, 3.5661512971737843`*^9}}],
+
+Cell["Part 4:  A Picture of the Optimal Solution ", "Text",
+ FontFamily->"Verdana",
+ FontSize->14,
+ FontColor->RGBColor[1, 1, 0],
+ Background->GrayLevel[0.5]],
+
+Cell[BoxData[
+ RowBox[{"Show", "[", 
+  RowBox[{"rPlt", ",", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{"{", "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"White", ",", 
+       RowBox[{"Disk", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", 
+           RowBox[{
+            RowBox[{"-", "1"}], "+", 
+            RowBox[{"radiusCircle", "[", "angleSol", "]"}]}]}], "}"}], ",", 
+         RowBox[{"radiusCircle", "[", "angleSol", "]"}]}], "]"}], ",", 
+       RowBox[{"Rectangle", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", 
+            RowBox[{"Cos", "[", "angleSol", "]"}]}], ",", 
+           RowBox[{
+            RowBox[{"-", "1"}], "+", 
+            RowBox[{"2", "*", 
+             RowBox[{"radiusCircle", "[", "angleSol", "]"}]}]}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Cos", "[", "angleSol", "]"}], ",", 
+           RowBox[{"Sin", "[", "angleSol", "]"}]}], "}"}]}], "]"}]}], "}"}], 
+     " ", "\[IndentingNewLine]", "}"}], " ", "]"}], ",", 
+   RowBox[{
+    StyleBox["BaseStyle",
+     FontWeight->"Plain"], 
+    StyleBox["\[Rule]",
+     FontWeight->"Plain"], 
+    RowBox[{"{", 
+     RowBox[{"\"\<Verdana\>\"", ",", "16"}], "}"}]}], ",", 
+   RowBox[{"PlotLabel", "\[Rule]", 
+    RowBox[{"areaOUT", "\"\< is the Maximum Red Area\>\""}]}]}], " ", 
+  "\[IndentingNewLine]", "]"}]], "Input",
+ CellChangeTimes->{{3.520278505505136*^9, 3.5202785101174*^9}, {
+  3.566151302758727*^9, 3.5661513079848614`*^9}, {3.566151342914157*^9, 
+  3.5661514924751916`*^9}, {3.5661515280441036`*^9, 3.5661515393075924`*^9}, {
+  3.566151606498515*^9, 3.566151608089756*^9}, {3.5665727221107597`*^9, 
+  3.5665727233275757`*^9}, {3.5665728566312847`*^9, 3.5665729300302258`*^9}, {
+  3.566572976175617*^9, 3.566573011744073*^9}, {3.5665731276847596`*^9, 
+  3.566573132864026*^9}, {3.5665736261579504`*^9, 3.566573639480521*^9}, {
+  3.566573670228515*^9, 3.5665736768742003`*^9}}]
+},
+WindowSize->{1301, 666},
+WindowMargins->{{Automatic, 17}, {Automatic, 6}},
+Magnification:>FEPrivate`If[
+  FEPrivate`Equal[FEPrivate`$VersionNumber, 6.], 1.25, 1.25 Inherited],
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 426, 12, 147, "Text"],
+Cell[986, 34, 999, 25, 179, "Text"],
+Cell[1988, 61, 6180, 165, 389, "Input"],
+Cell[8171, 228, 309, 8, 85, "Text"],
+Cell[8483, 238, 4041, 93, 234, "Input"],
+Cell[12527, 333, 380, 9, 111, "Text"],
+Cell[12910, 344, 1755, 45, 102, "Input"],
+Cell[14668, 391, 442, 10, 85, "Text"],
+Cell[15113, 403, 1173, 32, 102, "Input"],
+Cell[16289, 437, 158, 4, 59, "Text"],
+Cell[16450, 443, 1975, 47, 124, "Input"]
+}
+]
+*)
+
+(* End of internal cache information *)

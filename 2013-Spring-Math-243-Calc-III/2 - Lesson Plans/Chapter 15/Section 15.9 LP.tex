@@ -1,0 +1,214 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 15.9 Triple Integrals in Spherical Coordinates \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Convert between the Cartesian and spherical coordinate systems.
+
+\item Describe the surface resulting from when any of the three variables in spherical coordinates is held constant.
+
+\item Set up and solve triple integrals using spherical coordinates.
+
+\item Explain which coordinate systems is most efficient for a given problem.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Sketch and label how to desribe the location of a point in $2$D Cartesian, Polar, $3$D Cartesian, Cylindrical, and Spherical Coordinate Systems.\\
+
+$2$D Cartesian: $\left( x, y \right)$
+
+Polar: $\left( r, \theta \right)$
+
+$3$D Cartesian: $\left( x, y, z \right)$
+
+Cylindrical: $\left( r, \theta, z \right)$
+
+Spherical: $\left( \rho, \theta, \phi \right)$
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Triple Integrals in Spherical Coordinates}
+
+Spherical Coordinates give points in terms of a distance out from the origin, $\rho$, an angle around in the $x y$ plane from the positve $x$ axis, $\theta$, and an angle down from the positive $z$ axis, $\phi$.
+
+\subsection{Spherical and Cartesian Conversion}
+
+We need some more relationships to be able to switch between Cartesian and Spherical Coordinates:
+
+\begin{enumerate}
+
+\item $x = \rho sin \left( \phi \right) cos \left( \theta \right)$
+
+\item $y = \rho sin \left( \phi \right) sin \left( \theta \right)$
+
+\item $z = \rho cos \left( \phi \right)$
+
+\item $x ^ 2 + y ^ 2 + z ^ 2 = \rho ^ 2$
+
+\item $cos \left( \phi \right) = \frac{z}{\sqrt{x ^ 2 + y ^ 2 + z ^ 2}}$
+
+\item $tan \left( \theta \right) = \frac{y}{x}$
+
+\end{enumerate}
+
+For Spherical Coordinates, $dV = \rho ^ 2 sin \left( \phi \right) d \rho d \theta d \phi $.
+
+\subsection{Example}
+
+Use Spherical Coordinates to find the volume inside the surfaces $y ^ 2 = 1 - x ^ 2 - z ^ 2$ and $y = \sqrt{x ^ 2 + z ^ 2}$.\\
+
+Given: $y ^ 2 = 1 - x ^ 2 - z ^ 2$ and $y = \sqrt{x ^ 2 + z ^ 2}$
+
+Want: Volume inside the surfaces\\
+
+Solve: We are integrating over a portion of a sphere of radius $1$, so $0 \leq \rho \leq 1$. For sake of ease, we will integrate as if the object was along the $z$ axis. Therefore, $0 \leq \theta \leq 2 \pi$ and $0 \leq \rho \leq \frac{\pi}{4}$.\\
+
+$\int ^ {\frac{\pi}{4}} _ 0 \int ^ {2 \pi} _ 0 \int ^ 1 _ 0 \rho ^ 2 sin \left( \phi \right) d \rho d \theta d \phi = \frac{\pi \left( 2 - \sqrt{2} \right)}{3}$
+
+\subsection{Jacobian Transformation}
+
+The source of the $\rho ^ 2 sin \left( \phi \right)$ offers a preview into future math courses. The Jacobian relates $dA$s or $dV$s in Cartesian Coordinates to different coordinate systems.\\
+
+In $1$D, the Jacobian can be seen with $u$ transformations. If $x = g \left( u \right)$, then $dx = g ' \left( u \right) du$, and $g' \left( u \right)$ is the Jacobian.\\
+
+In Polar Coordinates, $x = r cos \left( \theta \right)$ and $y = r sin \left( \theta \right)$, so $J = \left| det
+\left[ \begin{array}{c c}
+x _ r & x _ \theta \\
+y _ r & y _ \theta
+\end{array} \right] \right| =$
+
+$\left| det
+\left[ \begin{array}{c c}
+cos \left( \theta \right) & - r sin \left( \theta \right) \\
+sin \left( \theta \right) & r cos \left( \theta \right)
+\end{array} \right] \right| = 
+\left| cos \left( \theta \right) \left( r cos \left( \theta \right) \right) - \left( - r sin \left( \theta \right) \right) sin \left( \theta \right) \right| = r$.\\
+
+In Spherical Coordinates, $x = \rho sin \left( \phi \right) cos \left( \theta \right)$, $y = \rho sin \left( \phi \right) sin \left( \theta \right)$, and $z = \rho cos \left( \phi \right)$, so $J = \left| det
+\left[ \begin{array}{c c c}
+x _ \rho & x _ \phi & x _ \theta \\
+y _ \rho & y _ \phi & y _ \theta \\
+z _ \rho & z _ \phi & z _ \theta
+\end{array} \right] \right|
+= \left| det
+\left[ \begin{array}{c c c}
+sin \left( \phi \right) cos \left( \theta \right) & \rho cos \left( \phi \right) cos \left( \theta \right) & - \rho sin \left( \phi \right) sin \left( \theta \right) \\
+sin \left( \phi \right) sin \left( \theta \right) & \rho cos \left( \phi \right) sin \left( \theta \right) & \rho sin \left( \phi \right) cos \left( \theta \right) \\
+cos \left( \phi \right) & - \rho sin \left( \phi \right) & 0
+\end{array} \right] \right|
+= \rho ^ 2 sin \left( \phi \right)$
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 25 Problems 1 - 4
+
+%------------------------------------------------
+\subsection{T Day}
+
+Webwork: Lesson 25 Problems 5 - 7
+
+Stewart: Section 15.8 Problems 19-20, 44
+
+Mathematica: Stewart Section 15.8 Problem 45
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 15.9
+
+%------------------------------------------------
+\subsection{After the GR}
+
+Reading/Notes: Section 16.1
+
+\end{document}

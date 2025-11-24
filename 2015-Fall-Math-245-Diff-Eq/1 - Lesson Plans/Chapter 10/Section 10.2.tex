@@ -1,0 +1,173 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+\usepackage{mathrsfs}
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 10.2 - Homogeneous Linear Systems  \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Solve linear constant-coefficient systems of homogeneous DEs that have eigenvalues that are a) real and distinct, b) real and repeated, or c) complex conjugates
+
+\item Use Euler's identity to obtain real-valued solutions from complex solutions
+
+\item Sketch phase portraits for linear systems of two first-order DEs with real eigenvalues, to include the half-line solutions
+
+\item Understand the relationship between the eigenvalues of a linear system, the system's phase portrait, and solution curves of the system
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up}
+
+Given: {\bf $X'$} $ = \left( \begin{array} {ccccc}
+5 & -4 & 0 & 0 & 0 \\
+1 & 0 & 2 & 0 & 0 \\
+0 & 2 & 5 & 0 & 0 \\
+0 & 0 & 0 & 3 & -13 \\
+0 & 0 & 0 & 5 & 1 \end{array} \right)$ {\bf $X$}
+
+Want: Calculate the eigenvalues and eigenvectors via MATLAB\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Homogeneous Linear Systems}
+
+The warm-up is a rather large homogeneous system, but we the techniques we will cover today generalize to a system of any size.\\
+
+Let's assume a solution of the form $\vec{K} e^{\lambda t}$ and see what we get when we substitute into the homogeneous linear system $\mathbf{X}' = \mathbf{A} \mathbf{X}$.\\
+
+$\lambda \vec{K} e^{\lambda t} = \mathbf{A} \vec{K} e^{\lambda t}$\\
+
+Does this look familiar? Do you see where we need eigenvalues and eigenvectors?\\
+
+Thinking back to our Characteristic Equations from Block II, what possible results can we get from our Characteristic Equation/Eigenvalues for this block?
+
+\begin{enumerate}
+
+\item Distinct Real Values
+
+\item Repeated Real Values
+
+\item Complex Values
+
+\end{enumerate}
+
+Let's see how to build solutions to the system in each case:
+
+\begin{enumerate}
+
+\item Distinct Real Values: $\mathbf{X}_1 = \vec{K}_1 e^{\lambda_1 t}$
+
+\item Repeated Real Values:
+
+\begin{enumerate}
+
+\item Distinct Eigenvectors: $\mathbf{X}_1 = \vec{K}_1 e^{\lambda t}, \mathbf{X}_2 = \vec{K}_2 e^{\lambda t}$
+
+\item One Eigenvector: $\mathbf{X}_2 = \vec{K} e^{\lambda t}, \mathbf{X}_2 = \vec{K} t e^{\lambda t} + \vec{P} e^{\lambda t}, \left( \mathbf{A} - \lambda \mathbf{I} \right) \vec{P} = \vec{K}$
+
+\end{enumerate}
+
+\item Complex Values: $\mathbf{X}_1 = \left( Re \left( \vec{K} \right) cos \left( \beta t \right) - Im \left( \vec{K} \right) sin \left( \beta t \right) \right) e^{\alpha t},$
+
+$\mathbf{X}_2 = \left( Im \left( \vec{K} \right) cos \left( \beta t \right) + Re \left( \vec{K} \right) sin \left( \beta t \right) \right) e^{\alpha t}$
+
+\end{enumerate}
+
+Given: {\bf $X'$} $ = \left( \begin{array} {ccccc}
+5 & -4 & 0 & 0 & 0 \\
+1 & 0 & 2 & 0 & 0 \\
+0 & 2 & 5 & 0 & 0 \\
+0 & 0 & 0 & 3 & -13 \\
+0 & 0 & 0 & 5 & 1 \end{array} \right)$ {\bf $X$}
+
+Want: General solution to this system\\
+
+Solve:\\
+
+\end{document}	

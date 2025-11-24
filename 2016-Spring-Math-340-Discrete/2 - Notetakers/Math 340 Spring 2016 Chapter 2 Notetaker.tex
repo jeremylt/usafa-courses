@@ -1,0 +1,329 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{color} % Colors!
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 2 - A Primer of Mathematical Writing \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+In this chapter we will focus on writing mathematical proofs. In the following chapters we will use proofs to demonstrate truths about areas of interest in Computer Science, namely Sets, Functions, Combinatorics, and Graphs. This chapter is where the rubber meets the road.
+
+%----------------------------------------------------------------------------------------
+%	Section 2.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 2.1 - Mathematical Writing}
+
+Here is the big picture: We will make arguments that are based upon inescapable logical structure but have words and sentences rather than only variables and symbols. Such formatting makes the arguments far more reader friendly.\\
+
+Definitions:
+
+\begin{enumerate}
+
+\item Prime -
+
+\item Perfect Square -
+
+\item Even -
+
+\item Odd -
+
+\item Divisible by $k$ -
+
+\item Closure -
+
+\end{enumerate}
+
+I will do one proof with you, and then you are going to try writing some proofs on your own.\\
+
+I have typed this proof so you don't have to. This will work better if I have your full attention. Please set your IM status to AFK (Away From Keyboard for you muggles out there).\\
+
+Claim: If $n$ is an even integer, then $3 n$ is divisible by $6$.\\
+
+Scratch Work: (Not included in homework write-up!) If $n$ is even, then its twice another integer, so $n = 2 k$. Then $3 n = 3 \cdot 2 k = 6 k$, so this seems legit.\\
+
+Proof: If $n$ is even, then $3 n$ is divisible by $6$. We will prove this directly. {\color{red} Today we are doing direct proof. That is where you start with the ``IF'' part of the implication and show that the ``THEN'' part must happen. Always say how you are proving a statement.} By the definition of even, $n = 2 k$, where $k$ is an integer. Substituting, we see that $3 n = 3 \cdot 2 k$ or that $3 n = 6 k$. Therefore, $3 x$ is a multiple of $6$, or in other words, $3 n$ is divisible by $6$. $\blacksquare$\\
+
+Let's break this down so you see the important components:\\
+
+Proof: If $n$ is an even integer, then $3 n$ is divisible by $6$. {\color{red} Always start by restating the statement we wish to prove.} We {\color{red} Yes, ``we'', not ``I''. It's just a default style thing.} will prove this directly. By the definition of even, {\color{red} You want to justify each step you take. Leveraging definitions is always a good idea.} $n = 2 k$, where $k$ is an integer. {\color{red} If you define a new variable, you need to tell me what it is: integer, rational, etc.} Substituting, we see that $3 n = 3 \cdot 2 a$ or that $3 n = 6 k$. Therefore, $3 x$ is a multiple of $6$, or in other words, $3 n$ is divisible by $6$. {\color{red} Always end by stating the thing you wanted to show.} $\blacksquare$ {\color{red} This is the standard closing symbol. You might also see Q.E.D. instead.}\\
+
+Here are the cardinal rules of proofs in this course:
+
+\begin{enumerate}
+
+\item Use complete sentences.
+
+\item Declare all variables.
+
+\item Justify each step.
+
+\item Tell me where you're starting.
+
+\item Tell me where you've stopped.
+
+\end{enumerate}
+
+Let's try this:\\
+
+First half of the class:\\
+
+Claim: If $m$ is even and $n$ is odd, then $m \cdot n$ is even.\\
+
+Scratch Work: \\
+
+Proof: \\
+
+Second half of the class:\\
+
+Claim: If $n$ is odd, then $n^2 + 1$ is even.\\
+
+Scratch Work: \\
+
+Proof: \\
+
+Note: The homework will walk you through a slightly more complicated version of direct proof, proof by cases. Basically, if the ``IF'' can occur multiple relevant ways, then you need to show that each way leads to the ``THEN''.
+
+\section{2.2 - Proofs about Numbers}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Rational -
+
+\item Irrational -
+
+\item Division Theorem -
+
+\item mod -
+
+\end{enumerate}
+
+Last time we focused on direct proof, which is starting with the information given with the ``IF'' and showing that the ``THEN'' must also occur. If you recall, however, an implication is also equivalent to its contrapositive.\\
+
+$\left( p \rightarrow q \right) \equiv \left( \neg q \rightarrow \neg p \right)$\\
+
+That means that if we prove the contrapositive, then we have proven the original implication. We will also see proof by cases.\\
+
+Claim: If $n^2$ is divisible by $3$, then $n$ is divisible by $3$.\\
+
+Scratch Work: (Again, not for your homework write-ups.) Hmm, this seems pretty hard to do directly, as $n^2 = 3 k$ doesn't seem to help me say something meaningful about $n$. The contrapositive of this statement is: If $n$ is not divisible by $3$, then $n^2$ is not divisible by $3$. If $n$ is not divisible by $3$, then $n = 3 k + 1$ or $n = 3 k + 2$, so $n^2 = 9 k^2 + 6 k + 1 = 3 \left( 3 k^2 + 2 k \right) + 1$ or $n^2 = 9 k^2 + 12 k + 4 = 3 \left( 3 k^2 + 4 k + 1 \right) + 1$. That works!\\
+
+Proof: If $n^2$ is divisible by $3$, then $n$ is divisible by $3$. We will prove this by contrapositive. The contrapositive of this statement is: If $n$ is not divisible by $3$, then $n^2$ is not divisible by $3$. If $n$ is not divisible by $3$, then either $n = 3 k + 1$ or $n = 3 k + 2$, where $k$ is an integer, by the division theorem. We will consider each case in turn.\\
+
+First suppose that $n = 3 k + 1$. Then, $n^2 = \left( 3 k + 1 \right)$ or $n^2 = 9 k^2 + 6 k + 1$. Via factoring, we see that $n^2 = 3 \left( 3 k^2 + 2 k \right) + 1$. If we let $j = 3 k^2 + 2 k$, were $j$ is an integer by closure of the integers, then $n^2 = 3 j + 1$. Thus, $n^2$ is not divisible by $3$.\\
+
+Next suppose that $n = 3 k + 2$. Then, $n^2 = \left( 3 k + 2 \right)$ or $n^2 = 9 k^2 + 12 k + 4$. Via factoring, we see that $n^2 = 3 \left( 3 k^2 + 4 k + 1 \right) + 1$. If we let $j = 3 k^2 + 4 k + 1$, were $j$ is an integer by closure of the integers, then $n^2 = 3 j + 1$. Thus, $n^2$ is not divisible by $3$.\\
+
+In either case $n^2$ is not divisible by $3$. Therefore, the contrapositive and the original implication are true. If $n^2$ is divisible by $3$, then $n$ is divisible by $3$. $\blacksquare$\\
+
+Again, let's hit some highlights:\\
+
+Proof: If $n^2$ is divisible by $3$, then $n$ is divisible by $3$. We will prove this by contrapositive. {\color{red} Notice that I said contrapositive this time!} The contrapositive of this statement is: If $n$ is not divisible by $3$, then $n^2$ is not divisible by $3$. {\color{red} It helps to state teh contrapositive for your reference.} If $n$ is not divisible by $3$, then either $n = 3 k + 1$ or $n = 3 k + 2$, where $k$ is an integer, by the division theorem. We will consider each case in turn. {\color{red} There are two different ways that $n$ could be not divisible to $3$, and we need to consider each.}\\
+
+First suppose that $n = 3 k + 1$. Then, $n^2 = \left( 3 k + 1 \right)$ or $n^2 = 9 k^2 + 6 k + 1$. Via factoring, we see that $n^2 = 3 \left( 3 k^2 + 2 k \right) + 1$. If we let $j = 3 k^2 + 2 k$, were $j$ is an integer by closure of the integers, {\color{red} Translation: Any time you multiply, add, or subtract two integers, you get another integer. Why wouldn't this work for division?} then $n^2 = 3 j + 1$. Thus, $n^2$ is not divisible by $3$.\\
+
+Next suppose that $n = 3 k + 2$. {\color{red} Don't forget the second case!} Then, $n^2 = \left( 3 k + 2 \right)$ or $n^2 = 9 k^2 + 12 k + 4$. Via factoring, we see that $n^2 = 3 \left( 3 k^2 + 4 k + 1 \right) + 1$. If we let $j = 3 k^2 + 4 k + 1$, were $j$ is an integer by closure of the integers, then $n^2 = 3 j + 1$. Thus, $n^2$ is not divisible by $3$.\\
+
+In either case $n^2$ is not divisible by $3$. Therefore, the contrapositive and the original implication are true. If $n^2$ is divisible by $3$, then $n$ is divisible by $3$. {\color{red} Again, restate what you proved.} $\blacksquare$\\
+
+Your turn again:\\
+
+First half of the class:\\
+
+Claim: If $2 x$ is an irrational number, then $x$ is an irrational number.\\
+
+Scratch Work: \\
+
+Proof: \\
+
+Second half of the class:\\
+
+Claim: If $n^2 \not\equiv_5 0$, then $n \not\equiv_5 0$.\\
+
+Scratch Work: \\
+
+Proof: 
+
+\section{2.3 - Mathematical Induction}
+
+Definition:
+
+\begin{enumerate}
+
+\item The Principle of Mathematical Induction -
+
+\end{enumerate}
+
+It's Induction Day! Induction sometimes seems intimidating, but really all we are doing is proving a proposition for a recurrence relation. A recurrence relation has two parts, the base case and the recursive rule, and we need to prove that our proposition holds for each part.\\
+
+Claim: Let the sequence of numbers $a_n$ be given by the recurrence relation $a_k = a_{k - 1} + 2^{k - 1}$ for $k \geq 2$ and $a_1 = 1$. Then, $a_n = 2^n - 1$ for all $n \geq 1$.\\
+
+Scratch Work: Base Case: We can easily see from the recurrence relation that $a_n = 1$ and from the closed formula that $a_1 = 2^1 - 1 = 1$. Induction: Assume: $a_{n - 1} = 2^{n - 1} - 1$ for some $n \geq 2$. This is a pretty good assumption because we know the formula works for $n = 1$. Show: $a_n = 2^n -1$ Via the recurrence relation, we know that $a_n = a_{n - 1} + 2^{n - 1}$, but from our inductive hypothesis we know that $a_{n - 1} = 2^{n - 1} - 1$. Substituting: $a_n = 2^{n - 1} - 1 + 2^{n - 1} = 2 2^{n - 1} - 1 = 2^n - 1$. It works!\\
+
+Proof: Let the sequence of numbers $a_n$ be given by the recurrence relation $a_k = a_{k - 1} + 2^{k - 1}$ for $k \geq 2$ and $a_1 = 1$. Then, $a_n = 2^n - 1$ for all $n \geq 1$. We will prove this by induction.\\
+
+First the base case. We can see from the recurrence relation that $a_1 = 1$. From the closed formula, we see that $a_1 = 2^1 - 1 = 1$. Therefore the closed formula works for the base case.\\
+
+Now the induction. We assume that $a_{n - 1} = 2^{n - 1} - 1$ for some $n \geq 2$. We know from the recurrence relationship that $a_n = a_{n - 1} + 2^{n - 1}$. Substituting our inductive hypothesis yields $a_n = 2^{n - 1} - 1 + 2^{n - 1}$ or $a_n = 2^n - 1$. Therefore the closed formula works for the recurrence relation.\\
+
+The formula holds for both the base case and recurrence relation. Therefore, by the principle of mathematical induction, $a_n = 2^n - 1$ for all $n \geq 1$. $\blacksquare$\\
+
+Proof: Let the sequence of numbers $a_n$ be given by the recurrence relation $a_k = a_{k - 1} + 2^{k - 1}$ for $k \geq 2$ and $a_1 = 1$. Then, $a_n = 2^n - 1$ for all $n \geq 1$. We will prove this by induction. {\color{red} Induction!}\\
+
+First the base case. {\color{red} Paragraphs are, again, your friend. One paragraph for each part.} We can see from the recurrence relation that $a_1 = 1$. From the closed formula, we see that $a_1 = 2^1 - 1 = 1$. Therefore the closed formula works for the base case.\\
+
+Now the induction. We assume that $a_{n - 1} = 2^{n - 1} - 1$ for some $n \geq 2$. {\color{red} Notice that I didn't include the ``Show:'' from the scratch work. Students sometimes have a bad habit of using what they want to show to show it... It doesn't work well. Hence why I exclude it from the formal write-up.}  We know from the recurrence relationship that $a_n = a_{n - 1} + 2^{n - 1}$. Substituting our inductive hypothesis yields $a_n = 2^{n - 1} - 1 + 2^{n - 1}$ or $a_n = 2^n - 1$. Therefore the closed formula works for the recurrence relation.\\
+
+The formula holds for both the base case and recurrence relation. Therefore, by the principle of mathematical induction, {\color{red} Include this!} $a_n = 2^n - 1$ for all $n \geq 1$. $\blacksquare$\\
+
+Your turn again:\\
+
+First half of the class:\\
+
+Claim: Let the sequence of numbers $a_n$ be given by the recurrence relation $a_k = a_{k - 1} + \left( 2 k - 1 \right)$ for $k \geq 2$ and $a_1 = 1$. Then, $a_n = n^2$ for all $n \geq 1$.\\
+
+Scratch Work: \\
+
+Proof: \\
+
+Second half of the class:\\
+
+Claim: Let the sequence of numbers $a_n$ be given by the recurrence relation $a_k = a_{k - 1} + k$ for $k \geq 2$ and $a_1 = 1$. Then, $a_n = \frac{n \left( n + 1 \right)}{2}$ for all $n \geq 1$.\\
+
+Scratch Work: \\
+
+Proof: 
+
+\section{2.4 - More About Induction}
+
+In the last section we used induction to prove closed formulas for recursively defined sequences; however, we can use induction to prove other properties about recursively defined sequences.\\
+
+Claim: For all integers $n \geq 0$, $10^n - 1$ is divisible by $9$.\\
+
+Scratch Work: Base Case: $10^0 - 1 = 0$, which is divisible by $9$. Induction: Assume: $10^{n - 1} - 1$ is divisible by $9$ (Again, good assumption given the base case) Show: $10^n - 1$ is divisible by $9$ We can see that $10^n - 1 = 10 \cdot 10^{n - 1} - 1 = 10 \cdot 10^{n - 1} - 1 + 9 - 9$, but $10 \left( 10^{n - 1} - 1 \right) + 9 = 10 \cdot 9 k + 9 = 9 \left( 10 k + 1 \right)$, so this works.\\
+
+Proof: For all integers $n \geq 0$, $10^n - 1$ is divisible by $9$. We will prove this via induction.\\
+
+First the base case. Substituting, we see that $10^0 - 1 = 0$, which is divisible by $9$, trivially. Thus the statement is true for the base case.\\
+
+Now the induction. We assume that $10^{n - 1} - 1$ is divisible by $9$ for some $n \geq 1$. That is to say, $10^{n - 1} - 1 = 9 k$, where $k$ is an integer. Using algebra, we can rewrite $10^n - 1$ as $10 \cdot 10^{n - 1} - 1 = 10 \cdot 10^{n - 1} - 10 + 9$. Substituting our inductive hypothesis and simplifying, we see that $10 \cdot 9 k + 9 = 9 \left( 10 k + 1 \right)$. If we let $j = 10 k + 1$, which is an integer by closure, then we see that $10^n - 1 = 9 j$. Thus, $10^n - 1$ is divisible by $9$.\\
+
+The property holds true for both the base case and the recurrence relation. Therefore, by the principle of mathematical induction, for all integers $n \geq 0$, $10^n - 1$ is divisible by $9$. $\blacksquare$\\
+
+Your turn again:\\
+
+First half of the class:\\
+
+Claim: Let the sequence of numbers $a_n$ be given by the recurrence relation $a_k = 2 a_{k - 1} + a_{k - 2}$ for $k \geq 3$, where $a_1 = 5$ and $a_2 = 10$. Then, $a_n < 3^n$ for all $n \geq 3$.\\
+
+Scratch Work: \\
+
+Proof: \\
+
+Second half of the class:\\
+
+Claim: The Fibonacci numbers satisfy $\sum\limits_{i = 1}^n \left( F_i \right)^2 = F_n F_{n + 1}$ for all $n \geq 1$.\\
+
+Scratch Work: \\
+
+Proof: 
+
+\section{2.5 - Contradiction and the Pigeonhole Principle}
+
+So far we have covered three proof techniques: Direct Proof, Proof by Contrapositive, and Induction. Today we will cover a fourth proof technique: Contradiction.\\
+
+If a statement is false, then it must be possible to find a counterexample. Proof by contradiction works by showing that any attempt to find a counterexample yields a contradiction.\\
+
+Recall that the only way to show that an implication is false is if the premises are true and the conclusion is false. We will start by assuming that this is true and demonstrate that such an assumption leads to nonsense.\\
+
+Claim: If $n \equiv_4 3$, then $n^2 - n$ is not divisible by $4$.\\
+
+Scratch Work: If $n \equiv_4 3$, then $n = 4 k + 3$. If $n^2 - n$ is divisible by $4$, then $n^2 - n = 4 j$. Substituting, $16 k^2 + 24 k + 9 - 4 k - 3 = 4 j$ or $16 k^2 + 20 k + 6 = 4 j$. But then $j = 4 k^2 + 5 k + \frac{3}{2}$, which can't be true!\\
+
+Proof: If $n \equiv_4 3$, then $n^2 - n$ is not divisible by $4$. We will prove this by contradiction. We will assume that some counterexample exists; specifically we will assume that there exists some integer $n$ such that $n \equiv_4 3$ and $n^2 - n$ is divisible by $4$. Therefore, $n = 4 k + 3$, for some integer $k$, by the definition of modular equivalence, and $n^2 - n = 4 j$, for some integer $j$, by the definition of divisible. Thus, $\left( 4 k + 3 \right)^2 - \left( 4 k + 3 \right) = 4 j$. But simplifying yields $16 k^2 + 20 k + 6 = 4 j$ or $j - 4 k^2 - 5 k = \frac{3}{2}$, which can't be true, as $\frac{3}{2}$ is not an integer but $j - 4 k^2 - 5 k$ is an integer by closure. Thus, a counterexample cannot exist and the original statement must be true. If $n \equiv_4 3$, then $n^2 - n$ is not divisible by $4$. $\blacksquare$\\
+
+Your turn again:\\
+
+First half of the class:\\
+
+Claim: There does not exist a positive integer $n$ that satisfies the polynomial equation $6 n^2 + 5 n + 1 = 0$.\\
+
+Scratch Work: \\
+
+Proof: \\
+
+Second half of the class:\\
+
+Claim: If $9$ sets of prop and wings are given out to $4$ 4*s, then at least one 4* got at least $3$ sets of prop and wings.\\
+
+Scratch Work: \\
+
+Proof: 
+
+\end{document}

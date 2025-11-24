@@ -1,0 +1,194 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 14.1 - Functions of Several Variables \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Evaluate functions of several variables at a point.
+
+\item Describe the relationship (analytic and visual) between a graph of a surface $z = f \left( x, y \right)$ and a graph of its level curves.
+
+\item Graph functions of two variables.
+
+\item Calculate equations of and sketch level curves of functions of $2$ variables.
+
+\item Calculate equations of and sketch level surfaces of functions of $3$ variables.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Today we are going to warm up with a problem you should be able to do from the reading. Identify the domain and range of the following equations of multiple variables. Evaluate these functions at $\left( 1, 1 \right)$ or $\left( 1, 1, 1 \right)$, as appropriate.
+
+\begin{enumerate}
+
+\item $f \left( x, y \right) = ln \left( x \right) y ^ 2 + e ^ y$
+
+Domain:$\{ \left( x, y \right) | x \in \mathbb{R}, x < 0$ and $y \in \mathbb{R} \}$
+
+Range: All real values
+
+Evaluate: $f \left( 1, 1 \right) = 0 + e = e$
+
+\item $g \left( x, y \right) = \frac{9}{x ^ 2 y ^ 4} + e ^ x$
+
+Domain: $\{ \left( x, y \right) | x \in \mathbb{R}, x \neq 0$, $y \in \mathbb{R}, y \neq 0 \}$
+
+Range: All positive real values
+
+Evaluate: $g \left( 1, 1 \right) = 1 + e$
+
+\item $h \left( x, y, z \right) = cos \left( x \right) sin \left( \frac{1}{y} \right) ln \left( z \right)$
+
+Domain: $\{ \left( x, y, z \right) | x \in \mathbb{R}$, $y \in \mathbb{R}, y \neq 0$, and $z \in \mathbb{R}, z > 0 \}$
+
+Range: All real values
+
+Evaluate: $h \left( 1, 1, 1 \right) = cos \left( 1 \right) sin \left( 1 \right) 0 = 0$
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Functions of Several Variables}
+
+\subsection{Graphs and Level Curves of Functions of Two Variables}
+
+Functions of two variables are graphed in three dimensions; however, they can also be represented as level curves in two dimensions by specifying values of the function and plotting the resultant $2$D curve. Think of level curves as being similar to contour lines on a topographical map.\\
+
+Consider the function $f \left( x, y \right) = \sqrt{16 - x ^ 2 - y ^ 2}$. Graph the surface represented by the function and the level curves in the $xy$-plane.\\
+
+Given: $f \left( x, y \right) = \sqrt{16 - x ^ 2 - y ^ 2}$
+
+Want: Graph surface and level curves\\
+
+Solve: The function is the top half of a sphere of radius $3$ centered at the origin. Level curves of this surface are circles with radius's between $0$ and $3$.\\
+
+Consider the function $g \left( x, y \right) = 4 \left( \frac{x ^ 2}{9} - \frac{y ^ 2}{4}\right)$. Graph the surface represented by the function and the level curves in the $xy$-plane.\\
+
+Given: $g \left( x, y \right) = 4 \left( \frac{x ^ 2}{9} - \frac{y ^ 2}{4}\right)$
+
+Want: Graph surface and level curves\\
+
+Solve: The function is a hyperbolic paraboloid. Level curves of this surface are hyperbolas.
+
+\subsection{Level Surfaces of Functions of Three Variables}
+
+Functions of three variables require four dimensions to graph; however, they can also be represented as level surfaces in three dimensions by specifying values of the function and plotting the resultant $3$D curve.\\
+
+Consider the function $h \left( x, y, z \right) = \frac{x ^ 2}{4} + \frac{y ^ 2}{9} - \frac{z ^ 2}{16}$. Graph the level surfaces of the function in three space.\\
+
+Given: $h \left( x, y, z \right) = \frac{x ^ 2}{4} + \frac{y ^ 2}{9} - \frac{z ^ 2}{16}$
+
+Want: Graph level surfaces\\
+
+Solve: The function represents a family of hyperboloids.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 9 Problems 1 - 5
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 14.2
+
+Webwork: Lesson 9 Problems 6 - 9
+
+Stewart: Section 14.1 Problems 59-64, 77
+
+Mathematica: Stewart Section 14.1 Problem 56
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 14.1
+
+\end{document}

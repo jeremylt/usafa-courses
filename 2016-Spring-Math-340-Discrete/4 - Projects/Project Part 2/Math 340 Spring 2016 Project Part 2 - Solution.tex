@@ -1,0 +1,523 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{graphicx} % Pictures
+
+\usepackage{csvsimple} % Tables from CSV
+\usepackage{longtable} % Long tables
+
+\usepackage{fancyhdr} % Custom headers and footers
+\usepackage{multicol} % Use multiple columns on a page
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Project Part 2 \\ % The section title
+\textsc{Solution}\\
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{Set Theory and Relational Databases} % Note: This command starts a new section
+
+\subsection{References}
+
+Fill in detailed documentation here
+
+\subsection{Relational Databases}
+
+Relational Databases are built upon sets and relations. Records (tuples) are organized in tables (sets). Keys (specific elements of the tuples) are used to uniquely identify records. There is a function from the set of keys to the set of records. Keys also establish relationships (relations) between different tables of records (sets of tuples). These relationships (relations) can be one-to-one (functions), one-to-many (relations), or many-to-many (also relations).\\
+
+To emphasize the connection between relational databases and sets and relations, consider the fact that the records actually represent relations between different sets of attributes. Bob Smith's record relates `Bob' from the set of all first names and `Smith' from the set of all last names. Relational databases built upon sets and relations.\\
+
+In order to simplify our databases and make them easier to work with, we will follow a few simple rules. As a caveat, the relational database we will build will be rather simplistic and will emphasize the set theory used in relational databases.
+
+\begin{enumerate}
+
+\item All records will have only one item from each attribute set. For example, if we were recording names and phone numbers in records of the form (First Name, Last Name, Phone Number), we could have (Bob, Smith, $123-456-7890$) would be a permissible record, but (Bob, Smith, $123-456-7890$ $123-456-7899$) would not.
+
+\item Keys must be unique identifiers for a record. No two records are allowed to have the same key. For example, if we have records of the form (First Name, Last Name), we can't use First Name as the key if our set of records contains (Bob, Smith) and (Bob, Johnson).
+
+\item All records will have the key listed first. For example, if our records contained names and social security numbers and we were using social security number as the primary key, then we would generate records with the form (SSAN, First Name, Last Name).
+
+\end{enumerate}
+
+\subsection{Notation}
+
+We will use the following notation in this project:
+
+\begin{enumerate}
+
+\item $R$ - A set of records (tuples)
+
+\item $r \left[ n \right]$ - The $n$th entry in the record $r$
+
+\item $K$ - A set of key values for a record
+
+\item $S$ - A set of non-key values for a record
+
+\item $F$ - A function between two sets
+
+\item $M$ - A relation between sets that is not a function
+
+\end{enumerate}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Person 1 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 1 - One-to-One Relationships}
+\horrule{0.5pt} \\
+
+Proofs:
+
+\begin{enumerate}
+
+\item Let $F$ be the relation that maps elements from $K$, the set of keys in use, to $R$, the set of all possible records. Prove that $F : K \rightarrow R$ is a function.\\
+
+$F : K \rightarrow R$ is a function. We will prove this directly. In order to be a function, a relation must satisfy one condition: every element in the domain must be mapped to exactly one element in the codomain. Let $k \in K$. We know that $k$ corresponds to a record in $R$ because $K$ is the set of all keys in use. Furthermore, we know that $k$ corresponds to a unique record in $R$ because Rule $2$ states that all key values are unique. Therefore, $F : K \rightarrow R$ is a function. $\blacksquare$
+
+\item Consider the functions $F_1 : K \rightarrow R_1$  and $F_2 : K \rightarrow R_2$. Prove that $F_3 = \lbrace \left( k, r_1, r_2 \right) \in K \times R_1 \times R_2 \vert \left( k, r_1 \right) \in F_1 $ and $ \left( k, r_2 \right) \in F_2 \rbrace$ is a function.\\
+
+$F_3 = \lbrace \left( k, r_1, r_2 \right) \in K \times R_1 \times R_2 \vert \left( k, r_1 \right) \in F_1 $ and $ \left( k, r_2 \right) \in F_2 \rbrace$ is a function. We will prove this directly. In order to be a function, a relation must satisfy one condition: every element in the domain must be mapped to exactly one element in the codomain. Let $k \in K$. $F_1$ and $F_2$ are functions. Therefore, we know that there exists unique values $r_1 \in R_1$ and $r_2 \in R_2$ such that $\left( k, r_1 \right) \in F_1$ and $\left( k, r_2 \right) \in F_2$. Thus, we know that $k$ corresponds to a unique element in $K \times R_1 \times R_2$, the element $\left( k, r_1, r_2 \right)$. Therefore, $F_3 = \lbrace \left( k, r_1, r_2 \right) \in K \times R_1 \times R_2 \vert \left( k, r_1 \right) \in F_1 $ and $ \left( k, r_2 \right) \in F_2 \rbrace$ is a function. $\blacksquare$
+
+\item Consider the relation $M = \lbrace \left( r_1, r_2 \right) \in \left( K \times S_1 \times S_2 \right) \times \left( K \times S_1 \times S_2 \right) \vert r_1 \left[ 1 \right] = r_2 \left[ 1 \right] \rbrace$. Determine and prove what type of relation $M$ forms on $\left( K \times S_1 \times S_2 \right)$.\\
+
+$M = \lbrace \left( r_1, r_2 \right) \in \left( K \times S_1 \times S_2 \right) \times \left( K \times S_1 \times S_2 \right) \vert r_1 \left[ 1 \right] = r_2 \left[ 1 \right] \rbrace$ is an equivalence relation. We will prove this directly.
+
+First, we will show that $M$ is reflexive. Let $r \in K \times S_1 \times S_2$. We know that $r \left[ 1 \right] = r \left[ 1 \right]$. Thus, $\left( r, r \right) \in M$ and $M$ is reflexive.
+
+Next we will show that $M$ is symmetric. Let $r_1, r_2 \in K \times S_1 \times S_2$ such that $r_1 \neq r_2$ and $\left( r_1, r_2 \right) \in M$. We therefore know that $r_1 \left[ 1 \right] = r_2 \left[ 1 \right]$. Rearranging, we see that $r_2 \left[ 1 \right] = r_1 \left[ 1 \right]$. Thus, $\left( r_2, r_1 \right) \in M$ and $M$ is symmetric.
+
+Finally, we will show that $M$ is transitive. Let $r_1, r_2, r_3 \in K \times S_1 \times S_2$ such that $\left( r_1, r_2 \right), \left( r_2, r_3 \right) \in M$. We therefore know that $r_1 \left[ 1 \right] = r_2 \left[ 1 \right]$ and $r_2 \left[ 1 \right] = r_3 \left[ 1 \right]$. Substituting, we see that $r_1 \left[ 1 \right] = r_3 \left[ 1 \right]$. Thus, $\left( r_1, r_3 \right) \in M$ and $M$ is symmetric.
+
+$M$ is reflexive, symmetric, and transitive. Therefore, $M = \lbrace \left( r_1, r_2 \right) \in \left( K \times S_1 \times S_2 \right) \times \left( K \times S_1 \times S_2 \right) \vert r_1 \left[ 1 \right] = r_2 \left[ 1 \right] \rbrace$ is an equivalence relation. $\blacksquare$
+
+\end{enumerate} 
+
+Application:
+
+\begin{enumerate}
+
+\item What does the second proof tell us in terms of records and keys? Provide an example in which this might be helpful.\\
+
+The second proof tells us that if we have records corresponding to the same key in two different tables, then we can uniquely combine those records.
+
+\item What does the third proof tell us about organizing a set of records?\\
+
+The third proof tells us that we can partition a set of records based upon values of the attributes.
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Person 2 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 2 - One-to-Many Relationships}
+\horrule{0.5pt} \\
+
+Proofs:
+
+\begin{enumerate}
+
+\item Consider the functions $F_1 : K \rightarrow R_1$ where $R_1 \subseteq K \times S$ and $F_2 : S \rightarrow R_2$. Prove that $F_3 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F_1 $ and $ \left( s, r \right) \in F_2 \rbrace$ is a function.\\
+
+$F_3 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F_1 $ and $ \left( s, r \right) \in F_2 \rbrace$ is a function. We will prove this directly. In order to be a function, a relation must satisfy one condition: every element in the domain must be mapped to exactly one element in the codomain. Let $k \in K$. We know that there exists an $s \in S$ such that $\left( k, \left( k, s \right) \right) \in F_1$ because $F_1$ is a function. Furthermore, we know that there exists an $r \in R_2$ such that $\left( s, r \right) \in F_2$ because $F_2$ is a function. Thus, we know that $k$ corresponds to a unique element in $K \times R_2$, the element $\left( k, r \right)$. Therefore, $F_3 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F_1 $ and $ \left( s, r \right) \in F_2 \rbrace$ is a function. $\blacksquare$
+
+\item Consider the function $F : K \rightarrow R_1$ where $R_1 \subseteq K \times S$ and is onto (every element in $S$ is mapped to). Also consider the relation $M_1 = \lbrace \left( s, r \right) \in  S \times R_2 \vert s = r \left[ 1 \right] \rbrace$. $M_1$ is not a function, but every element in the domain, $S$, is related to at least one element in the codomain, $R_2$. Prove that $M_2 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F $ and $ \left( s, r \right) \in M_1 \rbrace$ is not a function.\\
+
+$M_2 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F $ and $ \left( s, r \right) \in M_1 \rbrace$ is not a function. We will prove this by contradiction. Suppose that $M_2$ is a function. That means that each element $k \in K$ is related to exactly one element $\left( k, r \right) \in R_2$. This means that there exist unique values $s \in S$ and $r \in R_2$ such that $\left( k, \left( k, s \right) \right) \in F$ and $\left( s, r \right) \in M_1$. However, if there exist unique values of $s$ and $r$ such that $\left( s, r \right) \in M_1$, then $M_1$ would be a function, as each element of its domain, $S$, corresponds to at least one element in the codomain. This is a contradiction, so $M_2$ cannot be a function. $M_2 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F $ and $ \left( s, r \right) \in M_1 \rbrace$ is not a function. $\blacksquare$
+
+\item Consider the relation $M = \lbrace \left( r_1, r_2 \right) \in \left( K \times \mathbb{N} \times S \right) \times \left( K \times \mathbb{N} \times S \right) \vert r_1 \left[ 1 \right] < r_2 \left[ 1 \right] \rbrace$. Determine and prove what type of order $M$ forms on $\left( K \times \mathbb{N} \times S \right)$.\\
+
+$M = \lbrace \left( r_1, r_2 \right) \in \left( K \times \mathbb{N} \times S \right) \times \left( K \times \mathbb{N} \times S \right) \vert r_1 \left[ 1 \right] < r_2 \left[ 1 \right] \rbrace$ forms a strict partial order on $K \times \mathbb{N} \times S$. We will prove this directly.
+
+Note that $M$ is not a total ordering, as $r_1 = \left( k_1, 9, s_1 \right)$ and $r_2 = \left( k_2, 9, s_2 \right)$ are not compared.
+
+First, we will show that $M$ is irreflexive. Let $r \in K \times \mathbb{N} \times S$. We can see that $r \left[ 1 \right] \not< r \left[ 1 \right]$. Thus $\left( r, r \right) \not\in M$ and $M$ is irreflexive.
+
+Now we will show that $M$ is antisymmetric. Let $r_1, r_2 \in K \times \mathbb{N} \times S$ such that $r_1 \neq r_2$ and $\left( r_1, r_2 \right) \in M$. We can see that $r_1 \left[ 1 \right] < r_2 \left[ 1 \right]$, so $r_2 \left[ 1 \right] \not< r_1 \left[ 1 \right]$. Thus, $\left( r_2, r_1 \right) \not\in M$ and $M$ is irreflexive.
+
+Finally, we will show that $M$ is transitive. Let $r_1, r_2, r_3 \in K \times \mathbb{N} \times S$ such that $\left( r_1, r_2 \right), \left( r_2, r_3 \right) \in M$. We can see that $r_1 \left[ 1 \right] < r_2 \left[ 1 \right]$ and $r_2 \left[ 1 \right] < r_3 \left[ 1 \right]$, so $r_1 \left[ 1 \right] < r_3 \left[ 1 \right]$. Thus, $\left( r_1, r_3 \right) \in M$ and $M$ is transitive.
+
+$M$ is irreflexive, antisymmetric, and transitive. Therefore, $M = \lbrace \left( r_1, r_2 \right) \in \left( K \times \mathbb{N} \times S \right) \times \left( K \times \mathbb{N} \times S \right) \vert r_1 \left[ 1 \right] < r_2 \left[ 1 \right] \rbrace$ forms a strict partial order on $K \times \mathbb{N} \times S$. $\blacksquare$
+
+\end{enumerate}
+
+Application:
+
+\begin{enumerate}
+
+\item What does the first proof tell us in terms of records and keys?\\
+
+The first proof tells us that if there is a one-to-one relationship between records of two different tables, then we can use the primary key from the first set of records to look up unique records from the second set.
+
+\item What does the second proof tell us in terms of records and keys?\\
+
+The second proof shows us that if there is a one-to-many relationship between records of two different tables, then we cannot use the primary key from the first set of records to look up unique records from the second set.
+
+\item What does the third proof tell us about organizing a set of records?\\
+
+The third proof shows us that we can sort, or order, records in a table; however, if we sort based upon attribute values then it is possible that not every pair of records is sorted.
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Person 3 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 3 - Expanding Databases}
+\horrule{0.5pt} \\
+
+Proofs:
+
+\begin{enumerate}
+
+\item Consider the functions $F_1 : K_1 \rightarrow R$ and $F_2 : K_2 \rightarrow R$, where $K_1 \cap K_2 = \lbrace \rbrace$. Prove that $F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function.\\
+
+$F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function. We will prove this directly. In order to be a function, a relation must satisfy one  condition: every element in the domain must be mapped to exactly one element in the codomain. Let $k \in K_1 \cup K_2$. Since $K_1 \cap K_2 = \lbrace \rbrace$, we know that $k \in K_1$ or $k \in K_2$, but not both. Consider the case where $k \in K_1$. Because $F_1$ is a function, we know that there exists a unique $r \in R$ such that $\left( k, r \right) \in F_1$. Similarly, if $k \in K_2$, then there exists a unique $r \in R$ such that $\left( k, r \right) \in F_2$. In either case, there exists a unique $r \in R$ such that $\left( k, r \right) \in F_3$. Thus, $F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function. $\blacksquare$
+
+\item Consider the functions $F_1 : K_1 \rightarrow R_1$ and $F_2 : K_2 \rightarrow R_2$, where $R_1, R_2 \subseteq R_3$ and $K_1 \cap K_2 = \lbrace \rbrace$. Prove that $F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R_3 \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function.
+
+$F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R_3 \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function. We will prove this directly. In order to be a function, a relation must satisfy one  condition: every element in the domain must be mapped to exactly one element in the codomain. Let $k \in K_1 \cup K_2$. Since $K_1 \cap K_2 = \lbrace \rbrace$, we know that $k \in K_1$ or $k \in K_2$, but not both. Consider the case where $k \in K_1$. Because $F_1$ is a function, we know that there exists a unique $r \in R_1$ such that $\left( k, r \right) \in F_1$. Similarly, if $k \in K_2$, then there exists a unique $r \in R_2$ such that $\left( k, r \right) \in F_2$. In either case, there exists a unique $r \in R_1 \cup R_2$ such that $\left( k, r \right) \in F_3$. Thus, $F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R_3 \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function. $\blacksquare$
+
+\item Consider the relation $M = \lbrace \left( r_1, r_2 \right) \in \mathbb{N} \rightarrow R \times \mathbb{N} \rightarrow R \vert r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right] \rbrace$. Determine and prove what type of order $M$ forms on $\mathbb{N} \rightarrow R$.\\
+
+$M = \lbrace \left( r_1, r_2 \right) \in \mathbb{N} \rightarrow R \times \mathbb{N} \rightarrow R \vert r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right] \rbrace$ forms a total order on $\mathbb{N} \rightarrow R$. We will prove this directly.
+
+Note that $M$ is a total ordering. The values of $r \left[ 0 \right]$ are unique because $\mathbb{N} \rightarrow R$ is a function. Furthermore, $\leq$ can be used to compare every pair of natural numbers. Thus, every pair of values in $\mathbb{N} \rightarrow R$ is compared.
+
+First, we will show that $M$ is reflexive. Let $r \in \mathbb{N} \rightarrow R$. We can see that $r \left[ 0 \right] \leq r \left[ 0 \right]$, so $\left( r, r \right) \in M$ and $M$ is reflexive.
+
+Next we will show that $M$ is antisymmetric. Let $r_1, r_2 \in \mathbb{N} \rightarrow R$ such that $r_1 \neq r_2$ and $\left( r_1, r_2 \right) \in M$. This means that $r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right]$. Because $r_1, r_2 \in \mathbb{N} \rightarrow R$ we know that $r_1 \left[ 0 \right] \neq r_2 \left[ 0 \right]$, so $r_2 \left[ 0 \right] \not\leq r_1 \left[ 0 \right]$. Thus, $\left( r_2, r_1 \right) \not\in M$ and $M$ is antisymmetric.
+
+Finally, we will show that $M$ is transitive. Let $r_1, r_2, r_3 \in \mathbb{N} \rightarrow R$ such that $\left( r_1, r_2 \right), \left( r_2, r_3 \right) \in M$. This means that $r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right]$ and $r_2 \left[ 0 \right] \leq r_3 \left[ 0 \right]$. Simplifying, we see that $r_1 \left[ 0 \right] \leq r_3 \left[ 0 \right]$. Thus, $\left( r_1, r_3 \right) \in M$ and $M$ is transitive.
+
+$M$ is reflexive, antisymmetric, and transitive. Furthermore, every pair of elements is compared. Therefore, $M = \lbrace \left( r_1, r_2 \right) \in \mathbb{N} \rightarrow R \times \mathbb{N} \rightarrow R \vert r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right] \rbrace$ forms a total order on $\mathbb{N} \rightarrow R$. $\blacksquare$
+
+\end{enumerate}
+
+Application:
+
+\begin{enumerate}
+
+\item What does the first proof tell us in terms of records and keys?
+
+We can add new records to our tables, provided that we use new unique keys.
+
+\item What does the second proof tell us in terms of records and keys?
+
+We can add new records to our tables, provided that we use new unique keys. Furthermore, we can include new, unique data to expand our set of records.
+
+\item What does the third proof tell us about organizing a set of records?
+
+The third proof shows us that we can sort, or order, records in a table, and when the sorting is done on the key, then every pair of elements will be sorted.
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Joint Work
+%----------------------------------------------------------------------------------------
+
+\section{Joint - Example}
+\horrule{0.5pt} \\
+
+In the joint exercise we will make a database from the collection of data presented to you. We will go through a series of exercises that will build up the database, modify the database, and query the database.
+
+\begin{enumerate}
+
+\item Build the Database
+
+In these exercises we will build our database.
+
+\begin{enumerate}
+
+\item Consider the first set of data. Create a list of tuples that describe the records in our database. e.g. ([Key] Id Number: Integer, Last Name: String, First Name: String). You should have two tables for student data (confidential and public data), one table for professor data, and one table for class data. You may add additional information, such as unique ID number to establish a primary key.
+
+Student Data: ( [Key] ID: String, Last Name: String, First Name: String, Gender: Male / Female, House: Gryffindor / Hufflepuff / Ravenclaw / Slytherin, Year: Int 1-7 )
+
+Confidential Student Data: ( [Key] ID: String, Blood Status: Muggle / Half / Pure )
+
+Class Data: ( [Key] ID: String, Name: String, Meeting 1: String, Meeting 2: String, Location: String, Professor ID: String )
+
+Professor Data: ( [Key]: ID: String, First Name: String, Last Name: String, Subject: String, Office: String )
+
+\item Make an Entity Relationship diagram that shows the relationships between our different data tables. See the sample below.
+
+\begin{centering}
+
+\includegraphics[scale=0.525]{ERDiagram2.png}
+
+\end{centering}
+
+\item Fill in the data tables that form our database and list them. Use only the data from the first set of data.
+
+\begin{centering}
+{\bf Student Data}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|l|l|l|c|,table head = \hline \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Gender & \bfseries House & \bfseries Year \\ \hline \endhead, late after line=\\ \hline ]%
+{student.csv}{ID=\id,First Name=\first, Last Name = \last,Gender=\gender,House=\house,Year=\year}%
+{\id & \first & \last & \gender & \house & \year}%
+
+}
+
+\begin{centering}
+{\bf Confidential Student Data}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|,table head = \hline \bfseries ID & \bfseries Blood Status \\ \hline \endhead, late after line=\\ \hline]%
+{confidentialstudent.csv}{ID=\id,Blood Status =\status}%
+{\id & \status}%
+
+}
+
+\begin{centering}
+{\bf Class Data}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries Name & \bfseries Meeting 1 & \bfseries Meeting 2 & \bfseries Location & \bfseries Prof ID \\ \hline \endhead, late after line=\\ \hline]%
+{class.csv}{ID=\id,Name=\name,Meeting Time 1=\meetingone,Meeting Time 2=\meetingtwo,Location=\location,Professor ID=\profid}%
+{\id & \name & \meetingone & \meetingtwo & \location & \profid}%
+
+}
+
+\begin{centering}
+{\bf Professor Data}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Subject & \bfseries Office \\ \hline \endhead, late after line=\\ \hline]%
+{prof.csv}{ID=\id,First Name=\first, Last Name = \last,Subject=\subject,Office=\office}%
+{\id & \first & \last & \subject & \office}%
+
+}
+
+\end{enumerate}
+
+\item Sorting the Data
+
+In these exercises we will sort tables in our database. For these items, consider some of the exercises done in the individual parts.
+
+\begin{enumerate}
+
+\item Provide a relation that imposes a strict total order upon the set of professor data. Show the professor data sorted by that relation.
+
+$M_1 = \lbrace \left( r_1, r_2 \right) \in$ Professor $\times$ Professor $| r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right] $ alphabetically $\rbrace$
+
+See above for the sorted data.
+
+\item Provide a relation that imposes a partial order upon the set of class data. Show the class data sorted by that relation.
+
+$M_2 = \lbrace \left( r_1, r_2 \right) \in$ Class $\times$ Class $| r_1 \left[ 1 \right] \left[ : -1 \right] = r_2 \left[ 1 \right] \left[ : -1 \right]$ and $r_1 \left[ 1 \right] \left[ -1 \right] \leq r_2 \left[ 1 \right] \left[ -1 \right] \rbrace$
+
+See above for the sorted data.
+
+\item Provide a relation that imposes an equivalence relation upon the set of student data. Show the student data sorted by that relation.
+
+$M_3 = \lbrace \left( r_1, r_2 \right) \in$ Student $\times$ Student $| r_1 \left[ 4 \right] = r_2 \left[ 4 \right] \rbrace$
+
+See above for the sorted data.
+
+\end{enumerate}
+
+\item Query the Database
+
+In these exercises we will query our database. For these items, consider some of the exercises done in the individual parts.
+
+\begin{enumerate}
+
+\item Create a query that returns information from both student tables. That is, make a function from the set of keys for students to a set of tuples of your creation that returns the full student record.
+
+$Q_1 = \lbrace \left( k, s_1, s_2 \right) \in $ SdtKey $\times$ Student $\times$ ConfidentialStudent $\vert k = s_1 \left[ 0 \right], k = s_2 \left[ 0 \right] \rbrace$\\
+
+{\scriptsize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Gender & \bfseries House & \bfseries Year & \bfseries ID & \bfseries Blood Status \\ \hline \endhead, late after line=\\ \hline]%
+{q1.csv}{ID=\idone,ID=\idtwo,First Name=\first,Last Name=\last,Gender=\gender,House=\house,Year=\year,ID=\idthree,Blood Status=\status}%
+{\idone & \idtwo & \first & \last & \gender & \house & \year & \idthree & \status}%
+
+}
+
+\item Create a query that returns student schedules. That is, make a relation from the set of keys for students to a set of tuples of your creation that returns full student schedules.
+
+$Q_2 = \lbrace \left( k, c \right) \in $ StdKey $\times$ Class $\vert \exists l \in $ LookupTable $ \ni k = l \left[ 0 \right], c \left[ 0 \right] = l \left[ 1 \right] \rbrace$
+
+{\scriptsize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries Name & \bfseries Meeting 1 & \bfseries Meeting 2 & \bfseries Location & \bfseries Prof ID \\ \hline \endhead, late after line=\\ \hline]%
+{q2.csv}{ID 1=\idone,ID=\idtwo,Name=\name,Meeting Time 1=\meetingone,Meeting Time 2=\meetingtwo,Location=\location,Professor ID=\profid}%
+{\idone & \idtwo & \name & \meetingone & \meetingtwo & \location & \profid}%
+
+}
+
+\item Create a query that returns class roster. That is, make a relation from the set of keys for classes to a set of tuples of your creation that returns full class rosters.
+
+$Q_3 = \lbrace \left( k, s \right) \in $ ClassKey $\times$ Student $\vert \exists l \in $ LookupTable $ \ni k = l \left[ l \right], s \left[ 0 \right] = l \left[ 0 \right] \rbrace$
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Gender & \bfseries House & \bfseries Year \\ \hline \endhead, late after line=\\ \hline]%
+{q3.csv}{ID 1=\idone,ID=\idtwo,First Name=\first,Last Name=\last,Gender=\gender,House=\house,Year=\year}%
+{\idone & \idtwo & \first & \last & \gender & \house & \year}%
+
+}
+
+\item Create a query that returns professor schedules. That is, make a relation from the set of keys for professors to a set of tuples of your creation that returns full professor schedules.
+
+$Q_4 = \lbrace \left( k, c \right) \in $ ProfKey $\times$ Class $\vert k = c \left[ 5 \right] \rbrace$
+
+{\scriptsize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries Name & \bfseries Meeting 1 & \bfseries Meeting 2 & \bfseries Location & \bfseries Prof ID \\ \hline \endhead, late after line=\\ \hline]%
+{q4.csv}{ID 1=\idone,ID=\idtwo,Name=\name,Meeting Time 1=\meetingone,Meeting Time 2=\meetingtwo,Location=\location,Professor ID=\profid}%
+{\idone & \idtwo & \name & \meetingone & \meetingtwo & \location & \profid}%
+
+}
+
+\item Provide a sample result from these four queries. That is, provide the full record for a single student, provide the full schedule for a single student, provide a full class roster for a single class, and provide the full schedule for a single professor.
+
+\end{enumerate}
+
+\item Modify the Database
+
+In these exercises we will modify our database to include additional student data.
+
+\begin{enumerate}
+
+\item Add the data from second set of data to the database. List any tables that were modified by the additional information.
+
+\begin{centering}
+{\bf Student Data}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|l|l|l|c|,table head = \hline \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Gender & \bfseries House & \bfseries Year \\ \hline \endhead, late after line=\\ \hline ]%
+{student2.csv}{ID=\id,First Name=\first, Last Name = \last,Gender=\gender,House=\house,Year=\year}%
+{\id & \first & \last & \gender & \house & \year}%
+
+}
+
+\newpage
+
+\begin{centering}
+{\bf Confidential Student Data}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|,table head = \hline \bfseries ID & \bfseries Blood Status \\ \hline \endhead, late after line=\\ \hline]%
+{confidentialstudent2.csv}{ID=\id,Blood Status =\status}%
+{\id & \status}%
+
+}
+
+\item Provide a sample result for each of the three queries above that changes with the new data.
+
+\begin{centering}
+{\bf $Q_1$}
+\end{centering}
+
+{\scriptsize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Gender & \bfseries House & \bfseries Year & \bfseries ID & \bfseries Blood Status \\ \hline \endhead, late after line=\\ \hline]%
+{q12.csv}{ID=\idone,ID=\idtwo,First Name=\first,Last Name=\last,Gender=\gender,House=\house,Year=\year,ID=\idthree,Blood Status=\status}%
+{\idone & \idtwo & \first & \last & \gender & \house & \year & \idthree & \status}%
+
+}
+
+\begin{centering}
+{\bf $Q_2$}
+\end{centering}
+
+{\scriptsize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries Name & \bfseries Meeting 1 & \bfseries Meeting 2 & \bfseries Location & \bfseries Prof ID \\ \hline \endhead, late after line=\\ \hline]%
+{q22.csv}{ID 1=\idone,ID=\idtwo,Name=\name,Meeting Time 1=\meetingone,Meeting Time 2=\meetingtwo,Location=\location,Professor ID=\profid}%
+{\idone & \idtwo & \name & \meetingone & \meetingtwo & \location & \profid}%
+
+}
+
+\begin{centering}
+{\bf $Q_3$}
+\end{centering}
+
+{\footnotesize
+
+\csvreader[longtable=|l|l|l|l|l|l|l|,table head = \hline \bfseries ID & \bfseries ID & \bfseries First Name & \bfseries Last Name & \bfseries Gender & \bfseries House & \bfseries Year \\ \hline \endhead, late after line=\\ \hline]%
+{q32.csv}{ID 1=\idone,ID=\idtwo,First Name=\first,Last Name=\last,Gender=\gender,House=\house,Year=\year}%
+{\idone & \idtwo & \first & \last & \gender & \house & \year}%
+
+}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

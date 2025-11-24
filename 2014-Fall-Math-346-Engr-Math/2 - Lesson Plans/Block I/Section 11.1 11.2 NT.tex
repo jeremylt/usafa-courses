@@ -1,0 +1,175 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{upgreek}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 346} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 11.1/11.2 Autonomous Systems and Stability of Linear Systems \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Know the definition of and apply terms from these sections (e.g., autonomous system, vector field, critical point, arc, periodic solution, stable, unstable).
+
+\item Understand and recognize the three types of solutions of an autonomous system.
+
+\item Find and classify the critical points of a linear autonomous system (stable/unstable, node/saddle/spiral point/center) via eigenvalues and/or trace-determinant analysis (2D only).
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problem}
+
+Given: $X' = \left( \begin{array} {cccc}
+1 & 1 & 0 & 0 \\
+1 & 1 & 0 & 0 \\
+0 & 0 & 3 & 0 \\
+0 & 0 & 0 & 5 \end{array} \right) X + \left( \begin{array} {c}
+e^t \\
+e^{2 t} \\
+t e^{3 t} \\
+t e^{3 t} \end{array} \right)$\\
+
+Want: Use variation of parameters to find the general solution of the given system.\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Autonomous Systems}
+
+Recall, an autonomous system is: a system that does not explicitly depend upon $t$\\
+
+If we think carefully about an autonomous system, we can see that the only three types of solutions for autonomous systems are:
+
+\begin{enumerate}
+
+\item 
+
+\item 
+
+\item 
+
+\end{enumerate}
+
+To MMA!
+
+\section{Stability}
+
+Also recall, a linear system is: a system that only has the dependent variables to the first power, i.e. it can be written in matrix form.\\
+
+In this section, we will focus on the stability of linear systems, and next time we will focus on the stability of non-linear systems.\\
+
+We will exclusively use eigenvalue analysis, as trace determinate analysis only works for 2D systems.\\
+
+A critical point is stable if:\\
+
+A critical point is unstable if:\\
+
+Trajectories near a critical point spirals if:\\
+
+Trajectories near a critical point does not spiral if:\\
+
+Example:\\
+
+Given: $X' = \left( \begin{array} {cccc}
+-5 & 5 & 1 \\
+4 & -5 & 1 \\
+0 & 0 & -2 \end{array} \right) X + \left( \begin{array} {c}
+0 \\
+1 \\
+0 \end{array} \right)$\\
+$ X_0 = \left( \begin{array} {c}
+1 \\
+2 \\
+3 \end{array} \right)$
+
+Want: Identify the critical point for the system of ODEs. Analyze the stability of the critical point, and verify the stability by plotting the solution to the differential equation.\\
+
+Solve:
+
+~\\
+
+~\\
+
+\end{document}

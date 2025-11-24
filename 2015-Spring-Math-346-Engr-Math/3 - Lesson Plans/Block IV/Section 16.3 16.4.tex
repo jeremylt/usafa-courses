@@ -1,0 +1,179 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 16.3 16.4 Line Integration Theorems \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Given a vector field determine if it is conservative and calculate the potential function (if it exists).
+
+\item Apply the Fundamental Theorem for Line Integrals (FTLI) to evaluate a line integral when appropriate.
+
+\item Explain the assumptions, various parts of the equation, and applications of the FTLI.
+
+\item Apply Green's theorem to compute various line integrals on simple closed curves.
+
+\item Explain the assumptions, parts of the equation, and applications of Green's theorem.
+
+\item Explain the physical interpretations of both forms of Green's theorem (curl-circulation/tangential and flux-divergence/normal), to include why both forms make intuitive sense.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Given: $\vec{F} \left( x, y \right) = \langle 2 x, e ^ y \rangle$, $C$: straight line from $\left( 0, 1 \right)$ to $\left( 5, 2 \right)$
+
+Want: $\int _ C \vec{F} \cdot d \vec{r}$\\
+
+Solve: $\vec{r} = \langle 5 t, t + 1 \rangle$, $t \in \left[ 0, 1 \right]$
+
+$\vec{r}' = \langle 5, 1 \rangle$
+
+$\int_C \langle 2x, e^y \rangle d \vec{r} = \int^1_0 \langle 10t, e^{t + 1} \rangle \cdot \langle 5, 1 \rangle dt = \int^1_0 \left( 50 t + e^{t + 1} \right) dt = 25 + e^2 - e$
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Fundamental Theorem of Line Integrals}
+
+FTLI adds the ability to shortcut line integrals in conservative vector fields.\\
+
+$\int_C \nabla f \cdot d\vec{r} = f \left( r \left( b \right) \right) - f \left( r \left( a \right) \right)$
+
+\subsection{Example}
+
+Given: $\vec{F} \left( x, y \right) = \langle 2 x, e ^ y \rangle$, $C$: any curve from $\left( 0, 1 \right)$ to $\left( 5, 2 \right)$
+
+Want: $\int _ C \vec{F} \cdot d \vec{r}$\\
+
+Solve: $curl \left( \vec{F} \right) = \vec{0}$, so the vector field is conservative.\\
+
+Potential Function: $f _ x = 2 x$, $f = x ^ 2$ and $f _ y = e ^ y$, $f = e ^ y$, so $f = x ^ 2 + e ^ y + C$\\
+
+$\int _ C \vec{F} \cdot d \vec{r} = f \left( 5, 2 \right) - f \left( 0, 1 \right) = 25 + e ^ 2 - 0 - e ^ 1 = 25 + e ^ 2 - e$
+
+\section{Green's Theorem}
+
+Green's Theorem adds the ability to shortcut line integrals along closed curves.
+
+\subsection{Simple Closed Curves}
+
+Green's Theorem requires simple closed curves with positive orientation.\\
+
+Simple: The curve does not intersect itself.\\
+
+Closed: The curve starts and stops at the same place.\\
+
+Positive Orientation: The curve is traversed counterclockwise, or the inside of the curve is always to the left.
+
+\subsection{Green's Theorem}
+
+$C$ is a simple closed curve with positive orientation, and $D$ is the region enclosed by $C$. If $P$ and $Q$ have continuous partial derivatives in $D$, then
+
+$\oint _ C P dx + Q dy = \int \int _ D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) d A$.
+
+\subsection{Examples}
+
+Find $\oint _ C \vec{F} \cdot d \vec{r}$ in the vector field $\vec{F} = \langle -y, x \rangle$, moving counterclockwise along the unit circle.\\
+
+Given: $\vec{F} = \langle -y, x \rangle$, $C$: the unit circle
+
+Want: $\oint _ C \vec{F} \cdot d \vec{r}$\\
+
+Solve: I can use Green's Theorem.
+
+$\oint _ C \vec{F} \cdot d \vec{r} = \int \int _ D \left( 1 + 1 \right) d A = \int ^ {2 \pi} _ 0 \int ^ 1 _ 0 2 r dr d \theta = 2 \pi$\\
+
+Find the work done on a particle as it moves along the path from $\left( 0, 0 \right)$ to $\left( 1, 1 \right)$ to $\left( 1, 2 \right)$ to $\left( 0, 1 \right)$ and back to $\left( 0, 0 \right)$ in the force field $\vec{F} = \langle sin \left( x \right), e ^ {x y} \rangle$.\\
+
+Given: $\vec{F} = \langle sin \left( x \right), e ^ { x y} \rangle$, $C$: the path from $\left( 0, 0 \right)$ to $\left( 1, 1 \right)$ to $\left( 1, 2 \right)$ to $\left( 0, 1 \right)$ and back to $\left( 0, 0 \right)$
+
+Want: $\oint _ C \vec{F} \cdot d \vec{r}$\\
+
+Solve: I can use Green's Theorem.
+
+$\oint _ C \vec{F} \cdot d \vec{r} = \int \int _ D \left( y e ^ {x y} - 0 \right) d A = \int ^ 1 _ 0 \int ^ {x + 1} _ x y e ^ {x y} dy dx \approx 2.39351$
+
+\subsection{Interpretation}
+
+Circulation-Curl: $\oint_C \vec{F} \cdot d \vec{r} = \int \int_D curl \left( \vec{F} \right) \cdot \hat{k} dA$\\
+
+Flux-Divergence: $\oint_c \vec{F} \cdot \hat{n} ds = \int \int_D div \left( \vec{F} \right) dA$
+
+\end{document}

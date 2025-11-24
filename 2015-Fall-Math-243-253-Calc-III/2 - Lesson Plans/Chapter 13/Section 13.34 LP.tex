@@ -1,0 +1,181 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 13.3/4 - Arc Length and Motion in Space \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Compute the length of a 2D or 3D curve using the arc length function $s \left( t \right)$
+
+\item Calculate the unit normal vector $\hat{N}$ for a curve given $\vec{r} \left( t \right)$, $\vec{r}' \left( t \right)$ or $\hat{T} \left( t \right)$; calculate the unit binormal vector $\hat{B}$ given $\vec{r} \left( t \right)$
+
+\item Describe the relationship between the unit tangent vector $\hat{T}$, the unit normal vector $\hat{N}$ and the unit binormal vector $\hat{B}$
+
+\item Convert between the position, velocity, and acceleration for space curves, and find their speed
+
+\item Decompose and interpret acceleration in terms of $\hat{T}$ and $\hat{N}$ using projections
+
+\item Apply concepts from Chapter 13 to solve projectile motion problems
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Calculate the angle of intersection between the curve $\vec{r}_1 \left( t \right) = \langle cos \left( t \right), sin \left( t \right), t \rangle$ and $\vec{r}_2 \left( t \right) = \langle -t, t - 1, \pi t \rangle$.\\
+
+Given: $\vec{r}_1 \left( t \right) = \langle cos \left( t \right), sin \left( t \right), t \rangle$ and $\vec{r}_2 \left( t \right) = \langle -t, t - 1, \pi t \rangle$
+
+Want: Angle of intersection\\
+
+Relationships: $\hat{T} \left( t \right) = \frac{\vec{r} \left( t \right)}{\lvert \vec{r} \left( t \right) \rvert}$\\
+
+Solve: First I need to find the point of intersection.
+
+$x$: $cos \left( s \right) = -t$ $y$: $sin \left( s \right) = t - 1$
+
+$sin \left( s \right) = - cos \left( s \right) - 1$ $=>$ $sin \left( s \right) + cos \left( s \right) = -1$
+
+$s = \pi \pm 2 n \pi, \frac{3 \pi}{2} \pm 2 n \pi$ $t = 1, 0$
+
+$z$: $s = \pi t$ $=>$ $s = \pi$, $t = 1$
+
+Intersection at $\left( -1, 0, \pi \right)$.\\
+
+Now I need the unit tangent vectors.
+
+$\vec{r}_1 ' \left( t \right) = \langle - sin \left( t \right), cos \left( t \right), 1 \rangle$ and $\lvert \vec{r}_1 ' \left( t \right) \rvert = \sqrt{2}$, so $\hat{T}_1 \left( t \right) = \frac{\langle - sin \left( t \right), cos \left( t \right), 1 \rangle}{\sqrt{2}}$
+
+ $\vec{r}_2 ' \left( t \right) = \langle -1, 1, \pi \rangle$ and $\lvert \vec{r}_2 ' \left( t \right) \rvert = \sqrt{2 + \pi ^2}$, so $\hat{T}_2 \left( t \right) = \frac{\langle -1, 1, \pi \rangle}{\sqrt{2 + \pi ^2}}$
+
+$\hat{T}_1 \left( \pi \right) = \frac{\langle - sin \left( \pi \right), cos \left( \pi \right), 1 \rangle}{\sqrt{2}} = \frac{\langle 0, 1, 1 \rangle}{\sqrt{2}}$ and $\hat{T}_2 \left( 1 \right) = \frac{\langle -1, 1, \pi \rangle}{\sqrt{2 + \pi ^2}}$\\
+
+Finally, I can find the angle between the unit tangent vectors at the point of intersection.
+
+$\hat{T}_1 \cdot \hat{T}_2 = \frac{1 + \pi}{\sqrt{4 + 2 \pi ^2}}$
+
+$\theta = arccos \left( \frac{1 + \pi}{\sqrt{4 + 2 \pi ^2}} \right)$\\
+
+English: The angle of intersection between the two curves is $arccos \left( \frac{1 + \pi}{\sqrt{4 + 2 \pi ^2}} \right)$.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Curves}
+
+Today we will set up a parametric equation describing the orbit of a satellite, set up a reference coordinate system centered upon the satellite, and calculate the distance that this satellite travels.
+
+\subsection{Curve of Intersection}
+
+First, we have a satellite in an elliptical orbit that lies in a plane inclined $30$ degrees from the north pole. The satellite is in an orbit that is $36,000$ km from Earth's axis of rotation at the closest point and $40,000$ km from Earth's axis of rotation at the furthest point. The satellite is furthest from the Earth when it is `top' and `bottom' of the orbit.\\
+
+What is the parametric equation that describes this orbit? It will be the curve of intersection between the orbital plane and an elliptic cylinder.\\
+
+Plane: The plane is inclined $30$ degrees from the north pole, so the normal vector is inclined $60$ degrees from the north pole. Thus, a normal vector for this plane could be $\vec{n} = \langle \frac{\sqrt{3}}{2}, 0, \frac{1}{2} \rangle$ and this plane passes through the origin. Therefore, the equation of this plane is $\sqrt{3}x + z = 0$.\\
+
+Cylinder: The equation of the ellipse, given the orientation of the plane, is $\frac{x^2}{40^2} + \frac{y^2}{36^2} = 1$.\\
+
+Intersection: The curve of intersection (orbit) is therefore given by 
+
+$\vec{r} \left( t \right) = \langle 40 cos \left( t \right), 36 sin \left( t \right), - 40 \sqrt{3} cos \left ( t \right) \rangle$.\\
+
+\subsection{Coordinate System}
+
+On any space curve, I can make a reference system centered upon the object on the curve that shows the direction of travel, the direction of turning (normal), and the binormal direction.\\
+
+Unit Tangent - A unit vector that is tangent to the curve\\
+
+$\hat{T} \left( t \right) = \frac{\vec{v} \left( t \right)}{\lvert \vec{v} \left( t \right) \rvert}$\\
+
+Unit Normal - A unit vector that is normal to the curve, this unit vector measures change in direction\\
+
+$\hat{N} \left( t \right) = \frac{\hat{T}' \left( t \right)}{\lvert \hat{T}' \left( t \right) \rvert}$\\
+
+Unit Binormal - A third direction to finish our reference system, orthogonal to both the unit tangent and unit normal vectors\\
+
+$\hat{B} \left( t \right) = \hat{T} \left( t \right) \times \hat{N} \left( t \right)$\\
+
+We can use the unit vectors to break acceleration into its tangential (change in speed) and normal (change in direction) components.
+
+\subsection{Arc Length}
+
+Distance is speed (yes, speed, not velocity) times time, so what would the equation for arc length be?\\
+
+$arclength = \int_{t_0}^{t_f} \lvert \vec{v} \left( t \right) \rvert dt$
+
+\end{document}

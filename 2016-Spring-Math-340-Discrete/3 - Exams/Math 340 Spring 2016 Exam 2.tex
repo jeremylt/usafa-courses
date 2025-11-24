@@ -1,0 +1,295 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{lineno} % Line numbers
+
+\usepackage{multicol} % Columns
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Midterm Exam 2 \\ % The section title
+\flushleft
+\textsc{Name:}\\ %add your name!!
+\flushleft
+\textsc{Section:}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section*{Directions} % Note: This command starts a new section
+
+{\bf Authorized Resources:} A writing utensil and any calculator. You may not share authorized resources during this exam.\\[-1ex]
+
+{\bf Time:} 50 minutes\\[-1ex]
+
+{\bf Grade:}\\[-1ex]
+
+\begin{tabular}{l c c}
+
+Problem & Grade & Percent \\[1ex]
+
+\hline \\ [-1ex]
+
+Problem 1 & & 10\% \\[1ex]
+
+Problem 2 & & 15\% \\[1ex]
+
+Problem 3 & & 10\% \\[1ex]
+
+Problem 4 & & 10\% \\[1ex]
+
+Problem 5 & & 15\% \\[1ex]
+
+Problem 6 & & 25\% \\[1ex]
+
+Problem 7 & & 15\% \\[1ex]
+
+\hline \\ [-1ex]
+
+Total & &
+
+\end{tabular}\\
+
+{\bf Academic Security:} This exam is released from academic security on 5 April 2016 at 1530. You may not discuss the exam contents or the course material with anyone other than your instructor before this time.\\[-1ex]
+
+{\bf Integrity:} Your honor is extremely important. This academic security policy is designed to help you succeed in meeting academic requirements while practicing the honorable behavior our country rightfully demands of its military. Do not compromise your integrity by violating academic security or by taking unfair advantage of your classmates.
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Problems
+%----------------------------------------------------------------------------------------
+
+\section{Problem 1 - 10\%}
+\horrule{0.5pt} \\
+
+Problem: Each of these statements is false. Find a counterexample for each. (That is, provide specific sets $A$, $B$, and $C$ that show that the statement is false for those sets.
+
+\begin{enumerate}
+
+\item For all sets $A$, $B$, and $C$, $A \times \left( B \cup C \right) = \left( A \times B \right) \cap \left( A \times C \right)$.
+
+\vspace{20mm}
+
+\item For all sets $A$ and $B$, if $A - B = \lbrace \rbrace$, then $A = B$.
+
+\vspace{20mm}
+
+\end{enumerate}
+
+\section{Problem 2 - 15\%}
+\horrule{0.5pt} \\
+
+Problem: Use the data in the provided table to answer the questions about $a_n$.\\
+
+\setlength{\columnsep}{-30mm}
+\begin{multicols}{2}
+
+\begin{tabular}{c|c c c}
+
+$n$ & $a_n$ & $\frac{a_n}{n^3}$ & $\frac{a_n}{n \log \left( n \right)}$\\
+
+\hline
+
+$1$ & $5.000$ & $5.000$ & 	-\\
+$2$ & $44.000$ & $5.500$ & $22.000$\\
+$3$ & $144.510$ & $5.352$ & $30.392$\\
+$4$ & $336.000$ & $5.250$ & $42.000$\\
+$5$ & $648.219$ & $5.186$ & $55.835$\\
+$6$ & $1111.020$ & $5.144$ & 	$71.634$\\
+$7$ & $1754.303$ & $5.115$	 & $89.271$\\
+$8$ & $2608.000$ & $5.094$ & 	$108.667$\\
+$9$ & $3702.059$ & $5.078$ & 	$129.763$\\
+$10$ & $5066.439$ & $5.066$ & $152.515$
+
+\end{tabular}
+
+\columnbreak
+
+\begin{enumerate}
+
+\item Is $a_n \in O \left( n^3 \right)$, $\Omega \left( n^3 \right),$ or $\Theta \left( n^3 \right)$? Provide values of $K, L,$ and $N$, as appropriate, to justify your position.
+
+\vspace{25mm}
+
+\item Is $a_n \in O \left( n \log \left( n \right) \right),$ $\Omega \left( n \log \left( n \right) \right),$ or $\Theta \left( n \log \left( n \right) \right)$? Provide values of $K, L,$ and $N$, as appropriate, to justify your position.
+
+\end{enumerate}
+
+\end{multicols}
+
+\newpage
+
+\section{Problem 3 - 10\%}
+\horrule{0.5pt} \\
+
+Problem: Convert the following statements to formal logic notation, set theory notation, or boolean algebra notation, as appropriate. Do not simplify the statements.\\
+
+{\large
+
+\begin{tabular}{c|c|c|c}
+
+ & Formal Logic & Set Theory & Boolean Algebra \\
+
+\hline
+ 
+Statement 1 & $p \vee \left( q \wedge r \right)$ & & \\
+
+\hline
+
+Statement 2 & & $A' \cup \lbrace \rbrace$ & \\
+
+\hline
+
+Statement 3 & & & $a + \left( 1 \cdot 0 \right)$
+
+\end{tabular}
+
+}
+
+\section{Problem 4 - 10\%}
+\horrule{0.5pt} \\
+
+Problem: Given the set $A = \lbrace 0, 1, 9 \rbrace$, answer the following questions:
+
+\begin{enumerate}
+
+\item What is $n \left( A \right)$?
+
+\vspace{20mm}
+
+\item List all elements of $\mathcal{P} \left( A \right)$.
+
+\vspace{20mm}
+
+\item What is $n \left( \mathcal{P} \left( A \right) \right)$?
+
+\vspace{20mm}
+
+\item List one partition of $A$ that contains at least two parts.
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 5 - 15\%}
+\horrule{0.5pt} \\
+
+Problem: Give an element-wise proof for the following: If $A \cap B = A$, then $A \cup B \subseteq B$.\\
+
+Proof:
+
+\vspace{170mm}
+
+Scratch:
+
+\newpage
+
+\section{Problem 6 - 25\%}
+\horrule{0.5pt} \\
+
+Problem: Let $A = \mathbb{Z}$ and $R = \lbrace \left( x, y \right) \in \mathbb{Z} \times \mathbb{Z} \vert x - y $ is even$\rbrace$. Prove that $R$ is an equivalence relation on $\mathbb{Z}$.\\
+
+Proof:
+
+\vspace{165mm}
+
+Scratch:
+
+\newpage
+
+\section{Problem 7 - 15\%}
+\horrule{0.5pt} \\
+
+Problem: Let $A = \lbrace 1, 2, 4, 8 \rbrace$ and $R = \lbrace 
+\left( 1, 2 \right), \left( 2, 1 \right), \left( 2, 2 \right), \left( 4, 4 \right), \left( 4, 8 \right), \left( 8, 4 \right), \left( 8, 8 \right) \rbrace$.
+
+\begin{enumerate}
+
+\item Draw an arrow diagram for this relation.
+
+\vspace{70mm}
+
+\item Is $R$ reflexive?
+
+{\bf Yes No} If not, provide a specific counterexample:
+
+\vspace{10mm}
+
+\item Is $R$ irreflexive?
+
+{\bf Yes No} If not, provide a specific counterexample:
+
+\vspace{10mm}
+
+\item Is $R$ symmetric?
+
+{\bf Yes No} If not, provide a specific counterexample:
+
+\vspace{10mm}
+
+\item Is $R$ antisymmetric?
+
+{\bf Yes No} If not, provide a specific counterexample:
+
+\vspace{10mm}
+
+\item Is $R$ transitive?
+
+{\bf Yes No} If not, provide a specific counterexample:
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,75 @@
+ID,Name,Meeting Time 1,Meeting Time 2,Location,Professor ID
+Ar3,Arithmancy 3,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 7A,SVA
+Ar4,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,SVA
+Ar5,Arithmancy 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 7A,SVA
+Ar6,Arithmancy 6,Tuesday 8:00 - 9:20,Thursday 2:00 - 3:20,Classroom 7A,SVA
+Ar7,Arithmancy 7,Tuesday 8:00 - 9:20,Thursday 2:00 - 3:20,Classroom 7A,SVA
+As1,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,ASA
+As2,Astronomy 2,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Astronomy Tower,ASA
+As3,Astronomy 3,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Astronomy Tower,ASA
+As4,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,ASA
+As5,Astronomy 5,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Astronomy Tower,ASA
+As6,Astronomy 6,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,ASA
+As7,Astronomy 7,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,ASA
+Ca3,Care 3,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Grounds,RHC
+Ca4,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,RHC
+Ca5,Care 5,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Grounds,RHC
+Ca6,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,RHC
+Ca7,Care 7,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,RHC
+Ch1,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,FFC
+Ch2,Charms 2,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 2E,FFC
+Ch3,Charms 3,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 2E,FFC
+Ch4,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,FFC
+Ch5,Charms 5,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 2E,FFC
+Ch6,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,FFC
+Ch7,Charms 7,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,FFC
+De1,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,AMD
+De2,Defense 2,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 3C,AMD
+De3,Defense 3,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 3C,AMD
+De4,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,AMD
+De5,Defense 5,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 3C,AMD
+De6,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,AMD
+De7,Defense 7,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,AMD
+Di3,Divination 3,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,North Tower,STD
+Di4,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,STD
+Di5,Divination 5,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,North Tower,STD
+Di6,Divination 6,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,North Tower,STD
+Di7,Divination 7,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,North Tower,STD
+He1,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,PSH
+He2,Herbology 2,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Greenhouses,PSH
+He3,Herbology 3,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Greenhouses,PSH
+He4,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,PSH
+He5,Herbology 5,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Greenhouses,PSH
+He6,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,PSH
+He7,Herbology 7,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,PSH
+Hi1,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,CBH
+Hi2,History 2,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4F,CBH
+Hi3,History 3,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 4F,CBH
+Hi4,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,CBH
+Hi5,History 5,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 4F,CBH
+Hi6,History 6,Monday 2:00 - 3:20,Thursday 8:00 - 9:20,Classroom 4F,CBH
+Hi7,History 7,Monday 2:00 - 3:20,Thursday 8:00 - 9:20,Classroom 4F,CBH
+Mu3,Muggle 3,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4B,CBM
+Mu4,Muggle 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4B,CBM
+Mu5,Muggle 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 4B,CBM
+Mu6,Muggle 6,Tuesday 8:00 - 9:20,Thursday 2:00 - 3:20,Classroom 4B,CBM
+Mu7,Muggle 7,Tuesday 8:00 - 9:20,Thursday 2:00 - 3:20,Classroom 4B,CBM
+Po1,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,SSP
+Po2,Potions 2,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Dungons,SSP
+Po3,Potions 3,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Dungons,SSP
+Po4,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,SSP
+Po5,Potions 5,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Dungons,SSP
+Po6,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,SSP
+Po7,Potions 7,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,SSP
+Ru3,Runes 3,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 6A,BBR
+Ru4,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,BBR
+Ru5,Runes 5,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 6A,BBR
+Ru6,Runes 6,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,Classroom 6A,BBR
+Ru7,Runes 7,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,Classroom 6A,BBR
+Tr1,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,MMT
+Tr2,Transfiguration 2,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 1B,MMT
+Tr3,Transfiguration 3,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 1B,MMT
+Tr4,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,MMT
+Tr5,Transfiguration 5,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 1B,MMT
+Tr6,Transfiguration 6,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,MMT
+Tr7,Transfiguration 7,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,MMT

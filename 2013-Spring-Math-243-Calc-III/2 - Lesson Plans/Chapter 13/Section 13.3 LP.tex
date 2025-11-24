@@ -1,0 +1,210 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 13.3 - Arc Length \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Compute the length of a $2$D or $3$D curve.
+
+\item Calculate the unit normal vector $\hat{N}$ for a curve, given $\vec{r} \left( t \right)$, $\vec{r} ' \left( t \right)$, or $\hat{T}$.
+
+\item Describe the geometric significance of the unit normal vector $\hat{N}$ of a curve.
+
+\item Explain why the unit normal vector $\hat{N}$ is always orthogonal to the unit tangent vector $\hat{T}$.
+
+\item Curvature is not an objective of this course.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Calculate the angle of intersection between the curve $\vec{r}_1 \left( t \right) = \langle cos \left( t \right), sin \left( t \right), t \rangle$ and $\vec{r}_2 \left( t \right) = \langle -t, t - 1, \pi t \rangle$.\\
+
+Given: $\vec{r}_1 \left( t \right) = \langle cos \left( t \right), sin \left( t \right), t \rangle$ and $\vec{r}_2 \left( t \right) = \langle -t, t - 1, \pi t \rangle$
+
+Want: Angle of intersection\\
+
+Relationships: $\hat{T} \left( t \right) = \frac{\vec{r} \left( t \right)}{\lvert \vec{r} \left( t \right) \rvert}$\\
+
+Solve: First I need to find the point of intersection.
+
+$x$: $cos \left( s \right) = -t$ $y$: $sin \left( s \right) = t - 1$
+
+$sin \left( s \right) = - cos \left( s \right) - 1$ $=>$ $sin \left( s \right) + cos \left( s \right) = -1$
+
+$s = \pi \pm 2 n \pi, \frac{3 \pi}{2} \pm 2 n \pi$ $t = 1, 0$
+
+$z$: $s = \pi t$ $=>$ $s = \pi$, $t = 1$
+
+Intersection at $\left( -1, 0, \pi \right)$.\\
+
+Now I need the unit tangent vectors.
+
+$\vec{r}_1 ' \left( t \right) = \langle - sin \left( t \right), cos \left( t \right), 1 \rangle$ and $\lvert \vec{r}_1 ' \left( t \right) \rvert = \sqrt{2}$, so $\hat{T}_1 \left( t \right) = \frac{\langle - sin \left( t \right), cos \left( t \right), 1 \rangle}{\sqrt{2}}$
+
+ $\vec{r}_2 ' \left( t \right) = \langle -1, 1, \pi \rangle$ and $\lvert \vec{r}_2 ' \left( t \right) \rvert = \sqrt{2 + \pi ^2}$, so $\hat{T}_2 \left( t \right) = \frac{\langle -1, 1, \pi \rangle}{\sqrt{2 + \pi ^2}}$
+
+$\hat{T}_1 \left( \pi \right) = \frac{\langle - sin \left( \pi \right), cos \left( \pi \right), 1 \rangle}{\sqrt{2}} = \frac{\langle 0, 1, 1 \rangle}{\sqrt{2}}$ and $\hat{T}_2 \left( 1 \right) = \frac{\langle -1, 1, \pi \rangle}{\sqrt{2 + \pi ^2}}$\\
+
+Finally, I can find the angle between the unit tangent vectors at the point of intersection.
+
+$\hat{T}_1 \cdot \hat{T}_2 = \frac{1 + \pi}{\sqrt{4 + 2 \pi ^2}}$
+
+$\theta = arccos \left( \frac{1 + \pi}{\sqrt{4 + 2 \pi ^2}} \right)$\\
+
+English: The angle of intersection between the two curves is $arccos \left( \frac{1 + \pi}{\sqrt{4 + 2 \pi ^2}} \right)$.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Arc Length}
+
+The two topics of interest to us from this chapter are Arc Length and the Unit Normal Vector. We will go into depth on the Unit Normal Vector after a quick example with Arc Length.
+
+\subsection{Arc Length}
+
+The formula for Arc Length from $a$ to $b$ is $L = \int_a^b \sqrt{\left( \frac{dx}{dt} \right) ^2 + \left( \frac{dy}{dt} \right) ^2 + \left( \frac{dz}{dt} \right)^2} dt = \int_a^b \lvert \vec{r} ' \left( t \right) \rvert dt.$\\
+
+Section 10.2 does a great explanation on the derivation of this formula, but you should be able to get some intuition on the logic behind the formula if you think about the distance formula.\\
+
+Reparametrize the helix $\vec{r} \left( t \right) = \langle 4 cos \left( t \right), 4 sin \left( t \right), 3 t \rangle$ in terms of arc length from the point $\left( 4, 0, 0 \right)$ in the direction of increasing $t$.\\
+
+Given: $\vec{r} \left( t \right) = \langle 4 cos \left( t \right), 4 sin \left( t \right), 3 t \rangle$
+
+Want: Reparametrize in terms of arc length from $\left( 4, 0, 0 \right)$\\
+
+Solve: First I need to find a formula for arc length from $\left( 4, 0, 0 \right)$, $s$, in terms of $t$.
+
+$\left( 4, 0, 0 \right)$ occurs at $t = 0$.
+
+$\frac{dx}{dt} = -4 sin \left( t \right)$, $\frac{dy}{dt} = 4 cos \left( t \right)$, and $\frac{dz}{dt} = 3$
+
+$s \left( t \right) = \int_0^t \sqrt{16 sin ^2 \left( u \right) + 16 cos ^2 \left( u \right) + 9} du = \int_0^t 5 du = 5 t$
+
+$t \left( s \right) = \frac{s}{5}$\\
+
+Now I can substitute $t \left( s \right)$ into $\vec{r} \left( t \right)$.
+
+$\vec{r} \left( t \left( s \right) \right) = \langle 4 cos \left( \frac{s}{5} \right), 4 sin \left( \frac{s}{5} \right), \frac{3s}{5} \rangle$
+
+\subsection{Unit Normal Vector}
+
+The formula for the Unit Normal Vector is $\hat{N} = \frac{\hat{T}}{\lvert \hat{T} \rvert}$.\\
+
+Let's sketch a $2$D representation of the relationship between the curve defined by $\vec{r}$, $\hat{T}$, and $\hat{N}$.\\
+
+It may not be obvious to you why the derivative of the unit tangent vector is orthogonal to the unit tangent vector. I want to follow the book's explanation on page $858$.\\
+
+The book directs us to look at Example 4 in section 13.2. Let's work through that example.\\
+
+Note that because $\lvert \vec{r} \left( t \right) \rvert$ is constant, $\vec{r} \left( t \right) \cdot \vec{r} \left( t \right) = \lvert \vec{r} \left( t \right) \rvert ^2 = c^2$. Differentiating yields $0 = \frac{d}{dt} \left[ \vec{r} \left( t \right) \cdot \vec{r} \left( t \right) \right] = \vec{r} ' \left( t \right) \cdot \vec{r} \left( t \right) + \vec{r} \left( t \right) \cdot \vec{r} ' \left( t \right) = 2 \vec{r} ' \left( t \right) \cdot \vec{r} \left( t \right)$. Thus, $\vec{r} ' \left( t \right) \cdot \vec{r} \left( t \right) 0$ and $\vec{r} ' \left( t \right)$ is orthogonal to $\vec{r} \left( r \right)$.\\
+
+When reading the book, it is very important to follow the author's logic and make sure you try to work through the proofs and examples.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 6 Problems 1 - 7
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 13.4
+
+Webwork: Lesson 6  Problems 8 - 11
+
+Stewart: Section 13.3 Problem 15, 65
+
+Mathematica: Stewart Section 13.3 Problem 10
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 13.3
+
+\end{document}

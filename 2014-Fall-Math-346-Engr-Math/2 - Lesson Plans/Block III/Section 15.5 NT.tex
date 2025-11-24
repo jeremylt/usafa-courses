@@ -1,0 +1,171 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{upgreek}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 346} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 15.5 Fast Fourier Transforms \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand the discrete Fourier transform so that you can transform discrete data.
+
+\item Explain what the discrete Fourier transform accomplishes.
+
+\item Explain how the FFT achieves computational efficiency.
+
+\item Explain the role of FFTs in engineering applications.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problem}
+
+Given: $a^2 u_{xx} = u_{tt}, - \infty < x < \infty, t > 0$ \\
+
+Want: Identify the required information to solve the PDE with each transformation (Laplace, Fourier, Sine, and Cosine). \\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Discrete Fourier Transform}
+
+With real data we receive discrete datapoints rather than a function. The discrete Fourier transform is designed for this type of information.\\
+
+Discrete Fourier Series: $x_n = \sum_{k = 0}^{N - 1} X_k e^{i 2 \pi k n / N}$\\
+
+Discrete Fourier Transform: $X_k = \frac{1}{N} \sum_{n = 0} ^{N - 1} f \left( n T \right) e^{- i 2 \pi k n / N}$\\
+
+$T$: sampling rate, length of sampling interval
+
+Note: $e^{i 2 \pi k n / N}$ is periodic\\
+
+Rather than calculating each $X_k$, we can instead write this as a system of equations and solve for each $X_k$ (believe it or not, it is actually more computationally efficient)\\
+
+$x_0 = X_0 e^{i 2 \pi (0) (0) /N}  + X_1 e^{i 2 \pi (1) (0) /N}  + \cdots + X_{N - 1} e^{i 2 \pi (N - 1) (0) /N}$
+
+$x_1 = X_0 e^{i 2 \pi (0) (1) /N}  + X_1 e^{i 2 \pi (1) (1) /N}  + \cdots + X_{N - 1} e^{i 2 \pi (N - 1) (1) /N}$
+
+$\cdots$
+
+$x_{N - 1} = X_0 e^{i 2 \pi (0) (N - 1) /N}  + X_1 e^{i 2 \pi (1) (N - 1) /N}  + \cdots + X_{N - 1} e^{i 2 \pi (N - 1) (N - 1) /N}$\\
+
+Or using matrices:\\
+
+$F_N = $\\
+
+~\\
+
+$c = \frac{1}{N} \overline{F}_N f$ and $f = c F_N$
+
+\section{Fast Fourier Transform}
+
+I'll leave reading up on aliasing and the sampling theorem to you (p 768 - 770). Let's talk about how to speed up the DFT in the matrix format we described above.\\
+
+Notice that $F_{2^N} = \left[ \begin{array}{cc}
+I_{2^{N - 1}} & D_{2^{N - 1}}\\
+I_{2^{N - 1}} & - D_{2^{N - 1}}\end{array} \right]
+\left[ \begin{array}{cc}
+F_{2^{N - 1}} & 0\\
+0 & F_{2^{N - 1}}\end{array} \right] P$\\
+
+$P$ permutes the rows of a matrix to order the even subscripts on top and odd subscripts on the bottom
+
+$D_{2^{N - 1}} =  \left[ \begin{array}{cccc}
+e^{i 2 \pi (1) (0) / 2^N} & & &\\
+ & e^{i 2 \pi (1) (2) / 2^N} & & \\
+ & & \cdots & \\
+ & & & e^{i 2 \pi (1) (2^{N - 1}) / 2^N} \end{array} \right]$
+
+We can use this fact to rewrite one larger DFT as two smaller, faster DFTs. Hence, a FFT. (What needs to be true for the split to work?)
+
+\end{document}

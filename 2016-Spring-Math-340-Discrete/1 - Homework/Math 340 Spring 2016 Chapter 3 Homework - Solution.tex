@@ -1,0 +1,459 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Chapter 3 Homework \\ % The section title
+\textsc{Solution}\\ %add your name!!
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{Assignment Summary} % Note: This command starts a new section
+
+\subsection{References}
+
+Fill in detailed documentation here
+
+\subsection{Self Assessment}
+
+\begin{tabular}{l | l | l} % Note: This code starts a table with three left (l) justified columns separated by lines (|)
+
+Problem & Date Completed & Estimated Grade\\ % Fill in this table with your values
+
+\hline % Note: \hline... as in horizontal line
+
+3.1 \#27 & 31 Dec 2015 & A+ \\ % Note: & separates columns in the table
+
+\hline
+
+3.2 \#24 & & \\% Note: \\ begins a new paragraph, or a new line in a table
+
+\hline
+
+3.3 \#10 & & \\
+
+\hline
+
+3.4 \#9/11 & & \\
+
+\hline
+
+1.3 \#9 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+2.4 \#13 & \multicolumn{1}{c|}{---} &
+
+\end{tabular} % Note: This finished the table
+
+\subsection{Instructor Assessment}
+
+\begin{tabular} {l | l | l | l} % I fill this part in
+
+Completion & Timeliness & Selected Problem & Review Problem\\
+
+\hline
+
+ & & &\\
+ 
+ & & &
+
+\end{tabular}\\
+
+\begin{tabular} {l l}
+
+A+ & Perfect\\
+
+A & Exemplary: Few minor errors\\
+
+B & Above Average: Multiple minor errors\\
+
+C & Average: Understand key idea(s)\\
+
+D & Deficient: Misunderstanding key idea(s)\\
+
+F & Failing: Significant progress, no understanding\\
+
+F- & Failing: Some progress on problem\\
+
+0 & Failing: No progress on problem
+
+\end{tabular}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Problems
+%----------------------------------------------------------------------------------------
+
+\section{Problem 3.1 \#27}
+\horrule{0.5pt} \\
+
+Problem: A certain club is forming a recruitment committee consisting of five of its members. They have calculated that there are $8,568$ different ways to form such a committee. The club has two members named Jack and Jill. They have calculated that $2,380$ of the potential committees have Jack on them, $2,380$ have Jill, $1,820$ have Jack but not Jill, $1,820$ have Jill but not Jack. and $560$ have both Jack and Jill.
+
+\begin{enumerate}
+
+\item How many committees have either Jack or Jill?
+
+\item How many committees have neither Jack nor Jill?
+
+\item Jack and Jill are car-pooling, so they insist that if either one is on the committee, the other person must also be on the committee. How many committees meet this condition.
+
+\item Jack and Jill have had a fight. Jack says, ``If Jill is on the committee, I won't be.'' Jill says, ``Likewise.'' How many of the committees meet this condition?
+
+\end{enumerate}
+
+Solution:\\
+
+Let $C$ be the set of all possible committees, $A$ be the set of all committees that have Jack, and $I$ be the set of all committees that have Jill. Note that $n \left( C \right) = 8,568$, $n \left( A \right) = 2,380$, $n \left( I \right) = 2,380$, $n \left( A  - I \right) = 1,820$, $n \left( I - A \right) = 1,820$, and $n \left( A \cap I \right) = 560$.
+
+\begin{enumerate}
+
+\item How many committees have either Jack or Jill?
+
+$n \left( A \cup I \right) = n \left( A \right) + n \left( I \right) - n \left( A \cap I \right) = 4,200$
+
+\item How many committees have neither Jack nor Jill?
+
+$n \left( \left( A \cup I \right)' \right) = n \left( C \right) - n \left( A \cup I \right) = 4,368$
+
+\item Jack and Jill are car-pooling, so they insist that if either one is on the committee, the other person must also be on the committee. How many committees meet this condition.
+
+$n \left( C \right) - n \left( A - I \right) - n \left( I - A \right) = 4,928$
+
+\item Jack and Jill have had a fight. Jack says, ``If Jill is on the committee, I won't be.'' Jill says, ``Likewise.'' How many of the committees meet this condition?
+
+$n \left( \left( A \cap I \right)' \right) = n \left( C \right) - n \left( A \cap I \right) = 8,008$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 3.2 \#24}
+\horrule{0.5pt} \\
+
+Problem: Use mathematical induction to prove that for every $n \geq 1$, if a set has $n$ elements, then its power set has $2^n$ elements.\\
+
+Solution:\\
+
+Proof: For every $n \geq 1$, if a set has $n$ elements, then its power set has $2^n$ elements. We will prove this by induction.\\
+
+First the base case. If a set has $n$ element, then its power set has $2$ elements, the entire set or the empty set. Our formula states that the power set has $2^1 = 2$ elements. Thus the formula holds for the base case.\\
+
+Now the induction. We assume that if a set has $n - 1$ element, then its power set has $2^{n - 1}$ elements for some $n \geq 2$. Now consider a set with $n$ elements. We will exclude one of these elements temporarily. By the inductive hypothesis, there are $2^{n - 1}$ subsets that do not contain this element. Therefore, there are $2^{n - 1}$ subsets that do contain this element. Thus, there are $2 \cdot 2^{n - 1}$ possible subsets of this $n$ element set. The formula holds for the inductive case.\\
+
+The formula holds for both the base case and the inductive case. Therefore, but the principle of mathematical induction, for every $n \geq 1$, if a set has $n$ elements, then its power set has $2^n$ elements. $\blacksquare$
+
+\newpage
+
+\section{Problem 3.3 \#10}
+\horrule{0.5pt} \\
+
+Problem: Give element-wise proofs of the following properties from Theorem 6:
+
+\begin{enumerate}
+
+\item (Commutative property) $A \cup B = B \cup A$
+
+\item (Distributive property) $A \cap \left( B \cup C \right) = \left( A \cap B \right) \cup \left( A \cap C \right)$
+
+\item (Absorption property) $A \cap \left( A \cup B \right) = A$
+
+\item (DeMorgan's law) $\left( A \cup B \right)' = A' \cap B'$
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item Proof: (Commutative property) For any sets $A$ and $B$, $A \cup B = B \cup A$. We will prove this directly.\\
+
+Let $x$ be an element of $\left( A \cup B \right)$. By definition of union, $x \in A$ or $x \in B$. Therefore $x \in \left( B \cup A \right)$ and $\left( A \cup B \right) \subseteq \left( B \cup A \right)$.\\
+
+Let $x$ be an element of $\left( B \cup A \right)$. By definition of union, $x \in B$ or $x \in A$. Therefore $x \in \left( A \cup B \right)$ and $\left( B \cup A \right) \subseteq \left( A \cup B \right)$.\\
+
+We know $\left( A \cup B \right) \subseteq \left( B \cup A \right)$ and $\left( B \cup A \right) \subseteq \left( A \cup B \right)$. Therefore, for any sets $A$ and $B$, $A \cup B = B \cup A$. $\blacksquare$
+
+\item (Distributive property) For any sets $A$, $B$, and $C$, $A \cap \left( B \cup C \right) = \left( A \cap B \right) \cup \left( A \cap C \right)$. We will prove this directly.\\
+
+Let $x$ be an element of $A \cap \left( B \cup C \right)$. By definition of intersection $x \in A$ and $x \in B \cup C$. By the definition of union, $x \in B$ or $x \in C$. Therefore $x \in A \cap B$ or $x \in A \cap C$. Thus $x \in \left( A \cap B \right) \cup \left( A \cap C \right)$ and $A \cap \left( B \cup C \right) \subseteq \left( A \cap B \right) \cup \left( A \cap C \right)$.\\
+
+Let $x$ be an element of $A \cap \left( A \cap B \right) \cup \left( A \cap C \right)$. By definition of union $x \in A \cap B$ or $x \in A \cap C$. By the definition of intersection, $x \in A$ and $x \in B$ or $x \in A$ and $x \in C$. Therefore $x \in A$ and $x \in B$ or $x \in C$. Thus $x \in A \cap \left( B \cup C \right)$ and $\left( A \cap B \right) \cup \left( A \cap C \right) \subseteq A \cap \left( B \cup C \right)$.\\
+
+We know $A \cap \left( B \cup C \right) \subseteq \left( A \cap B \right) \cup \left( A \cap C \right)$ and $\left( A \cap B \right) \cup \left( A \cap C \right) \subseteq A \cap \left( B \cup C \right)$. Therefore, for any sets $A$, $B$, and $C$, $A \cap \left( B \cup C \right) = \left( A \cap B \right) \cup \left( A \cap C \right)$. $\blacksquare$
+
+\item (Absorption property) For any sets $A$ and $B$, $A \cap \left( A \cup B \right) = A$. We will prove this directly.\\
+
+Let $x$ be an element of $A \cap \left( A \cup B \right)$. By the definition of intersection, $x \in A$ and $x \in A \cup B$. Therefore $x \in A$ and $A \cap \left( A \cup B \right) \subseteq A$.\\
+
+Let $x$ be an element of $A$. Therefore $x \in A$ or $x \in B$. By the definition of union, $x \in A \cup B$ and by the definition of intersection, $x \in A \cap \left( A \cup B \right)$. Therefore $A \subseteq A \cap \left( A \cup B \right)$.\\
+
+We know $A \cap \left( A \cup B \right) \subseteq A$ and $A \subseteq A \cap \left( A \cup B \right)$. Therefore, for any sets $A$ and $B$, $A \cap \left( A \cup B \right) = A$. $\blacksquare$
+
+\item (DeMorgan's law) For any sets $A$ and $B$, $\left( A \cup B \right)' = A' \cap B'$. We will prove this directly.\\
+
+Let $x$ be an element of $\left( A \cup B \right)'$. By the definitions of compliment $x \not\in A \cup B$. Therefore, by the definition of union, $x \not\in A$ and $x \not\in B$. Thus, $x \in A'$ and $x \in B'$. Therefore, by the definition of intersection, $x \in A' \cap B'$ and $\left( A \cup B \right)' \subseteq A' \cap B'$.\\
+
+Let $x$ be an element of $A' \cap B'$. By the definition of intersection, $x \in A'$ and $x \in B'$. Thus, by the definition of compliment, $x \not\in A$ and $x \not\in B$. Thus, by the definition of union, $x \not\in A \cup B$. Therefore, by the definition of compliment, $x \in \left( A \cup B \right)'$ and $A' \cap B' \subseteq \left( A \cup B \right)'$.\\
+
+We know $\left( A \cup B \right)' \subseteq A' \cap B'$ and $A' \cap B' \subseteq \left( A \cup B \right)'$. Therefore, for any sets $A$ and $B$, $\left( A \cup B \right)' = A' \cap B'$. $\blacksquare$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 3.4 \#9/11}
+\horrule{0.5pt} \\
+
+Problem: Consider the set of all divisors of $30$, $S = \lbrace 1, 2, 3, 5, 6, 10, 15, 30 \rbrace$. Define operations $\cdot$ and $+$ by $a \cdot b = gcd \left( a, b \right)$ and $a + b = lcm \left( a, b \right)$. (By $gcd$ we mean the greatest common divisor, and by $lcm$ we mean least common multiple.)
+
+\begin{enumerate}
+
+\item Fill out a ``multiplication'' and ``addition'' table to show the result of doing the operations.
+
+\item There is an element of $S$ that acts as an identity for multiplication. (If we call this element $u$, it will be true that for any element $a$, $a \cdot u = a$.) Which element has this property?
+
+\item There is an element of $S$ that acts as an identity for addition. (If we call this element $z$, it will be true that for any element $a$, $a + z = a$.) Which element has this property?
+
+\item For each element $a$ of the set, define $a'$ as the element that satisfies both $a \cdot a' = z$ and $a + a' = u$, where $z$ and $u$ are the elements determined in the previous steps. Calculate $a'$ for each element of $S$.
+
+\item Do you think this set with these operations $( \cdot, +,$ and, $' )$ forms a Boolean algebra? To decide, you need to decide if the properties (a), (c), (d), and (e) are true. What elements play the role of $1$ and $0$?
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item Fill out a ``multiplication'' and ``addition'' table to show the result of doing the operations.\\
+
+
+
+\begin{tabular}{c|c c c c c c c c}
+
+$\cdot$ & $1$ & $2$ & $3$ & $5$ & $6$ & $10$ & $15$ & $30$\\
+
+\hline
+
+$1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$\\
+
+$2$ & $1$ & $2$ & $1$ & $1$ & $2$ & $2$ & $1$ & $2$\\
+
+$3$ & $1$ & $1$ & $3$ & $1$ & $2$ & $1$ & $3$ & $3$\\
+
+$5$ & $1$ & $1$ & $1$ & $5$ & $1$ & $5$ & $5$ & $5$\\
+
+$6$ & $1$ & $2$ & $3$ & $1$ & $6$ & $2$ & $3$ & $6$\\
+
+$10$ & $1$ & $2$ & $1$ & $5$ & $2$ & $10$ & $5$ & $10$\\
+
+$15$ & $1$ & $1$ & $3$ & $5$ & $3$ & $5$ & $15$ & $15$\\
+
+$30$ & $1$ & $2$ & $3$ & $5$ & $6$ & $10$ & $15$ & $30$
+
+\end{tabular}\\
+
+\begin{tabular}{c|c c c c c c c c}
+
+$+$ & $1$ & $2$ & $3$ & $5$ & $6$ & $10$ & $15$ & $30$\\
+
+\hline
+
+$1$ & $1$ & $2$ & $3$ & $5$ & $6$ & $10$ & $15$ & $30$\\
+
+$2$ & $2$ & $2$ & $6$ & $10$ & $6$ & $10$ & $30$ & $30$\\
+
+$3$ & $3$ & $6$ & $3$ & $15$ & $6$ & $30$ & $15$ & $30$\\
+
+$5$ & $5$ & $10$ & $15$ & $5$ & $30$ & $10$ & $15$ & $30$\\
+
+$6$ & $6$ & $6$ & $6$ & $30$ & $6$ & $30$ & $30$ & $30$\\
+
+$10$ & $10$ & $10$ & $30$ & $10$ & $30$ & $10$ & $30$ & $30$\\
+
+$15$ & $15$ & $30$ & $15$ & $15$ & $30$ & $30$ & $15$ & $30$\\
+
+$30$ & $30$ & $30$ & $30$ & $30$ & $30$ & $30$ & $30$ & $30$
+
+\end{tabular}
+
+\item There is an element of $S$ that acts as an identity for multiplication. (If we call this element $u$, it will be true that for any element $a$, $a \cdot u = a$.) Which element has this property?
+
+$u = 30$
+
+\item There is an element of $S$ that acts as an identity for addition. (If we call this element $z$, it will be true that for any element $a$, $a + z = a$.) Which element has this property?
+
+$z = 1$
+
+\item For each element $a$ of the set, define $a'$ as the element that satisfies both $a \cdot a' = z$ and $a + a' = u$, where $z$ and $u$ are the elements determined in the previous steps. Calculate $a'$ for each element of $S$.
+
+\begin{tabular}{c|c}
+
+$a$ & $a'$\\
+
+\hline
+
+$1$ & $30$\\
+
+$2$ & $15$\\
+
+$3$ & $10$\\
+
+$5$ & $6$\\
+
+$6$ & $5$\\
+
+$10$ & $3$\\
+
+$15$ & $2$\\
+
+$30$ & $1$
+
+\end{tabular}
+
+\item Do you think this set with these operations $( \cdot, +,$ and, $' )$ forms a Boolean algebra? To decide, you need to decide if the properties (a), (c), (d), and (e) are true. What elements play the role of $1$ and $0$?
+
+\begin{enumerate}
+
+\item Commutative \checkmark (order doesn't matter in $lcm$ and $gcd$ calculations)
+
+\setcounter{enumii}{2}
+
+\item Distributive \checkmark ($gcd \left( a, lcm \left( b, c \right) \right) = lcm \left( gcd \left( a, b \right), gcd \left( a, c \right) \right)$, $lcm \left( a, gcd \left( b, c \right) \right) = gcd \left( lcm \left( a, b \right), lcm \left( a, c \right) \right)$)
+
+\item Identity \checkmark (See Parts 2 and 3)
+
+\item Negation \checkmark (See Part 4)
+
+\end{enumerate}
+
+$30$ plays the role of $1$ and $1$ plays the role of $0$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 1.3 \#9}
+\horrule{0.5pt} \\
+
+Problem: Use the letter $s$ to represent the statement ``Chris likes to play soccer,'' $r$ for ``Chris likes to read,'' and $p$ for ``Chris likes to eat pizza.'' As before, use these names along with the basic logic operations to write each of the following English sentences in symbolic logic notation:
+
+\begin{enumerate}
+
+\item Chris likes pizza but he does not like soccer.
+
+\item Chris likes to read and eat pizza, or he likes to play soccer.
+
+\item Chris does not like to eat pizza, but he likes to play soccer or read.
+
+\item Chris likes to do two of these things but not all three.
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item $p \wedge \neg s$
+
+\item $\left( r \wedge p \right) \vee s$
+
+\item $\neg p \wedge \left( s \vee r \right)$
+
+\item $\left( s \wedge r \wedge \neg p \right) \vee \left( s \wedge \neg r \wedge p \right) \vee \left( \neg s \wedge r \wedge p \right)$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 2.4 \#13}
+\horrule{0.5pt} \\
+
+Problem:
+
+\begin{enumerate}
+
+\item Prove by induction on $n \geq 1$ that the sum of $n$ rational numbers is a rational number.
+
+\item Prove by induction on $n \geq 1$ that the average of $n$ rational numbers is a rational number.
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item If $n \geq 1$, the sum of $n$ rational numbers is a rational number. We will prove this by induction.\\
+
+First the base case. The sum of a single rational number is that rational number. Therefore the base case holds.\\
+
+Now the induction. We assume that the sum of $n - 1$ rational numbers is a rational number for some $n \geq 2$. Now let's consider the sum of $n$ rational numbers. The sum of the first $n - 1$ of these rational numbers is a rational number by the inductive hypothesis. We can therefore represent this sum as $r_1 + r_2 + r_3 + \cdots + r_{n - 1} + r_n = s_{n - 1} + r_n$, where $s_{n - 1}$ is the sum of the first $n - 1$ numbers. By the definition of rational numbers $s_{n - 1} = \frac{a}{b}$ and $r = \frac{c}{d}$, where $a$, $b$, $c$, and $d$ are integers. Adding and simplifying, we see that $s_{n - 1} + r_n = \frac{a d + b c}{b d}$. By closure, $e = a d + b c$ and $f = b d$ are integers. Thus $r_1 + r_2 + r_3 + \cdots + r_{n - 1} + r_n = \frac{e}{f}$ is also a rational number. Thus the inductive case holds.\\
+
+The base case and the inductive case holds. Therefore, by the principle of mathematical induction, if $n \geq 1$, the sum of $n$ rational numbers is a rational number. $\blacksquare$
+
+\item If $n \geq 1$, the average of $n$ rational numbers is a rational number. We will prove this by induction.\\
+
+First the base case. The average of a single rational number is that rational number. Therefore the base case holds.\\
+
+Now the induction. We assume that the average of $n - 1$ rational numbers is a rational number for some $n \geq 2$. Now let's consider the average of $n$ rational numbers. The average of the first $n - 1$ of these rational numbers is a rational number by the inductive hypothesis. We can therefore represent this average as $\frac{r_1 + r_2 + \cdots + r_{n - 1} + r_n}{n} = \frac{a_{n - 1} \left( n - 1 \right) + r_n}{n}$, where $a_{n - 1}$ is the average of the first $n - 1$ numbers. By the definition of rational numbers $a_{n - 1} = \frac{a}{b}$ and $r = \frac{c}{d}$, where $a$, $b$, $c$, and $d$ are integers. The average of these $n$ rational numbers is therefore $\frac{a_{n - 1} \left( n - 1 \right) + r_n}{n}$. Substituting and simplifying, we see that $\frac{a_{n - 1} \left( n - 1 \right) + r_n}{n} = \frac{a \left( n - 1 \right) d + b c}{n b d}$. By closure, $e = a \left( n - 1 \right) d + b c$ and $f = n b d$ are integers. Thus $\frac{r_1 + r_2 + \cdots + r_{n - 1} + r_n}{n} = \frac{e}{f}$ is also a rational number. Thus the inductive case holds.\\
+
+The base case and the inductive case hold. Therefore, by the principle of mathematical induction, if $n \geq 1$, the average of $n$ rational numbers is a rational number. $\blacksquare$
+
+\end{enumerate}
+
+\end{document}

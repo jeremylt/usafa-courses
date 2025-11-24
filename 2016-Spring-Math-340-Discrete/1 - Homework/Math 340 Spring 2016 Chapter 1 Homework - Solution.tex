@@ -1,0 +1,658 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb,qtree} % Math packages
+
+\usepackage[table]{xcolor} % Color Table Rows
+\usepackage{color, colortbl}
+\definecolor{Gray}{rgb}{.75, .75, .75}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Chapter 1 Homework \\ % The section title
+\textsc{Solution}\\ %add your name!!
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{Assignment Summary} % Note: This command starts a new section
+
+\subsection{References}
+
+None
+
+\subsection{Self Assessment}
+
+\begin{tabular}{l | l | l} % Note: This code starts a table with three left (l) justified columns separated by lines (|)
+
+Problem & Date Completed & Estimated Grade\\ % Fill in this table with your values
+
+\hline % Note: \hline... as in horizontal line
+
+1.1 \#7 & 31 Dec 2015 & A+ \\ % Note: & separates columns in the table
+
+\hline
+
+1.2 \#9 & & \\% Note: \\ begins a new paragraph, or a new line in a table
+
+\hline
+
+1.3 \#22 & & \\
+
+\hline
+
+1.4 \#10 & & \\
+
+\hline
+
+1.5 \#25 & & \\
+
+\hline
+
+1.6 \#9 & & 
+
+\end{tabular} % Note: This finished the table
+
+\subsection{Instructor Assessment}
+
+\begin{tabular} {l | l | l | l} % I fill this part in
+
+Completion & Timeliness & Selected Problem & Review Problem\\
+
+\hline
+
+ & & &\\
+ 
+ & & &
+
+\end{tabular}\\
+
+\begin{tabular} {l l}
+
+A+ & Perfect\\
+
+A & Exemplary: Few minor errors\\
+
+B & Above Average: Multiple minor errors\\
+
+C & Average: Understand key idea(s)\\
+
+D & Deficient: Misunderstanding key idea(s)\\
+
+F & Failing: Significant progress, no understanding\\
+
+F- & Failing: Some progress on problem\\
+
+0 & Failing: No progress on problem
+
+\end{tabular}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Problems
+%----------------------------------------------------------------------------------------
+
+\section{Problem 1.1 \#7}
+\horrule{0.5pt} \\
+
+Problem: Suppose you toss three coins, a nickel, dime, and quarter, and record the results in that order. For example, HTH would mean head on the nickel, tails on the dime, and heads on the quarter.
+
+\begin{enumerate}
+
+\item In a systematic way, list all the different results you could record.
+
+\item Draw a game tree for the recording of the results.
+
+\item On the game tree, label each possible result either 0, 1, 2, or 3, indicating how many heads it has. Do you think a person who tosses three coins is more likely to get all three heads, or to get exactly two heads?
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item List of all different results:
+
+\begin{tabular}{c c c}
+Nickel & Dime & Quarter\\
+
+\hline
+
+H & H & H\\
+
+H & H & T\\
+
+H & T & H\\
+
+H & T & T\\
+
+T & H & H\\
+
+T & H & T\\
+
+T & T & H\\
+
+T & T & T
+\end{tabular}
+
+\item Game Tree:
+
+\Tree [. [.H [.H [.H HHH ] [.T HHT ] ] [.T [.H HTH ] [.T HTT ] ] ] [.T [.H [.H THH ] [.T THT ] ] [.T [.H TTH ] [.T TTT ] ] ] ]\\
+
+\newpage
+
+\item Game Tree With Labels:
+
+\Tree [. [.H [.H [.H HHH$\left(3\right)$ ] [.T HHT$\left(2\right)$ ] ] [.T [.H HTH$\left(2\right)$ ] [.T HTT$\left(1\right)$ ] ] ] [.T [.H [.H THH$\left(2\right)$ ] [.T THT$\left(1\right)$ ] ] [.T [.H TTH$\left(1\right)$ ] [.T TTT$\left(0\right)$ ] ] ] ]\\
+
+It is more likely to get exactly two heads rather than all three heads, as there are three ways to get exactly two heads and only one way to get all three heads.
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 1.2 \#9}
+\horrule{0.5pt} \\
+
+Problem: For each of these sequences given recursively, write out the first five (or more if necessary) terms of the sequence. Use the idea developed in Example 8 to discover a closed formula for each sequence.
+
+\begin{enumerate}
+
+\item $a_1 = 5$; $a_n = a_{n - 1} + \left( n + 4 \right)$
+
+\item $a_1 = 1$; $a_n = a_{n - 1} + \left( 2 n - 1 \right)$
+
+\item $a_1 = -3$; $a_n = a_{n - 1} + 4 n$
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item $a_1 = 5$; $a_n = a_{n - 1} + \left( n + 4 \right)$
+
+\begin{enumerate}
+
+\item First 5 terms: $5, 11, 18, 26, 35$ 
+
+\item Closed Form: 
+
+Notice that $\left( n - 1 + 4 \right) = \left( n + 3 \right)$ and $\left( n - 2 + 4 \right) = \left( n + 2 \right)$.
+
+Arranging the sums, we see
+
+$a_n = 5 + \left( 2 + 4 \right) + \left( 3 + 4 \right) + \cdots + \left( n + 4 \right)$
+
+$a_n = \left( n + 4 \right) + \left( n + 3 \right) + \left( n + 2 \right) + \cdots + 5$
+
+Adding the two sums, we see
+
+$2 a_n = n (n + 9)$
+
+Solving yields:
+
+$a_n = \frac{n (n + 9)}{2}$
+
+\end{enumerate}
+
+\item $a_1 = 1$; $a_n = a_{n - 1} + \left( 2 n - 1 \right)$
+
+\begin{enumerate}
+
+\item First 5 terms: $1, 4, 9, 16, 25$
+
+\item Closed Form: 
+
+Notice that $\left( 2 \left( n - 1 \right) - 1 \right) = \left( 2 n - 3 \right)$ and $\left( 2 \left( n - 2 \right) - 1 \right) = \left( 2 n - 5 \right)$.
+
+Arranging the sums, we see
+
+$a_n = 1 + \left( 4 - 1 \right) + \left( 6 - 1 \right) + \cdots + \left( 2 n - 1 \right)$
+
+$a_n = \left( 2 n - 1 \right) + \left( 2 n - 3 \right) + \left( 2 n - 5 \right) + \cdots + 1$
+
+Adding the two sums, we see
+
+$2 a_n = n \left( 2 n \right)$
+
+Solving yields:
+
+$a_n = n^2$
+
+\end{enumerate}
+
+\item $a_1 = -3$; $a_n = a_{n - 1} + 4 n$
+
+\begin{enumerate}
+
+\item First 5 terms: $-3, 5, 17, 33, 53$
+
+\item Closed Form: 
+
+Notice that $-3 = -3 + 4 - 4 = -7 + 4$
+
+Arranging the sums, we see
+
+$a_n = -7 + 4 + 4 \left( 2 \right) + 4 \left( 3 \right) + \cdots + 4 \left( n \right)$
+
+$a_n = 4 \left( n \right) + 4 \left( n - 1 \right) + 4 \left( n - 2 \right) + \cdots + 4 - 7$
+
+Adding the two sums, we see
+
+$2 a_n = n \left( 4 \left( n + 1 \right) \right) - 14$
+
+Solving yields:
+
+$a_n = 2 n \left( n + 1 \right) - 7$
+
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 1.3 \#22}
+\horrule{0.5pt} \\
+
+Problem: For each of the following statements, rewrite them in propositional logic notation, making the meaning of your propositional variables clear. Use truth tables to find any pairs of logically equivalent statements.
+
+\begin{enumerate}
+
+\item Jillian likes playing in the sand or volleyball, but she does not like sailing.
+
+\item Jillian likes playing in the sand, and she likes sailing or volleyball.
+
+\item Jillian likes playing in the sand and volleyball, or she likes sailing.
+
+\item Jillian likes playing in the sand and sailing, or she likes volleyball and sailing.
+
+\end{enumerate}
+
+Solution:\\
+
+Let the following propositions be defined as such:
+
+\begin{enumerate}
+
+\item $s$ - Jillian likes playing in the sand
+
+\item $v$ - Jillian likes playing volleyball
+
+\item $l$ - Jillian likes sailing
+
+\end{enumerate}
+
+These statements can therefore be written as such:
+
+\begin{enumerate}
+
+\item $\left( s \vee v \right) \wedge \neg l$
+
+\item $s \wedge \left( l \vee v \right)$
+
+\item $\left( s \wedge v \right) \vee l$
+
+\item $\left( s \wedge l \right) \vee \left( v \wedge l \right)$
+
+\end{enumerate}
+
+Here is the truth table for these statements:\\
+
+\begin{tabular}{c c c|c c c c}
+
+$s$ & $v$ & $l$ & $\left( s \vee v \right) \wedge \neg l$ & $s \wedge \left( l \vee v \right)$ & $\left( s \wedge v \right) \vee l$ & $\left( s \wedge l \right) \vee \left( v \wedge l \right)$\\
+
+\hline
+
+T & T & T & F & T & T & T\\
+
+T & T & F & T & T & T & F\\
+
+T & F & T & F & T & T & T\\
+
+T & F & F & T & F & F & F\\
+
+F & T & T & F & F & T & T\\
+
+F & T & F & T & F & F & F\\
+
+F & F & T & F & F & T & F\\
+
+F & F & F & F & F & F & F
+
+\end{tabular}\\
+
+There are no logically equivalent statements
+
+\newpage
+
+\section{Problem 1.4 \#10}
+\horrule{0.5pt} \\
+
+Problem: Let $B$ be the set of all biology majors and let $G \left( x \right)$ be the predicate ``$x$ is required to take geometry.'' Write each statement below using quantifiers over the domain $B$ and the predicated $G \left( x \right)$, and then match any statements that are equivalent in meaning.
+
+\begin{enumerate}
+
+\item There is no biology major who is required to take geometry.
+
+\item There is a biology major who is not required to take geometry.
+
+\item There is no biology major who is not required to take geometry.
+
+\item Every biology major is not required to take geometry.
+
+\end{enumerate}
+
+Solution:\\
+
+The statements written using quantifiers are:
+
+\begin{enumerate}
+
+\item $\neg \exists x \in B, G \left( x \right)$
+
+$\nexists x \in B, G \left( x \right)$
+
+\item $\exists x \in B, \neg G \left( x \right)$
+
+\item $\neg \exists x \in B, \neg G \left( x \right)$
+
+$\nexists x \in B, \neg G \left( x \right)$
+
+\item $\forall x \in B, \neg G \left( x \right)$
+
+\end{enumerate}
+
+Statements $1$ and $4$ are equivalent in meaning.
+
+\newpage
+
+\section{Problem 1.5 \#25}
+\horrule{0.5pt} \\
+
+Problem: Form the contrapositive of each of these statements:
+
+\begin{enumerate}
+
+\item If you don't attend the concert, you will get an F for the course.
+
+\item We will go if you go.
+
+\item If you don't eat your breakfast, you will be hungry.
+
+\item If a quadrilateral is a square, it has four equal sides and four equal angles.
+
+\item If a triangle has either two equal sides or two equal angles, then it is an isosceles triangle.
+
+\end{enumerate}
+
+Solution:\\
+
+The contrapositives are:
+
+\begin{enumerate}
+
+\item If you do not get an F in for the course, then you attended the concert.
+
+\item If we didn't go, then you didn't go.
+
+\item If you aren't hungry, then you ate your breakfast.
+
+\item If a quadrilateral does not have four equal sides and four equal angles, then it is not a square.
+
+\item If a triangle is not isosceles, then it doesn't have two equal sides or two equal angles.
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 1.6 \#9}
+\horrule{0.5pt} \\
+
+Problem: Use a truth table to decide whether each of the following argument structures is valid. If it is not, give an assignment of truth values to the propositional variables that makes each premise true and the conclusion false.
+
+\begin{enumerate}
+
+\item $p \rightarrow q, q \rightarrow p, \therefore p \wedge q$
+
+\item $p \rightarrow \left( \neg q \wedge r \right), q, \therefore \neg p$
+
+\item $p \rightarrow q, r \rightarrow p, \therefore r \rightarrow q$
+
+\item $p \vee \left( q \wedge r \right), p \rightarrow r, \therefore \neg q \rightarrow r$
+
+\item $p \wedge \left( q \vee r \right), r \rightarrow \neg p, \therefore r \rightarrow q$
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item $p \rightarrow q, q \rightarrow p, \therefore p \wedge q$
+
+\begin{tabular}{c c|c c|c}
+
+ & & \multicolumn{2}{c|}{Premises} & Conclusion\\
+
+$p$ & $q$ & $p \rightarrow q$ & $q \rightarrow p$ & $p \wedge q$\\
+
+\hline
+
+\hline
+
+\rowcolor{Gray}
+
+T & T & T & T & T\\
+
+T & F & F & T & F\\
+
+F & T & T & F & F\\
+
+\rowcolor{Gray}
+
+F & F & T & T & F\\
+
+\end{tabular}\\
+
+Invalid: When $p$ and $q$ is false, the premises are true but the conclusion is false.
+
+\item $p \rightarrow \left( \neg q \wedge r \right), q, \therefore \neg p$
+
+\begin{tabular}{c c c|c c|c}
+
+ & & & \multicolumn{2}{c|}{Premises} & Conclusion\\
+
+$p$ & $q$ & $r$ & $p \rightarrow \left( \neg q \wedge r \right)$ & $q$ & $\neg p$\\
+
+\hline
+
+T & T & T & F & T & F\\
+
+T & T & F & F & T & F\\
+
+T & F & T & T & F & F\\
+
+T & F & F & F & F & F\\
+
+\rowcolor{Gray}
+
+F & T & T & T & T & T\\
+
+\rowcolor{Gray}
+
+F & T & F & T & T & T\\
+
+F & F & T & T & F & T\\
+
+F & F & F & T & F & T
+
+\end{tabular}
+
+\item $p \rightarrow q, r \rightarrow p, \therefore r \rightarrow q$
+
+\begin{tabular}{c c c|c c|c}
+
+ & & & \multicolumn{2}{c|}{Premises} & Conclusion\\
+
+$p$ & $q$ & $r$ & $p \rightarrow q$ & $r \rightarrow p$ & $r \rightarrow q$\\
+
+\hline
+
+\hline
+
+\rowcolor{Gray}
+
+T & T & T & T & T & T\\
+
+\rowcolor{Gray}
+
+T & T & F & T & T & T\\
+
+T & F & T & F & T & F\\
+
+T & F & F & F & T & T\\
+
+F & T & T & T & F & T\\
+
+\rowcolor{Gray}
+
+F & T & F & T & T & T\\
+
+F & F & T & T & F & F\\
+
+
+\rowcolor{Gray}
+
+F & F & F & T & T & T\\
+
+\end{tabular}\\
+
+Valid: The conclusion is true whenever the premises are true.
+
+\item $p \vee \left( q \wedge r \right), p \rightarrow r, \therefore \neg q \rightarrow r$
+
+\begin{tabular}{c c c|c c|c}
+
+ & & & \multicolumn{2}{c|}{Premises} & Conclusion\\
+
+$p$ & $q$ & $r$ & $p \vee \left( q \wedge r \right)$ & $p \rightarrow r$ & $\neg q \rightarrow r$\\
+
+\hline
+
+\hline
+
+\rowcolor{Gray}
+
+T & T & T & T & T & T\\
+
+T & T & F & T & F & T\\
+
+\rowcolor{Gray}
+
+T & F & T & T & T & T\\
+
+T & F & F & T & F & F\\
+
+\rowcolor{Gray}
+
+F & T & T & T & T & T\\
+
+F & T & F & F & T & T\\
+
+F & F & T & F & T & T\\
+
+F & F & F & F & T & F
+
+\end{tabular}\\
+
+Valid: The conclusion is true whenever the premises are true.
+
+\item $p \wedge \left( q \vee r \right), r \rightarrow \neg p, \therefore r \rightarrow q$
+
+\begin{tabular}{c c c|c c|c}
+
+ & & & \multicolumn{2}{c|}{Premises} & Conclusion\\
+
+$p$ & $q$ & $r$ & $p \wedge \left( q \vee r \right)$ & $r \rightarrow \neg p$ & $r \rightarrow q$\\
+
+\hline
+
+T & T & T & T & F & T\\
+
+\rowcolor{Gray}
+
+T & T & F & T & T & T\\
+
+T & F & T & T & F & F\\
+
+T & F & F & F & T & T\\
+
+F & T & T & F & T & T\\
+
+F & T & F & F & T & T\\
+
+F & F & T & F & T & F\\
+
+F & F & F & F & T & T
+
+\end{tabular}\\
+
+Valid: The conclusion is true whenever the premises are true.
+
+\end{enumerate}
+
+\end{document}

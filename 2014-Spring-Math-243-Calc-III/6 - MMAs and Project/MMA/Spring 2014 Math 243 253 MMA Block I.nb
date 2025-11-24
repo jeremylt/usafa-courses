@@ -1,0 +1,315 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     12590,        306]
+NotebookOptionsPosition[     11187,        253]
+NotebookOutlinePosition[     11632,        270]
+CellTagsIndexPosition[     11589,        267]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[TextData[{
+ StyleBox["Mathematica (MMA) Block I\n",
+  FontSlant->"Italic"],
+ StyleBox["AUTHORIZED RESOURCES:", "Subsubtitle",
+  FontColor->GrayLevel[0]],
+ StyleBox[" ", "Text",
+  FontColor->GrayLevel[0]],
+ StyleBox["Anyone and anything. You may check your solutions with another \
+cadet or published resource. You may rework your solution using the knowledge \
+you gain if desired, but you are not allowed to directly copy the solution. \
+Fully document the assistance you receive at the end of your submitted \
+Mathematica file. Remember, never copy verbatim the work of another and \
+submit it as your own, even if you documented it as such.", "Subitem",
+  FontColor->GrayLevel[0]],
+ StyleBox["\n", "Text",
+  FontColor->GrayLevel[0]],
+ StyleBox["\n", "Subitem",
+  FontColor->GrayLevel[0]],
+ StyleBox["DIRECTIONS:", "Subsubtitle",
+  FontColor->GrayLevel[0]],
+ StyleBox[" Use the Mathematica file provided for each block. One Mathematica \
+problem is assigned each lesson. These problems are collected for each block \
+per the schedule on the syllabus. You will email your Mathematica file to \
+your instructor before 0730 on the day it is due.\nEnsure that your code runs \
+correctly and without errors. When grading, your instructor will open your \
+notebook and run all of the cells via the menu option Evaluation \[Rule] \
+Evaluate Notebook.", "Subitem",
+  FontColor->GrayLevel[0]]
+}], "Title",
+ CellChangeTimes->{{3.5650063278860655`*^9, 3.5650063297580776`*^9}, {
+   3.5650063610206776`*^9, 3.5650063744055634`*^9}, {3.565015410067137*^9, 
+   3.5650154175868673`*^9}, {3.565015473766428*^9, 3.5650154828462687`*^9}, {
+   3.567248253739196*^9, 3.5672482616016097`*^9}, 3.567437190532349*^9, {
+   3.5709700543837566`*^9, 3.570970122907528*^9}, {3.5794308344723644`*^9, 
+   3.5794308561333647`*^9}, {3.5980066943704796`*^9, 3.59800671147819*^9}, {
+   3.600018933200019*^9, 3.600018968239523*^9}, {3.600019063515049*^9, 
+   3.6000191126689644`*^9}, 3.600019147647462*^9}],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 12.3 #24", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199404947853`*^9, 3.565019950073738*^9}, {3.567256813390999*^9, 
+   3.5672568355450373`*^9}, {3.567442587137663*^9, 3.5674425917276692`*^9}, {
+   3.5794306646643643`*^9, 3.5794306772893643`*^9}, {3.579430711047364*^9, 
+   3.5794307118873644`*^9}, {3.5794314526733646`*^9, 3.579431452759364*^9}, 
+   3.5926687974783154`*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.5926700454413147`*^9, 3.592670046055315*^9}, {
+  3.6000191025689545`*^9, 3.6000191058602834`*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 12.4 #34", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+  3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+  3.5650199404947853`*^9, 3.565019950073738*^9}, {3.567256813390999*^9, 
+  3.5672568355450373`*^9}, {3.567442587137663*^9, 3.5674425917276692`*^9}, {
+  3.5674442963808684`*^9, 3.56744429781087*^9}, {3.5794307154823647`*^9, 
+  3.5794307226783648`*^9}},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.5926691473533154`*^9, 3.592669147921315*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 12.5 #72", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199404947853`*^9, 3.565019950073738*^9}, {3.567256813390999*^9, 
+   3.5672568355450373`*^9}, {3.567442587137663*^9, 3.5674425917276692`*^9}, {
+   3.5674442963808684`*^9, 3.567444305530881*^9}, {3.567444630400938*^9, 
+   3.5674446326409407`*^9}, {3.5794307317763643`*^9, 3.5794307388853645`*^9}, 
+   3.592668808613315*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.592669015303315*^9, 3.592669017337315*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Stewart 12.6 #34
+Replace the constant, 20, with the parameter, a.  Use ContourPlot3D[ ] within \
+Animate[ ] to animate the graphs with a\[Element][0,20]\
+\>", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199404947853`*^9, 3.565019950073738*^9}, {3.567256813390999*^9, 
+   3.5672568355450373`*^9}, {3.567446976516594*^9, 3.5674469804478006`*^9}, {
+   3.5674471479296947`*^9, 3.5674471483196955`*^9}, {3.579430754462364*^9, 
+   3.5794307657233644`*^9}, {3.5794322704268885`*^9, 3.5794322707560863`*^9}, 
+   3.592668813069315*^9, {3.592670493411315*^9, 3.592670495983315*^9}},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.5794307691713643`*^9, 3.5794307700463643`*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 13.1 #35", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+   3.565020111652259*^9}, {3.5672629823209934`*^9, 3.5672629875314026`*^9}, {
+   3.567263046655506*^9, 3.5672630515851145`*^9}, {3.567447915139042*^9, 
+   3.567447915950244*^9}, {3.5674479764315495`*^9, 3.5674479765251503`*^9}, {
+   3.567449034912209*^9, 3.5674490369090123`*^9}, {3.5794307730373645`*^9, 
+   3.5794307807863646`*^9}, 3.5926688147243147`*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.5794307849163647`*^9, 3.579430786620364*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 13.2 #30", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+  3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+  3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+  3.565020111652259*^9}, {3.5672629823209934`*^9, 3.5672629875314026`*^9}, {
+  3.567263046655506*^9, 3.5672630515851145`*^9}, {3.567447915139042*^9, 
+  3.567447915950244*^9}, {3.5674479764315495`*^9, 3.5674479765251503`*^9}, {
+  3.567449034912209*^9, 3.5674490369090123`*^9}, {3.5794307730373645`*^9, 
+  3.5794308098333645`*^9}, {3.592668871496315*^9, 3.5926688716243153`*^9}},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.5794307849163647`*^9, 3.579430786620364*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 13.3 #10", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+  3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+  3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+  3.565020111652259*^9}, {3.5672629823209934`*^9, 3.5672629875314026`*^9}, {
+  3.567263046655506*^9, 3.5672630515851145`*^9}, {3.567447915139042*^9, 
+  3.567447915950244*^9}, {3.5674479764315495`*^9, 3.5674479765251503`*^9}, {
+  3.567449034912209*^9, 3.5674490369090123`*^9}, {3.5794307730373645`*^9, 
+  3.5794307807863646`*^9}, {3.5794308146653643`*^9, 3.5794308191443644`*^9}},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.592669141199315*^9, 3.592669141912315*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stewart 13.4 #18", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+  3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+  3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+  3.565020111652259*^9}, {3.5672629823209934`*^9, 3.5672629875314026`*^9}, {
+  3.567263046655506*^9, 3.5672630515851145`*^9}, {3.567447915139042*^9, 
+  3.567447915950244*^9}, {3.5674479764315495`*^9, 3.5674479765251503`*^9}, {
+  3.567449034912209*^9, 3.5674490369090123`*^9}, {3.5794307730373645`*^9, 
+  3.5794307807863646`*^9}, {3.579430824936364*^9, 3.5794308282953644`*^9}, {
+  3.592668876321315*^9, 3.592668878192315*^9}},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.5794307849163647`*^9, 3.579430786620364*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Documentation", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+  3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+  3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+  3.565020111652259*^9}, {3.5672629823209934`*^9, 3.5672629875314026`*^9}, {
+  3.567263046655506*^9, 3.5672630515851145`*^9}, {3.567447915139042*^9, 
+  3.567447915950244*^9}, {3.5674479764315495`*^9, 3.5674479765251503`*^9}, {
+  3.567449034912209*^9, 3.5674490369090123`*^9}, {3.5794307730373645`*^9, 
+  3.5794307807863646`*^9}, {3.579430824936364*^9, 3.5794308282953644`*^9}, {
+  3.5848880791679773`*^9, 3.5848880825263133`*^9}},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[0.5019607843137255, 0., 0.25098039215686274`]],
+
+Cell["", "Text",
+ CellChangeTimes->{{3.5794307849163647`*^9, 3.579430786620364*^9}, 
+   3.584888219167976*^9}]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1584, 1105},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+Magnification:>FEPrivate`If[
+  FEPrivate`Equal[FEPrivate`$VersionNumber, 6.], 1.25, 1.25 Inherited],
+FrontEndVersion->"9.0 for Microsoft Windows (64-bit) (January 25, 2013)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 1978, 36, 315, "Title"],
+Cell[CellGroupData[{
+Cell[2582, 62, 729, 12, 63, "Subsection"],
+Cell[3314, 76, 147, 2, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3498, 83, 646, 11, 63, "Subsection"],
+Cell[4147, 96, 94, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4278, 102, 727, 12, 63, "Subsection"],
+Cell[5008, 116, 92, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5137, 122, 919, 16, 83, "Subsection"],
+Cell[6059, 140, 96, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6192, 146, 831, 13, 63, "Subsection"],
+Cell[7026, 161, 94, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7157, 167, 847, 13, 63, "Subsection"],
+Cell[8007, 182, 94, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8138, 188, 849, 13, 63, "Subsection"],
+Cell[8990, 203, 92, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9119, 209, 896, 14, 63, "Subsection"],
+Cell[10018, 225, 94, 1, 36, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10149, 231, 897, 14, 63, "Subsection"],
+Cell[11049, 247, 110, 2, 38, "Text"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,198 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 14.6 - Directional Derivatives and the Gradient Vector \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand the geometric information provided by the gradient vector of a function of several variables.
+
+\item Compute the gradient vector of a function, both in general and at a point.
+
+\item Use the gradient, along with the dot product, to compute the directional derivatives in any direction at a given point.
+
+\item Explain why the gradient vector is always perpendicular to level curves \& level surfaces.
+
+\item Explain how level surfaces can be used to find a vector perpendicular to the surface $z = f \left( x, y \right)$.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Calculate $f_s \left( s, t \right)$ if $f \left( x, y \right) = x + sin \left( y \right) x$, $x \left( u, v \right) = ln \left( u \right) v$, $y \left( v \right) = e ^ v$, $u \left( s, t \right) = t ^ 3 - s$, and $v \left( s, t \right) = 9 ^ s t$.\\
+
+Given: $f \left( x, y \right) = x + sin \left( y \right) x$, $x \left( u, v \right) = ln \left( u \right) v$, $y \left( v \right) = e ^ v$, $u \left( s, t \right) = t ^ 3 - s$, and $v \left( s, t \right) = 9 ^ s t$
+
+Want: $f_s \left( s, t \right)$\\
+
+Picture: Tree diagram\\
+
+Solve: $f_x = 1 + sin \left( y \right)$ and $f_y = cos \left( y \right) x$
+
+$x_u = \frac{v}{u}$, $x_v = ln \left( u \right)$, and $y_v = e ^ v$
+
+$u_s = -1$ and $v_s = ln \left( 9 \right) 9 ^ s t$\\
+
+Thus, $f_s \left( s, t \right) = \left( 1 + sin \left( y \right) \right) \frac{v}{u} \left( -1 \right) + \left( 1 + sin \left( y \right) \right) ln \left( u \right) ln \left( 9 \right) 9 ^ s t + cos \left( y \right) x e ^ v ln \left( 9 \right) 9 ^ s t$
+
+$= \left( 1 + sin \left( e ^ {9 ^ s t} \right) \right) ln \left( t ^ 3 - s \right) ln \left( 9 \right) 9 ^ s t + cos \left( e ^ {9 ^ s t} \right) ln \left( t ^ 3 - s \right) e ^ {9 ^ s t} ln \left( 9 \right) 9 ^ {2 s} t ^ 2- \left( 1 + sin \left( e ^ {9 ^ s t} \right) \right) \frac{9 ^ s t}{t ^ 3 - s}$
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Directional Derivatives and the Gradient Vector}
+
+The gradient makes multivariate differential calculus much easer. Given a function $f \left( x, y, z \right)$, the gradient, or gradient vector, of $f$ is defined as follows: $\nabla f = \langle f_x, f_y, f_z \rangle$\\
+
+Calculation is straightforward, so I will not focus on it here. Instead, I will focus on the applications of the gradient.
+
+\subsection{Directional Derivatives}
+
+We can use the gradient to determine the rate of change of a function in a direction other than $x$ or $y$.\\
+
+The directional derivative in the direction of the unit vector $\hat{u}$, $D_{\hat{u}}$, is given by the equation $\nabla f \cdot \hat{u}$.\\
+
+It can help to remember this equation if you think of it as the scalar projection of the gradient vector onto a unit vector in the direction you wish to find the directional derivative.\\
+
+Calculate the directional derivative of $f \left( x, y \right) = x ^ 2 y ^ 3$ at the point $\left( 2, 1 \right)$ in the direction of $\vec{u} = \langle 1, 1 \rangle$.\\
+
+Given: $f \left( x, y \right) = x ^ 2 y ^ 3$
+
+Want: Directional derivative at $\left( 2, 1 \right)$ in the direction of $\vec{u} = \langle 1, 1 \rangle$\\
+
+Solve: $\nabla f = \langle 2 x y ^ 3, 3 x ^ 2 y ^ 2 \rangle$ and $\nabla f \left( 2, 1 \right) = \langle 4, 12 \rangle$
+
+$\hat{u} = \frac{\langle 1, 1 \rangle}{\sqrt{2}}$\\
+
+$D_{\langle \frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}} \rangle} = \frac{4}{\sqrt{2}} + \frac{12}{\sqrt{2}} = \frac{16}{\sqrt{2}} = 8 \sqrt{2}$
+
+\subsection{Maximum Rate of Change}
+
+If you are thinking of the directional derivatives as a projection of the gradient onto the unit vector in the desired direction, then it should be apparent that the maximum rate of change occurs in the direction of the gradient vector.\\
+
+In case this is not apparent, let's verify this fact via the definition of the directional derivative.\\
+
+$D_{\hat{u}} = \nabla f \cdot \hat{u} = \lvert \nabla f \rvert \lvert \hat{u} \rvert cos \left( \theta \right)$, where $\theta$ is the angle between the gradient vector and the direction vector. $\lvert \hat{u} \rvert = 1$, so $D_{\hat{u}} = \nabla f \cdot \hat{u} = \lvert \nabla f \rvert cos \left( \theta \right)$. This value is maximized when $cos \left( \theta \right) = 1$, or when $\theta = 0$, which means that the direction vector points in the same direction as the gradient vector.\\
+
+Find the direction and magnitude of the maximum rate of change of the function $f \left( x, y \right) = sin \left( x y \right)$.\\
+
+Given: $f \left( x, y \right) = sin \left( x y \right)$
+
+Want: $\nabla f$ and $\lvert \nabla f \rvert$\\
+
+Solve: $\nabla f = \langle cos \left( x y \right) y, cos \left( x y \right) x \rangle$
+
+$\lvert \nabla f = \frac{\langle cos \left( x y \right) y, cos \left( x y \right) x \rangle}{\sqrt{y ^ 2 cos ^ 2 \left( x y \right) + x ^ 2 cos ^ 2 \left( x y \right)}}$
+
+\subsection{Tangent Planes}
+
+The equation for a tangent plane becomes much easier to remember when using gradients. You need to keep in mind the easy trick of turning a function of two variables into a function of three variables to use it. ($f \left( x, y, z \right) = f \left( x, y \right) - z$)\\
+
+With this trick, the equation for a tangent plane becomes $\nabla f \left( x_0, y_0, z_0 \right) \cdot \langle x - x_0, y - y_0, z - z_0 \rangle$.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 14 Problems 1 - 5
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 14.7
+
+Webwork: Lesson 14 Problems 6 - 8
+
+Stewart: Section 14.6 Problems 54, 67
+
+Mathematica: Stewart Section 14.6 Problem 47
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 14.6
+
+\end{document}

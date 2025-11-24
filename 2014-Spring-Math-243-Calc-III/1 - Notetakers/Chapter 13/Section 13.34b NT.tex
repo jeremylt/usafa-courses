@@ -1,0 +1,135 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 13.3/4 - Arc Length and Motion in Space \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Compute the length of a 2D or 3D curve using the arc length function $s \left( t \right)$
+
+\item Calculate the unit normal vector $\hat{N}$ for a curve given $\vec{r} \left( t \right)$, $\vec{r}' \left( t \right)$ or $\hat{T} \left( t \right)$; calculate the unit binormal vector $\hat{B}$ given $\vec{r} \left( t \right)$
+
+\item Describe the relationship between the unit tangent vector $\hat{T}$, the unit normal vector $\hat{N}$ and the unit binormal vector $\hat{B}$
+
+\item Convert between the position, velocity, and acceleration for space curves, and find their speed
+
+\item Decompose and interpret acceleration in terms of $\hat{T}$ and $\hat{N}$ using projections
+
+\item Apply concepts from Chapter 13 to solve projectile motion problems
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Curves}
+
+Today we will set up a parametric equation describing the parabolic trajectory of a cruise missile executing a `pop up' maneuver. (For those of you that are curious, this scenario is based upon the AGM-86B ALCM. You can look at Wikipedia for a unclassified summary of the capabilities of this missile.)\\
+
+A nuclear cruise missile has just initiated a sharp climb and cut its engines. It is currently $200$ meters above ground level and traveling $350$ km/h East, $650$ km/h North, and $500$ km/h upward.\\
+
+Today you will be working your pod to answer the following questions:
+
+\begin{enumerate}
+
+\item Given the information above, calculate the acceleration, velocity, and position vectors for this cruise missile. (Watch out for units!)
+
+\item Plot the cruise missile's trajectory for the next 30 seconds of travel.
+
+\item Calculate when the cruise missile will hit the ground, assuming that the ground is level.
+
+\item Calculate the distance the cruise missile travels along its trajectory in that time.
+
+\item Plot the cruise missile's trajectory until impact.
+
+\item Suppose the target can be modeled by the equation $z = 900 - \frac{1}{350} (x - 2100)^2 - \frac{1}{350} (y - 4000)^2$. Where will the missile strike on the target? How far is that from the peak of the target?
+
+\item Calculate the distance the cruise missile travels along its trajectory in that time.
+
+\item Plot the cruise missile's trajectory until impact. 
+
+\item We want to place an interceptor that can fire missiles that travel $150$ m/s West, $200$ m/s North, and $150$ m/s upward at a point $\left( x_0, y_0, 0 \right)$. Calculate the $x_0$, $y_0$, and $t$ values to ensure the cruise missile is intercepted (collision!).
+
+\item Calculate when and were the cruise missile is intercepted.
+
+\item Calculate the angle of intersection between the trajectories of the cruise missile and interceptor.
+
+\item Calculate the distances the cruise missile and interceptor travels along their trajectories in that time.
+
+\item Plot the cruise missile and interceptor trajectories until interception (collision!). 
+
+\end{enumerate}
+
+\end{document}

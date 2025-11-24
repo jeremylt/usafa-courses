@@ -1,0 +1,166 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+\usepackage{mathrsfs}
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 8.8 - The Eigenvalue Problem  \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand and apply the definition of an eigenvalue/eigenvector pair of a square matrix
+
+\item Find the eigenvalues and eigenvectors of a square matrix
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up}
+
+Given: $x_1 + 2 x_2 + 3 x_3 = 1, x_1 - x_2 + x_3 = 2, 2 x_1 + x_2 + 4 x_3 = 3$\\
+        
+Want: Convert the system of equations to matrix form. Use Gauss-Jordan elimination to solve the system. Is there zero, one, or infinitely many solutions? Calculate the determinant of the coefficient matrix. Does the coefficient matrix have an inverse? Why or why not? Use the determinant and results of Gauss-Jordan elimination to justify why a nontrivial solution to the associated homogeneous system does or does not exist.\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Eigenvalues and Eigenvectors}
+
+Eigenvalues and eigenvectors of a square matrix satisfy the equation:\\
+
+~\\
+
+~\\
+
+This seems like an odd thing to focus upon, but this is the key information that will allow us to solve linear systems of differential equations.\\
+
+Let's do some algebraic manipulation and recall some information we reviewed from the warm-up.\\
+
+~\\
+
+~\\
+
+This system only has nontrivial solutions when:\\
+
+~\\
+
+~\\
+
+We can find values of $\lambda$ that make this true and then use Gaus-Jordan elimination to find vectors $\vec{K}$ that make this true.\\
+
+Small Example:\\
+
+Given: $\mathbf{A} = \left[ \begin{array}{ll}
+            2 & 1 \\
+            3 & 3 \\
+        \end{array} \right]$\\
+
+Want: Eigenvalues and eigenvectors for $\mathbf{A}$\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+Bigger Example:\\
+
+Given: $\mathbf{A} = \left[ \begin{array}{lll}
+            1 & 2 & 3 \\
+            1 & -1 & 1 \\
+            2 & 1 & 4
+        \end{array} \right]$\\
+
+Want: Eigenvalues and eigenvectors for $\mathbf{A}$\\
+
+Solve:
+
+\end{document}

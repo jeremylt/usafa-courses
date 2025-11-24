@@ -1,0 +1,176 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{upgreek}
+\usepackage{dsfont}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 346} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 12.3/12.4 Fourier Cosine and Sine Series and Complex Fourier Series \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Apply the definition of the cosine/sine series to find the cosine/sine series of an even/odd function.
+
+\item Calculate the $2 L$ periodic extensions of the cosine/sine series and the $L$ periodic extension of the Fourier Series.
+
+\item Explain and graph the behavior of these extensions, including behavior at any discontinuities.
+
+\item Understand how Euler's identity connects Fourier Series and complex Fourier Series.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problem}
+
+Given: $f \left( x \right) = x^4$ and $g \left( x \right) = x^9$ on the interval $\left[ -\pi, \pi \right]$.\\
+
+Want: Find the Fourier Series of $f \left( x \right)$ and $g \left( x \right)$. (Please use MMA to do your integration; Ain't nobody got time for that on the GR.) What do you notice about the coefficients? \\
+
+Solve:\\
+
+See MMA.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+I'll just leave these here for reference:\\
+
+$f \left( x \right) = \frac{a_0}{2} + \sum _{n = 1} ^\infty \left( a_n cos \left( \frac{n \pi}{p} x \right) + b_n sin \left( \frac{n \pi}{p} x \right) \right)$\\
+
+$a_0 = \frac{1}{p} \int ^p _{-p} f \left( x \right) dx$\\
+
+$a_n = \frac{1}{p} \int ^p _{-p} f \left( x \right) cos \left( \frac{n \pi}{p} x \right) dx$\\
+
+$b_n = \frac{1}{p} \int ^p _{-p} f \left( x \right) sin \left( \frac{n \pi}{p} x \right) dx$
+
+\section{Fourier Sine and Cosine Series}
+
+The Fourier Sine and Cosine Series only make sense if we remember some properties of even and odd functions.
+
+\begin{enumerate}
+
+\item The product of two even functions is even.
+
+\item The product of two odd functions is even.
+
+\item The product of an even function and an odd function is odd.
+
+\item If $f \left( x \right)$ is even, then $\int ^a _{-a} f \left( x \right) dx = 2 \int ^a _0 f \left( x \right) dx$.
+
+\item If $f \left( x \right)$ is odd, then $\int ^a _{-a} f \left( x \right) dx = 0$.
+
+\end{enumerate}
+
+These properties help us understand that:\\
+
+Fourier Cosine Series: $f \left( x \right) = \frac{a_0}{2} + \sum ^\infty _{n = 1} a_n cos \left( \frac{n \pi}{p} x \right)$
+
+$a_0 = \frac{2}{p} \int ^p _0 f \left( x \right) dx$
+
+$a_n = \frac{2}{p} \int ^p _0 f \left( x \right) cos \left( \frac{n \pi}{p} x \right) dx$\\
+
+Fourier Sine Series: $f \left( x \right) = \sum ^\infty _{n = 1} b_n sin \left( \frac{n \pi}{p} x \right)$
+
+$b_n = \frac{2}{p} \int ^p _0 f \left( x \right) sin \left( \frac{n \pi}{p} x \right) dx$\\
+
+Notice that the warm-up was an example of a Fourier Sine Series and a Fourier Cosine Series.
+
+\section{Half Range Expansions}
+
+For Sine and Cosine half range expansions we look at a function on the interval $\left[ 0, L \right]$ and we treat it as if it were odd or even, respectively, on the interval $\left[ -L , L \right]$.\\
+
+Fourier Cosine Series Half Range Expansion: $f \left( x \right) = \frac{a_0}{2} + \sum ^\infty _{n = 1} a_n cos \left( \frac{n \pi}{L} x \right)$
+
+$a_0 = \frac{2}{L} \int ^L _0 f \left( x \right) dx$
+
+$a_n = \frac{2}{L} \int ^L _0 f \left( x \right) cos \left( \frac{n \pi}{L} x \right) dx$\\
+
+Fourier Sine Series Half Range Expansion: $f \left( x \right) = \sum ^\infty _{n = 1} b_n sin \left( \frac{n \pi}{L} x \right)$
+
+$b_n = \frac{2}{L} \int ^L _0 f \left( x \right) sin \left( \frac{n \pi}{L} x \right) dx$\\
+
+The Fourier Series Half Range Expansion looks a little more complex, but it isn't too bad. In this modification, we take the Fourier Series on the interval $\left[ -p, p \right]$ and move it to the interval $\left[ 0, L \right]$. (Notice that we shift by $p$ and let $2p = L$.)\\
+
+Fourier Series Half Range Expansion: $f \left( x \right) = \frac{a_0}{2} + \sum ^\infty _{n = 1} \left( a_n cos \left( \frac{2 n \pi}{L} x \right) + b_n sin \left( \frac{2 n \pi}{L} x \right) \right)$
+
+$a_0 = \frac{2}{L} \int ^L _0 f \left( x \right) dx$
+
+$a_n = \frac{2}{L} \int ^L _0 f \left( x \right) cos \left( \frac{2 n \pi}{L} x \right) dx$
+
+$b_n = \frac{2}{L} \int ^L _0 f \left( x \right) sin \left( \frac{2 n \pi}{L} x \right) dx$
+
+\end{document}

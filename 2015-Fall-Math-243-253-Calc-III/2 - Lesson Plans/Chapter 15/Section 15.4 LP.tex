@@ -1,0 +1,198 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 15.4 Double Integrals in Polar Coordinates \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Perform $x$ and $y$ transformations from rectangular to polar coordinates.
+
+\item Explain where the $r$ in $dA = r dr d \theta$ arises.
+
+\item Articulate which coordinate system is best to use for a given double integral problem and why it is best.
+
+\item Convert between Cartesian integrals and polar integrals.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Explain the conceptual difference between Section 15.2 and Section 15.3. Explain when you would want to integrate a non-rectangular region with respect to $x$ first or with respect to $y$ first. (Sketch examples of both types of regions.)\\
+
+Section 15.2 dealt with integrating over rectangular regions, while Section 15.3 dealt with integrating between functions of $x$ or $y$. If you have a region between two curves represented as functions of $x$, then you want to integrate with respect to $y$ first, but if you have a region between two curves represented as functions of $y$, then you want to integrate with respect to $x$ first.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Double Integrals in Polar Coordinates}
+
+\subsection{Polar Regions}
+
+Integrating first with respect to $x$ indicates that a region is best sliced horizontally, integrating first with respect to $y$ indicates that a region is best sliced vertically, and integrating with respect to $r dr d \theta$ indicates that the region is best sliced radially.\\
+
+In order to integrate in Polar Coordinates, we often need to convert between Cartesian and Polar Coordinates. The four relevant relationships are:
+
+\begin{enumerate}
+
+\item $x = r cos \left( \theta \right)$
+
+\item $y = r sin \left( \theta \right)$
+
+\item $x ^ 2 + y ^ 2 = r ^ 2$
+
+\item $tan \left( \theta \right) = \frac{y}{x}$
+
+\end{enumerate}
+
+The obvious examples include circles and annuluses. Find the volume below the surface $f \left( x, y \right) = x ^ 2 y$ above the partial annulus in quadrants one and four with an inner radius of $1$ and an outer radius of $3$.\\
+
+Given: $f \left( x, y \right) = x ^ 2 y$
+
+Want: Volume below the surface, above the partial annulus in quadrants one and four with an inner radius of $1$ and an outer radius of $3$\\
+
+Solve: Our function converts to $f \left( r, \theta \right) = r ^ 3 cos ^ 2 \left( \theta \right) sin \left( \theta \right)$. We know $1 \leq r \leq 3$ and $\frac{- \pi}{2} \leq \theta \leq \frac{\pi}{2}$. Therefore our integral is
+
+$\int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \int ^ 3 _ 1 r ^ 4 cos ^ 2 \left( \theta \right) sin \left( \theta \right) dr d \theta = \int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \frac{r ^ 5}{5} cos ^ 2 \left( \theta \right) sin \left( \theta \right) | ^ {r = 3} _ {r = 1} d \theta = \int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \frac{8}{5} cos ^ 2 \left( \theta \right) sin \left( \theta \right) d \theta = - \frac{8}{5} cos ^ 3 \left( \theta \right) | ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} = 0$
+
+English: The volume below the surface above the partial annulus is zero (There is equal volume above and below the $x y$ plane).
+
+\subsection{More Complex Regions}
+
+Sometimes the regions may be more complex. It is important to always sketch a picture. Find the area between the circles $x ^ 2 + y ^ 2 = 4$ and $x ^ 2 + y ^ 2 = 2 x$ in the first and fourth quadrants.\\
+
+Given: $x ^ 2 + y ^ 2 = 4$ and $x ^ 2 + y ^ 2 = 2 x$
+
+Want: Area between the circles in the first and fourth quadrants\\
+
+Solve: This region lies between the curves $r = 2$ and $r = 2 cos \left( \theta \right)$ for $ \frac{- \pi}{2} \leq \theta \leq \frac{\pi}{2}$. Therefore, our integral is
+
+$\int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \int ^ 2 _ {2 cos \left( \theta \right)} r dr d \theta = \int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \frac{r ^ 2}{2} | ^ {r = 2} _ {r = 2 cos \left( \theta \right)} d \theta = \int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \left( 2 - 2 cos ^2 \left( \theta \right) \right) d \theta = \int ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} \left( 1 - cos \left( 2 \theta \right) \right) d \theta = \left( \theta - \frac{1}{2} sin \left( 2 \theta \right) \right) | ^ {\frac{\pi}{2}} _ {\frac{- \pi}{2}} = \pi$
+
+\subsection{$r dr d \theta$}
+
+The $r$ in $r dr d \theta$ may not be intuitive. Let's explore why the 'extra' $r$ is necessary.\\
+
+Consider what a slice of $dA$ would look like in polar coordinates. We have a polar rectangle of 'width' $d \theta$ and 'length' $dr$. If we suppose the $dr$ starts at $r _ {i - 1}$ and stops at $r _ i$, then we can calculate the area of this polar rectangle by finding the difference in area between the wedge or 'length' $r _ {i - 1}$ and 'length' $r _ i$. The area of a wedge of a circle is $\pi r ^ 2 \left( \frac{\theta}{2 \pi} \right)$, or in our case, $\pi r ^ 2 \left( \frac{d \theta}{2 \pi} \right)$. Thus, the area of our polar rectangle is $\frac{1}{2} d \theta \left( r _ i ^ 2 - r _ {i - 1} ^ 2 \right) = \frac{1}{2} d \theta \left( r _ i - r _ {i - 1} \right) \left( r _ i + r _ {i - 1} \right) = r dr d \theta$.
+
+\subsection{Summary Thus Far}
+
+When integrating over general regions, we now have 3 options for $dA$:
+
+\begin{enumerate}
+
+\item $dx dy$
+
+\item $dy dx$
+
+\item $r dr d \theta$
+
+\end{enumerate}
+
+Be familiar with when we want to use each options based upon the region over which we are integrating.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 21 Problems 1 - 4
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 15.5
+
+Webwork: Lesson 21 Problems 5 - 7
+
+Stewart: Section 15.4 Problems 1-4, 39
+
+Mathematica: Stewart Section 15.4 Problem 25
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 15.4
+
+\end{document}

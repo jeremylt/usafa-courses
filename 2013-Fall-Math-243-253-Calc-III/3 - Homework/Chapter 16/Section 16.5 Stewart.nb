@@ -1,0 +1,144 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[      4278,        135]
+NotebookOptionsPosition[      3716,        113]
+NotebookOutlinePosition[      4156,        130]
+CellTagsIndexPosition[      4113,        127]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "16.", " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"Define", " ", "Function"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"F", "[", 
+      RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", 
+       RowBox[{"Sin", "[", "z", "]"}], ",", 
+       RowBox[{"y", " ", 
+        RowBox[{"Cos", "[", "z", "]"}]}]}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Load", " ", "Package"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Needs", "[", "\"\<VectorAnalysis`\>\"", "]"}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"SetCoordinates", "[", 
+     RowBox[{"Cartesian", "[", 
+      RowBox[{"x", ",", "y", ",", "z"}], "]"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Test", " ", "Curl"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"\[Curl]", 
+    RowBox[{"F", "[", 
+     RowBox[{"x", ",", "y", ",", "z"}], "]"}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Find", " ", "Potential", " ", "Function"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"\[Integral]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F", "[", 
+       RowBox[{"x", ",", "y", ",", "z"}], "]"}], "\[LeftDoubleBracket]", "1", 
+      "\[RightDoubleBracket]"}], 
+     RowBox[{"\[DifferentialD]", "x"}]}]}], "\n", 
+   RowBox[{"\[Integral]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F", "[", 
+       RowBox[{"x", ",", "y", ",", "z"}], "]"}], "\[LeftDoubleBracket]", "2", 
+      "\[RightDoubleBracket]"}], 
+     RowBox[{"\[DifferentialD]", "y"}]}]}], "\n", 
+   RowBox[{"\[Integral]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F", "[", 
+       RowBox[{"x", ",", "y", ",", "z"}], "]"}], "\[LeftDoubleBracket]", "3", 
+      "\[RightDoubleBracket]"}], 
+     RowBox[{"\[DifferentialD]", "z"}]}]}]}]}]], "Input",
+ CellChangeTimes->{{3.575631157687113*^9, 3.575631161720516*^9}, {
+  3.5756312264859915`*^9, 3.575631387351077*^9}, {3.5756315944197817`*^9, 
+  3.575631605455885*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "0", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{3.575631340949437*^9, 3.57563138808315*^9}],
+
+Cell[BoxData["x"], "Output",
+ CellChangeTimes->{3.575631340949437*^9, 3.5756313880841503`*^9}],
+
+Cell[BoxData[
+ RowBox[{"y", " ", 
+  RowBox[{"Sin", "[", "z", "]"}]}]], "Output",
+ CellChangeTimes->{3.575631340949437*^9, 3.57563138808515*^9}],
+
+Cell[BoxData[
+ RowBox[{"y", " ", 
+  RowBox[{"Sin", "[", "z", "]"}]}]], "Output",
+ CellChangeTimes->{3.575631340949437*^9, 3.5756313880871506`*^9}]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Potential", " ", "Function"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", 
+   RowBox[{"x", "+", 
+    RowBox[{"y", " ", 
+     RowBox[{"Sin", "[", "z", "]"}]}]}]}]}]], "Input",
+ CellChangeTimes->{{3.5756313957849197`*^9, 3.5756314145747986`*^9}}]
+},
+WindowSize->{707, 867},
+WindowMargins->{{24, Automatic}, {Automatic, 30}},
+Magnification:>FEPrivate`If[
+  FEPrivate`Equal[FEPrivate`$VersionNumber, 6.], 2., 2. Inherited],
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 2194, 58, 630, "Input"],
+Cell[2776, 82, 146, 3, 82, "Output"],
+Cell[2925, 87, 94, 1, 82, "Output"],
+Cell[3022, 90, 143, 3, 82, "Output"],
+Cell[3168, 95, 146, 3, 82, "Output"]
+}, Open  ]],
+Cell[3329, 101, 383, 10, 92, "Input"]
+}
+]
+*)
+
+(* End of internal cache information *)

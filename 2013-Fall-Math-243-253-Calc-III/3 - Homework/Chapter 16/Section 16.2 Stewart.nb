@@ -1,0 +1,145 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[      4357,        136]
+NotebookOptionsPosition[      4043,        120]
+NotebookOutlinePosition[      4385,        135]
+CellTagsIndexPosition[      4342,        132]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "31.", " ", "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"Define", " ", "Functions"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"F", "[", 
+      RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", 
+     RowBox[{
+      RowBox[{"x", "^", "3"}], 
+      RowBox[{"y", "^", "2"}], "z"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"r", "[", "t_", "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Exp", "[", 
+         RowBox[{"-", "t"}], "]"}], 
+        RowBox[{"Cos", "[", 
+         RowBox[{"4", "t"}], "]"}]}], ",", 
+       RowBox[{
+        RowBox[{"Exp", "[", 
+         RowBox[{"-", "t"}], "]"}], 
+        RowBox[{"Sin", "[", 
+         RowBox[{"4", "t"}], "]"}]}], ",", 
+       RowBox[{"Exp", "[", 
+        RowBox[{"-", "t"}], "]"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"F", "[", "t_", "]"}], "=", 
+     RowBox[{"F", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"r", "[", "t", "]"}], "[", 
+        RowBox[{"[", "1", "]"}], "]"}], ",", 
+       RowBox[{
+        RowBox[{"r", "[", "t", "]"}], "[", 
+        RowBox[{"[", "2", "]"}], "]"}], ",", 
+       RowBox[{
+        RowBox[{"r", "[", "t", "]"}], "[", 
+        RowBox[{"[", "3", "]"}], "]"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"dr", "[", "t_", "]"}], "=", 
+     RowBox[{"D", "[", 
+      RowBox[{
+       RowBox[{"r", "[", "t", "]"}], ",", "t"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ds", "[", "t_", "]"}], "=", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"Dot", "[", 
+       RowBox[{
+        RowBox[{"dr", "[", "t", "]"}], ",", 
+        RowBox[{"dr", "[", "t", "]"}]}], "]"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Integrate", " ", "F", " ", "ds", " ", "from", " ", "0"}], " ", 
+     "\[LessSlantEqual]", " ", "t", " ", "\[LessSlantEqual]", " ", 
+     RowBox[{"2", "\[DoubledPi]"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    SubsuperscriptBox["\[Integral]", "0", 
+     RowBox[{"2", "Pi"}]], 
+    RowBox[{
+     RowBox[{"F", "[", "t", "]"}], 
+     RowBox[{"ds", "[", "t", "]"}], 
+     RowBox[{"\[DifferentialD]", "t"}]}]}]}]}]], "Input",
+ CellChangeTimes->{{3.5744251204913645`*^9, 3.574425269712285*^9}, {
+  3.57442533717603*^9, 3.574425356714984*^9}, {3.5744253984871607`*^9, 
+  3.5744254733656483`*^9}, {3.574425504700781*^9, 3.5744257090312123`*^9}, {
+  3.5744257557618847`*^9, 3.5744257584341516`*^9}, {3.5744258129636045`*^9, 
+  3.5744258446707745`*^9}, {3.5744258857828856`*^9, 3.574425889356243*^9}}],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"172704", " ", 
+   SqrtBox["2"], " ", 
+   SuperscriptBox["\[ExponentialE]", 
+    RowBox[{
+     RowBox[{"-", "14"}], " ", "\[Pi]"}]], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"14", " ", "\[Pi]"}]]}], ")"}]}], "5632705"]], "Output",
+ CellChangeTimes->{{3.574425497346046*^9, 3.5744255080741186`*^9}, {
+  3.574425607929103*^9, 3.5744256125355635`*^9}, {3.5744256655818677`*^9, 
+  3.574425710148324*^9}, {3.5744257562549343`*^9, 3.57442576031534*^9}, {
+  3.5744258330296106`*^9, 3.5744258468869963`*^9}}]
+}, Open  ]]
+},
+WindowSize->{707, 867},
+WindowMargins->{{1, Automatic}, {Automatic, -2}},
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 2827, 78, 285, "Input"],
+Cell[3409, 102, 618, 15, 52, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

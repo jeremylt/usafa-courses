@@ -1,0 +1,205 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 12.4 - The Cross Product \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Compute the cross product algebraically.
+
+\item Apply properties of cross products.
+
+\item Use the cross product to find the area of parallelograms/triangles.
+
+\item Prove that three vectors are coplanar.
+
+\item Use cross products to solve torque problems.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Given: $\vec{a} = \langle 4, 7, 9 \rangle, \vec{b} = \langle 1, 3, 1 \rangle, \vec{c} = \langle 4, 0, 2 \rangle, c = 9$
+
+Compute:
+
+\begin{enumerate}
+
+\item $\vec{a} \cdot \vec{a} =$
+
+\item $\vec{a} \cdot \vec{b} =$
+
+\item $\vec{a} \cdot \left( \vec{b} + \vec{c} \right) =$
+
+\item $\left( c \vec{a} \right) \cdot \vec{b} =$
+
+\end{enumerate}
+
+Given: $\vec{F} = \langle 4, 5, 7 \rangle, \vec{d} = \langle 0, 2, 5 \rangle$
+
+Compute:
+
+\begin{enumerate}
+
+\item $proj _{\vec{d}} \vec{F} =$
+
+\item $W = \lvert proj _{\vec{d}} \vec{F} \rvert \lvert \vec{d} \rvert =$
+
+\item $\vec{F} \cdot \vec{d} =$
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{The Cross Product}
+
+Last time we covered the dot product, or scalar dot product. This time we will cover a second method for multiplying vectors, the cross product, or vector cross product.
+
+\subsection{Algebraic Definition}
+
+Consider two vectors, $\vec{a} = \langle a_1, a_2, a_3 \rangle$ and $\vec{b} = \langle b_1, b_2, b_3 \rangle$. Then, $\vec{a} \times \vec{b} =$\\
+
+$ $
+
+Alternately,
+
+$\vec{a} \times \vec{b} =$\\
+
+$ $\\
+
+Again, this is known as the cross product, or vector cross product. Note: $\vec{a} \times \vec{b}$ is only defined with three-dimensional vectors.\\
+
+Given: $\vec{a} = 8\hat{\imath} + 20\hat{\jmath} + 1\hat{k}, \vec{b} = 9\hat{\imath} + 3\hat{k}, \vec{c} = 3\hat{\imath} + 1\hat{k}$
+
+Compute: $\vec{a} \times \vec{b}, \vec{b} \times \vec{a},$ and $\vec{c} \times \vec{b}$
+
+\begin{enumerate}
+
+\item $\vec{a} \times \vec{b} =$
+
+$ $\\
+
+\item $\vec{b} \times \vec{a} =$
+
+$ $\\
+
+\item $\vec{c} \times \vec{b} =$
+
+$ $\\
+
+\end {enumerate}
+
+There are two important facts to notice from these examples.\\
+
+$ $\\
+
+\subsection{Orthogonal vectors}
+
+The vector $\vec{a} \times \vec{b}$ is orthogonal to both $\vec{a}$ and $\vec{b}$.\\
+
+This is best illustrated via the right hand rule. Point your index finger in the direction of $\vec{a}$. Point your middle finger in the direction of $\vec{b}$. Your thumb points in the direction of $\vec{a} \times \vec{b}$. Alternately, point all of your fingers in the direction of $\vec{a}$, curl them in the direction of $\vec{b}$, and your thumb points in the direction of $\vec{a} \times \vec{b}$.\\
+
+It should be clear in the context of the right hand rule why $ $
+
+\subsection{Torque}
+
+A practical application of the cross product is torque calculations. In order to do torque calculations, we need one more property of the cross product.\\
+
+Recall the angle, $0 \leq \theta \leq \pi$, between our two vectors, $\vec{a}$ and $\vec{b}$. Recall from the reading, $\left| \vec{a} \times \vec{b} \right| = $\\
+
+Consider Problem 39 in the text. A bicycle pedal is pushed by a foot with a $60 N$ force, as shown in the diagram in the text. The shaft of the pedal is $18 cm$ long. We will find the magnitude of the torque about $P$.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+Please note: I use a clear, organized problem solving method to work out problems. I do not care what process or organization you use so long as you have a process for solving problems and are organized. You are welcome to use mine.\\
+
+Again, I cannot cover all of the material in class. It is essential that you read and take notes on the text prior to coming to class.
+
+\end{document}

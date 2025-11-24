@@ -1,0 +1,202 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 16.7 Surface Integrals \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Set up surface integrals for parametric surfaces.
+
+\item Evaluate surface integrals for parametric surfaces.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Calculate the curl and divergence of the vector field $\vec{F} = \langle x y, sin \left( z \right), e ^ x \rangle$. Make conclusions about $\vec{F}$ based upon your results.\\
+
+Given: $\vec{F} = \langle x y, sin \left( z \right), e ^ x \rangle$
+
+Want: $curl \vec{F}$ and $div \vec{F}$\\
+
+Solve: $curl \vec{F} = \nabla \times \vec{F} = \langle 0 - cos \left( z \right), 0 - e ^ x, 0 - x \rangle = \langle - cos \left( z \right), - e ^ x, - x \rangle$
+
+$div \vec{F} = y + 0 + 0 = y$
+
+$\vec{F}$ is neither conservative nor incompressible.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Surface Integrals}
+
+Just as line integrals are integrals along lines, surface integrals are integrals across surfaces.
+
+\subsection{Integration Summary}
+
+One last time, let's review all of our integration types thus far.\\
+
+Single Integration: $\int f \left( x \right) dL$
+
+Add up the product of small amounts of $dL$ and function values. If $f \left( x \right) = 1$, then this integral gives length.\\
+
+Double Integration: $\int \int _ R f \left( x, y \right) dA$
+
+Add up the product of small amounts of $dA$ and function values. If $f \left( x, y \right) = 1$, then this integral gives area.\\
+
+Triple Integration: $\int \int \int _ E f \left( x, y, z \right) dV$
+
+Add up the product of small amounts of $dV$ and function values. If $f \left( x, y, z \right) = 1$, then this integral gives volume.\\
+
+Line Integration: $\int _ C f \left( x, y \right) ds$ or $\int _ C f \left( x, y, z \right) ds$
+
+Add up the product of small amounts of $ds$ and function values. If $f \left( x, y, z \right) = 1$, then this integral gives arc length.\\
+
+Surface Integration: $\int \int _ S f \left( x, y, z \right) dS$
+
+Add up the product of small amounts of $dS$ and function values. If $f \left( x, y, z \right) = 1$, then this integral gives surface area.
+
+\subsection{Parametric Surfaces}
+
+Think of $z = f \left( x, y \right)$ as a special case of parameterized surfaces. Given values of two parameters, $x$ and $y$, the function gives coordinates on a surface, $\langle x, y, f \left( x, y \right) \rangle$. Other parameterizations are possible, such as $\langle sin \left( \phi \right) cos \left( \theta \right), sin \left( \phi \right) sin \left( \theta \right), cos \left( \phi \right) \rangle$. We will focus on the special case of $z = f \left( x, y \right)$.
+
+\subsection{Surface Integrals}
+
+Just as line integrals required a tiny unit of arc length, surface integrals require a tiny unit of surface area. Think back to partial derivatives, tangent vectors, and the geometric interpertation of the cross product.\\
+
+If $\vec{r} \left( x, y \right) = \langle x, y, f \left( x, y \right) \rangle$ represents the vector equation of a surface, then $\vec{r} _ x$ and $\vec{r} _ y$ represent the vectors tangent to the surface in the $x$ and $y$ directions.\\
+
+The tiny bit of area formed by those vectors is given by $\lvert \vec{r} _ x \times \vec{r} _ y \rvert = \sqrt{\left( \frac{\partial f}{\partial x} \right) ^ 2 + \left( \frac{\partial f}{\partial y} \right) ^ 2 + 1}$.
+
+Therefore, $\int \int _ S g \left( x, y, z \right) dS = \int \int _ D g \left( x, y, f \left( x, y \right) \right) \sqrt{\left( \frac{\partial f}{\partial x} \right) ^ 2 + \left( \frac{\partial f}{\partial y} \right) ^ 2 + 1} dA$.
+
+\subsection{Examples}
+
+Given the surface $f \left( x, y \right) = 5 - x - y$ for $0 \leq x \leq 1$ and $0 \leq y \leq 1$, find the surface integral $\int \int _ S x y dS$.\\
+
+Given: $f \left( x, y \right) = 5 - x - y$ for $0 \leq x \leq 1$ and $0 \leq y \leq 1$
+
+Want: $\int \int _ S x y dS$\\
+
+Solve: $\vec{r} \left( x, y \right) = \langle x, y, 5 - x - y \rangle$
+
+$\int \int _ S x y dS = \int \int x y \sqrt{\left( -1 \right) ^ 2 + \left( - 1 \right) ^ 2 + 1} dA = \int ^ 1 _ 0 \int ^ 1 _ 0 x y \sqrt{3} dy dx = \frac{\sqrt{3}}{4}$
+
+Find the mass of the portion of the paraboloid $f \left( x, y \right) = 4 - x ^ 2 - y ^ 2$ in the first octant given that $\rho \left( x, y, z \right) = x y z$.\\
+
+Given:  $f \left( x, y \right) = 4 - x ^ 2 - y ^ 2$ in the first octant, $\rho \left( x, y, z \right) = x y z$
+
+Want: Mass\\
+
+Solve: $\vec{r} = \langle x, y, 4 - x ^ 2 - y ^ 2 \rangle$
+
+$\int \int _ S x y z dS = \int \int _ D x y \left( 4 - x ^ 2 - y ^ 2 \right) \sqrt{4 x ^ 2 + 4 y ^ 2 + 1} dA$
+
+$= \int ^ {\pi / 2} _ 0 \int ^ 2 _ 0 r ^ 3 sin \left( \theta \right) cos \left( \theta \right) \left( 4 - r ^ 2 \right) \sqrt{4 r ^ 2 + 1} dr d \theta = \frac{29 + 3179 \sqrt{17}}{1680}$
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 34 Problems 1 - 4
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 16.7
+
+Webwork: Lesson 34 Problems 5 - 7
+
+Stewart: Section 16.7 Problems 13, 20
+
+Mathematica: Stewart Section 16.7 Problem 33
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 16.7
+
+\end{document}

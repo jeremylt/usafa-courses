@@ -1,0 +1,165 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+\usepackage{mathrsfs}
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 4.2 - The Inverse Laplace Transform and Transform of Derivatives \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand that inverse Laplace transforms change a function of $s$ to a function of $t$
+
+\item Use tables (and partial fraction decomposition) and/or MATLAB to find the inverse Laplace transform of various functions
+
+\item Understand how the Laplace transform transforms derivatives (integration by parts)
+
+\item Use the Laplace transform to solve a linear nonhomogeneous DE by hand (using tables) or with technology
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up}
+
+Given: $f_1 \left( t \right) = t^3, f_2 \left( t \right) 3 t^2, f_3 \left( t \right) = 6 t, f_4 \left( t \right) = 6$\\
+
+Want: Take the Laplace transform of these functions. Write all of these transforms as something multiplied by $F_1 \left( s \right)$\\
+
+Solve:
+
+$F_1 \left( s \right) = \frac{6}{s^4}$
+
+$F_2 \left( s \right) = \frac{6}{s^3} = s F_1 \left( s \right)$
+
+$F_3 \left( s \right) = \frac{6}{s^2} = s^2 F_1 \left( s \right)$
+
+$F_4 \left( s \right) = \frac{6}{s} = s^3 F_1 \left( s \right)$
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Inverse Laplace Transform}
+
+The Inverse Laplace transform is exactly what it sounds like. It undoes the Laplace transform. The integral definition is:\\
+
+$\mathscr{L}^{-1} \{ F \left( s \right) \} = \frac{1}{2 \pi i} \int ^{\gamma + i T} _{\gamma - i T} e^{s t} F \left( s \right) ds$\\
+
+This is complicated to compute in practice, but we have tables to help us. Algebra might be required to get the equation in a form found on the tables.\\
+
+Given: $F \left( s \right) = \frac{6 s^3 + 5 s^2 - 54 s + 80}{s^4 + 7 s^2 - 144}$\\
+
+Want: $f \left( t \right)$\\
+
+Solve:
+
+$F \left( s \right) = \frac{6 s^3 + 5 s^2 - 54 s + 80}{s^4 + 7 s^2 - 144} = \frac{5}{s^2 + 16} + \frac{6 s}{s^2 - 9} = \frac{5}{4} \frac{4}{s^2 + 16} + 6 \frac{s}{s^2 - 9}$
+
+$\mathscr{L}^{-1} \{ F \left( s \right) \} = \frac{5}{4} \mathscr{L}^{-1} \{ \frac{4}{s^2 + 16} \} + 6 \mathscr{L}^{-1} \{ \frac{s}{s^2 - 9} \} = \frac{5}{4} sin \left( 4 t \right) + 6 cosh \left( 3 t \right)$
+
+\section{Laplace Transform of Derivatives}
+
+What happened when we took the Laplace transform of derivatives in the warm up? Let's show what will happen for first and second derivatives.\\
+
+$\mathscr{L} \{ f' \left( t \right) \} = \int ^\infty _0 e^{-s t} f' \left( t \right) dt = f' \left( t \right) e^{-s t} \vert ^\infty _0 - s \int ^\infty _0 e^{-s t} f \left( t \right) dt = -f' \left( 0 \right) + s F \left( s \right)$
+
+$\mathscr{L} \{ f'' \left( t \right) \} = \int ^\infty _0 e^{-s t} f'' \left( t \right) dt = f'' \left( t \right) e^{-s t} \vert ^\infty _0 - s \int ^\infty _0 e^{-s t} f' \left( t \right) dt = -f' \left( 0 \right) + s^2 F \left( s \right) - s f \left( 0 \right)$\\
+
+In general, we have\\
+
+$\mathscr{L} \{ f^{\left( n \right)} \left( t \right) \} = s^n F \left( s \right) - s^{n - 1} f \left( 0 \right) - s^{n - 2} f' \left( 0 \right) - \cdots - f ^{\left( n - 1 \right)} \left( 0 \right)$\\
+
+Given: $y'' + 6 y' + 3 y = 12 cos \left( 3 t \right), y \left( 0 \right) = 2, y' \left( 0 \right) = 3$\\
+
+Want: Solve the DE\\
+
+Solve:
+
+$\mathscr{L} \{ y'' + 6 y' + 3 y \} = \mathscr{L} \{ 12 cos \left( 3 t \right) \}$
+
+$\mathscr{L} \{ y'' \} + 6 \mathscr{L} \{ y' \} + 3 \mathscr{L} \{ y \} = 12 \mathscr{L} \{ cos \left( 3 t \right) \}$
+
+$s^2 Y - s 2 - 3 + 6 s Y - 12 + 3 Y = 12 \frac{s}{s^2 + 9}$
+
+$Y \left( s^2 + 6 s + 3 \right) = 12 \frac{s}{s^2 + 9} + 2 s + 15$
+
+$Y = \frac{12 \frac{s}{s^2 + 9} + 2 s + 6}{s^2 + 6 s + 3}$
+
+$Y = \frac{1}{20} \left( 22 + 13 \sqrt{6} \right) \frac{1}{s + 3 - \sqrt{6}} + \frac{1}{20} \left( 22 - 13 \sqrt{6} \right) \frac{1}{s + 3 + \sqrt{6}} - \frac{1}{5} \frac{s}{s^2 + 9} + \frac{3}{5} \frac{3}{s^2 + 9}$
+
+$y \left( x \right) = \mathscr{L}^-1 \{ Y \} = \mathscr{L}^-1 \{ \frac{1}{20} \left( 22 + 13 \sqrt{6} \right) \frac{1}{s + 3 - \sqrt{6}} + \frac{1}{20} \left( 22 - 13 \sqrt{6} \right) \frac{1}{s + 3 + \sqrt{6}} - \frac{1}{5} \frac{s}{s^2 + 9} + \frac{3}{5} \frac{3}{s^2 + 9} \}$
+
+$y \left( x \right) = \frac{1}{20} \left( 22 + 13 \sqrt{6} \right) e^{- \left( 3 - \sqrt{6} \right) t} + \frac{1}{20} \left( 22 - 13 \sqrt{6} \right) e^{- \left( 3 + \sqrt{6} \right) t} - \frac{1}{5} cos \left( 3 t \right) + \frac{3}{5} sin \left( 3 t \right)$
+
+\end{document}

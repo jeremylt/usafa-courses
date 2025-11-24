@@ -1,0 +1,153 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 3.11 - Nonlinear Models \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Model spring-mass models using nonlinear DEs (e.g., nonlinear damping)
+
+\item Articulate the difference between a hard spring and a soft spring and the corresponding effect on the solution to the DE vs a linear spring
+
+\item Use nonlinear DEs to model rocket motion and nonlinear pendulums
+
+\item Substitute $x_1 = x$ and $x_2 = x'$ to transform a 2nd order ODE into a 1st order system
+
+\item Use a numerical solver to approximate the solution of a nonlinear IVP
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up}
+
+Given: A mass of 1 slug is attached to a spring whose constant is 5 lb/ft. Initially the mass is released 1 foot below the equilibrium position with a downward velocity of 5 ft/s, and the subsequent motion takes place in a medium that offers a damping force numerically equal to two times the instantaneous velocity. Find the equation of motion if the mass is driven by an external force equal to $f \left( t \right) = 12 cos \left( 2 t \right) 3 sin \left( 2 t \right)$.\\
+
+Want:\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Nonlinear Models}
+
+\subsection{Nonlinear Springs}
+
+What is our new equation if we replace the linear restorative force in the model of a spring-mass system with a cubic restorative force?\\
+
+~\\
+
+How could we turn this unto a system of first order DEs?\\
+
+Given: $x'' + k x + k_1 x^3$\\
+
+Want: Investigate different solution trajectories that start at $x \left( 0 \right) = 9$\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+\subsection{Nonlinear Pendulums}
+
+Where did the model for the nonlinear pendulum come from?\\
+
+~\\
+
+~\\
+
+How about the model for rocket motion?\\
+
+Given: Example 4\\
+
+Want:\\
+
+Solve:
+
+\end{document}

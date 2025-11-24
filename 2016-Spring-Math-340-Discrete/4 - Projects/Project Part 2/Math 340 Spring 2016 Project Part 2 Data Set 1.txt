@@ -1,0 +1,444 @@
+First Name,Last Name,Gender,House,Year,Blood Status,Class,Meeting Time 1,Meeting Time 2,Location,Professor First Name,Professor Last Name,Subject,Office
+Hannah,Abbott,Female,Hufflepuff,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Hannah,Abbott,Female,Hufflepuff,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Hannah,Abbott,Female,Hufflepuff,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Hannah,Abbott,Female,Hufflepuff,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Hannah,Abbott,Female,Hufflepuff,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Hannah,Abbott,Female,Hufflepuff,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Hannah,Abbott,Female,Hufflepuff,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Hannah,Abbott,Female,Hufflepuff,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Stewart,Ackerley,Male,Ravenclaw,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Stewart,Ackerley,Male,Ravenclaw,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Stewart,Ackerley,Male,Ravenclaw,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Stewart,Ackerley,Male,Ravenclaw,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Stewart,Ackerley,Male,Ravenclaw,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Stewart,Ackerley,Male,Ravenclaw,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Stewart,Ackerley,Male,Ravenclaw,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Eleanor,Agustene,Female,Slytherin,2,Half,Charms 2,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Eleanor,Agustene,Female,Slytherin,2,Half,Defense 2,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Eleanor,Agustene,Female,Slytherin,2,Half,Herbology 2,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Eleanor,Agustene,Female,Slytherin,2,Half,Potions 2,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Eleanor,Agustene,Female,Slytherin,2,Half,Transfiguration 2,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Eleanor,Agustene,Female,Slytherin,2,Half,Astronomy 2,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Eleanor,Agustene,Female,Slytherin,2,Half,History 2,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Malcolm,Baddock,Male,Slytherin,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Malcolm,Baddock,Male,Slytherin,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Malcolm,Baddock,Male,Slytherin,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Malcolm,Baddock,Male,Slytherin,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Malcolm,Baddock,Male,Slytherin,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Malcolm,Baddock,Male,Slytherin,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Malcolm,Baddock,Male,Slytherin,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Katie,Bell,Female,Gryffindor,5,Half,Charms 5,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Katie,Bell,Female,Gryffindor,5,Half,Defense 5,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Katie,Bell,Female,Gryffindor,5,Half,Herbology 5,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Katie,Bell,Female,Gryffindor,5,Half,Potions 5,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Katie,Bell,Female,Gryffindor,5,Half,Transfiguration 5,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Katie,Bell,Female,Gryffindor,5,Half,Astronomy 5,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Katie,Bell,Female,Gryffindor,5,Half,History 5,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Katie,Bell,Female,Gryffindor,5,Half,Arithmancy 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Lucian,Bole,Male,Slytherin,7,Half,Defense 7,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Lucian,Bole,Male,Slytherin,7,Half,Potions 7,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Lucian,Bole,Male,Slytherin,7,Half,Transfiguration 7,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Lucian,Bole,Male,Slytherin,7,Half,Runes 7,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Susan,Bones,Female,Hufflepuff,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Susan,Bones,Female,Hufflepuff,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Susan,Bones,Female,Hufflepuff,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Susan,Bones,Female,Hufflepuff,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Susan,Bones,Female,Hufflepuff,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Susan,Bones,Female,Hufflepuff,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Susan,Bones,Female,Hufflepuff,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Susan,Bones,Female,Hufflepuff,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Susan,Bones,Female,Hufflepuff,4,Half,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Terry,Boot,Male,Ravenclaw,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Terry,Boot,Male,Ravenclaw,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Terry,Boot,Male,Ravenclaw,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Terry,Boot,Male,Ravenclaw,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Terry,Boot,Male,Ravenclaw,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Terry,Boot,Male,Ravenclaw,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Terry,Boot,Male,Ravenclaw,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Terry,Boot,Male,Ravenclaw,4,Half,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Terry,Boot,Male,Ravenclaw,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Eleanor,Branstone,Female,Hufflepuff,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Eleanor,Branstone,Female,Hufflepuff,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Eleanor,Branstone,Female,Hufflepuff,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Eleanor,Branstone,Female,Hufflepuff,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Eleanor,Branstone,Female,Hufflepuff,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Eleanor,Branstone,Female,Hufflepuff,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Eleanor,Branstone,Female,Hufflepuff,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Lavender,Brown,Female,Gryffindor,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Lavender,Brown,Female,Gryffindor,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Lavender,Brown,Female,Gryffindor,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Lavender,Brown,Female,Gryffindor,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Lavender,Brown,Female,Gryffindor,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Lavender,Brown,Female,Gryffindor,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Lavender,Brown,Female,Gryffindor,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Lavender,Brown,Female,Gryffindor,4,Pure,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Lavender,Brown,Female,Gryffindor,4,Pure,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Millicent,Bulstrode,Female,Slytherin,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Millicent,Bulstrode,Female,Slytherin,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Millicent,Bulstrode,Female,Slytherin,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Millicent,Bulstrode,Female,Slytherin,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Millicent,Bulstrode,Female,Slytherin,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Millicent,Bulstrode,Female,Slytherin,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Millicent,Bulstrode,Female,Slytherin,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Millicent,Bulstrode,Female,Slytherin,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Millicent,Bulstrode,Female,Slytherin,4,Half,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Charms 5,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Defense 5,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Herbology 5,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Potions 5,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Transfiguration 5,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Astronomy 5,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,History 5,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Arithmancy 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Eddie,Carmichael,Male,Ravenclaw,5,Muggle,Runes 5,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Owen,Cauldwell,Male,Hufflepuff,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Owen,Cauldwell,Male,Hufflepuff,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Owen,Cauldwell,Male,Hufflepuff,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Owen,Cauldwell,Male,Hufflepuff,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Owen,Cauldwell,Male,Hufflepuff,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Owen,Cauldwell,Male,Hufflepuff,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Owen,Cauldwell,Male,Hufflepuff,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Cho,Chang,Female,Ravenclaw,5,Half,Charms 5,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Cho,Chang,Female,Ravenclaw,5,Half,Defense 5,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Cho,Chang,Female,Ravenclaw,5,Half,Herbology 5,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Cho,Chang,Female,Ravenclaw,5,Half,Potions 5,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Cho,Chang,Female,Ravenclaw,5,Half,Transfiguration 5,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Cho,Chang,Female,Ravenclaw,5,Half,Astronomy 5,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Cho,Chang,Female,Ravenclaw,5,Half,History 5,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Cho,Chang,Female,Ravenclaw,5,Half,Arithmancy 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Cho,Chang,Female,Ravenclaw,5,Half,Runes 5,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Michael,Corner,Male,Ravenclaw,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Michael,Corner,Male,Ravenclaw,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Michael,Corner,Male,Ravenclaw,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Michael,Corner,Male,Ravenclaw,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Michael,Corner,Male,Ravenclaw,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Michael,Corner,Male,Ravenclaw,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Michael,Corner,Male,Ravenclaw,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Michael,Corner,Male,Ravenclaw,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Michael,Corner,Male,Ravenclaw,4,Half,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Vincent,Crabbe,Male,Slytherin,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Vincent,Crabbe,Male,Slytherin,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Vincent,Crabbe,Male,Slytherin,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Vincent,Crabbe,Male,Slytherin,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Vincent,Crabbe,Male,Slytherin,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Vincent,Crabbe,Male,Slytherin,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Vincent,Crabbe,Male,Slytherin,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Vincent,Crabbe,Male,Slytherin,4,Pure,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Colin,Creevey,Male,Gryffindor,3,Muggle,Charms 3,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Colin,Creevey,Male,Gryffindor,3,Muggle,Defense 3,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Colin,Creevey,Male,Gryffindor,3,Muggle,Herbology 3,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Colin,Creevey,Male,Gryffindor,3,Muggle,Potions 3,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Colin,Creevey,Male,Gryffindor,3,Muggle,Transfiguration 3,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Colin,Creevey,Male,Gryffindor,3,Muggle,Astronomy 3,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Colin,Creevey,Male,Gryffindor,3,Muggle,History 3,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Colin,Creevey,Male,Gryffindor,3,Muggle,Care 3,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Dennis,Creevey,Male,Gryffindor,1,Muggle,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Dennis,Creevey,Male,Gryffindor,1,Muggle,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Dennis,Creevey,Male,Gryffindor,1,Muggle,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Dennis,Creevey,Male,Gryffindor,1,Muggle,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Dennis,Creevey,Male,Gryffindor,1,Muggle,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Dennis,Creevey,Male,Gryffindor,1,Muggle,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Dennis,Creevey,Male,Gryffindor,1,Muggle,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Roger,Davies,Male,Ravenclaw,6,Half,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Roger,Davies,Male,Ravenclaw,6,Half,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Roger,Davies,Male,Ravenclaw,6,Half,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Roger,Davies,Male,Ravenclaw,6,Half,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Roger,Davies,Male,Ravenclaw,6,Half,Transfiguration 6,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Roger,Davies,Male,Ravenclaw,6,Half,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Roger,Davies,Male,Ravenclaw,6,Half,Runes 6,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Peregrine,Derrick,Male,Slytherin,7,Half,Defense 7,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Peregrine,Derrick,Male,Slytherin,7,Half,Potions 7,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Peregrine,Derrick,Male,Slytherin,7,Half,Transfiguration 7,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Peregrine,Derrick,Male,Slytherin,7,Half,Divination 7,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Cedric,Diggory,Male,Hufflepuff,6,Half,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Cedric,Diggory,Male,Hufflepuff,6,Half,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Cedric,Diggory,Male,Hufflepuff,6,Half,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Cedric,Diggory,Male,Hufflepuff,6,Half,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Cedric,Diggory,Male,Hufflepuff,6,Half,Transfiguration 6,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Cedric,Diggory,Male,Hufflepuff,6,Half,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Cedric,Diggory,Male,Hufflepuff,6,Half,Runes 6,Tuesday 2:00 - 3:20,Friday 8:00 - 9:20,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Charms 5,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Defense 5,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Herbology 5,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Potions 5,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Transfiguration 5,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Astronomy 5,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,History 5,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Arithmancy 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Marietta,Edgecombe,Female,Ravenclaw,5,Half,Runes 5,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Justin,FinchFletchley,Male,Hufflepuff,4,Muggle,Muggle 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4B,Charity,Burbage,Muggle,Office 4A
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Seamus,Finnigan,Male,Gryffindor,4,Muggle,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Anthony,Goldstein,Male,Ravenclaw,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Anthony,Goldstein,Male,Ravenclaw,4,Half,Muggle 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4B,Charity,Burbage,Muggle,Office 4A
+Gregory,Goyle,Male,Slytherin,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Gregory,Goyle,Male,Slytherin,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Gregory,Goyle,Male,Slytherin,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Gregory,Goyle,Male,Slytherin,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Gregory,Goyle,Male,Slytherin,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Gregory,Goyle,Male,Slytherin,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Gregory,Goyle,Male,Slytherin,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Gregory,Goyle,Male,Slytherin,4,Pure,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Hermione,Granger,Female,Gryffindor,4,Muggle,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Hermione,Granger,Female,Gryffindor,4,Muggle,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Hermione,Granger,Female,Gryffindor,4,Muggle,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Hermione,Granger,Female,Gryffindor,4,Muggle,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Hermione,Granger,Female,Gryffindor,4,Muggle,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Hermione,Granger,Female,Gryffindor,4,Muggle,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Hermione,Granger,Female,Gryffindor,4,Muggle,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Hermione,Granger,Female,Gryffindor,4,Muggle,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Hermione,Granger,Female,Gryffindor,4,Muggle,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Hermione,Granger,Female,Gryffindor,4,Muggle,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Astoria,Greengrass,Female,Slytherin,2,Pure,Charms 2,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Astoria,Greengrass,Female,Slytherin,2,Pure,Defense 2,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Astoria,Greengrass,Female,Slytherin,2,Pure,Herbology 2,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Astoria,Greengrass,Female,Slytherin,2,Pure,Potions 2,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Astoria,Greengrass,Female,Slytherin,2,Pure,Transfiguration 2,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Astoria,Greengrass,Female,Slytherin,2,Pure,Astronomy 2,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Astoria,Greengrass,Female,Slytherin,2,Pure,History 2,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Daphne,Greengrass,Female,Slytherin,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Daphne,Greengrass,Female,Slytherin,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Daphne,Greengrass,Female,Slytherin,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Daphne,Greengrass,Female,Slytherin,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Daphne,Greengrass,Female,Slytherin,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Daphne,Greengrass,Female,Slytherin,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Daphne,Greengrass,Female,Slytherin,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Daphne,Greengrass,Female,Slytherin,4,Pure,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Angelina,Johnson,Female,Gryffindor,6,Half,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Angelina,Johnson,Female,Gryffindor,6,Half,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Angelina,Johnson,Female,Gryffindor,6,Half,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Angelina,Johnson,Female,Gryffindor,6,Half,Astronomy 6,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Angelina,Johnson,Female,Gryffindor,6,Half,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Lee,Jordan,Male,Gryffindor,6,Half,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Lee,Jordan,Male,Gryffindor,6,Half,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Lee,Jordan,Male,Gryffindor,6,Half,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Lee,Jordan,Male,Gryffindor,6,Half,History 6,Monday 2:00 - 3:20,Thursday 8:00 - 9:20,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Lee,Jordan,Male,Gryffindor,6,Half,Muggle 6,Tuesday 8:00 - 9:20,Thursday 2:00 - 3:20,Classroom 4B,Charity,Burbage,Muggle,Office 4A
+Neville,Longbottom,Male,Gryffindor,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Neville,Longbottom,Male,Gryffindor,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Neville,Longbottom,Male,Gryffindor,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Neville,Longbottom,Male,Gryffindor,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Neville,Longbottom,Male,Gryffindor,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Neville,Longbottom,Male,Gryffindor,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Neville,Longbottom,Male,Gryffindor,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Neville,Longbottom,Male,Gryffindor,4,Pure,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Neville,Longbottom,Male,Gryffindor,4,Pure,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Charms 3,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Defense 3,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Herbology 3,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Potions 3,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Transfiguration 3,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Astronomy 3,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Luna,Lovegood,Female,Ravenclaw,3,Pure,History 3,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Care 3,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Luna,Lovegood,Female,Ravenclaw,3,Pure,Muggle 3,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4B,Charity,Burbage,Muggle,Office 4A
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Ernie,Macmillan,Male,Hufflepuff,4,Pure,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Laura,Madley,Female,Hufflepuff,1,Muggle,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Laura,Madley,Female,Hufflepuff,1,Muggle,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Laura,Madley,Female,Hufflepuff,1,Muggle,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Laura,Madley,Female,Hufflepuff,1,Muggle,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Laura,Madley,Female,Hufflepuff,1,Muggle,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Laura,Madley,Female,Hufflepuff,1,Muggle,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Laura,Madley,Female,Hufflepuff,1,Muggle,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Draco,Malfoy,Male,Slytherin,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Draco,Malfoy,Male,Slytherin,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Draco,Malfoy,Male,Slytherin,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Draco,Malfoy,Male,Slytherin,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Draco,Malfoy,Male,Slytherin,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Draco,Malfoy,Male,Slytherin,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Draco,Malfoy,Male,Slytherin,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Draco,Malfoy,Male,Slytherin,4,Pure,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Natalie,McDonald,Female,Gryffindor,1,Muggle,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Natalie,McDonald,Female,Gryffindor,1,Muggle,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Natalie,McDonald,Female,Gryffindor,1,Muggle,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Natalie,McDonald,Female,Gryffindor,1,Muggle,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Natalie,McDonald,Female,Gryffindor,1,Muggle,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Natalie,McDonald,Female,Gryffindor,1,Muggle,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Natalie,McDonald,Female,Gryffindor,1,Muggle,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Cormac,McLaggen,Male,Gryffindor,5,Half,Charms 5,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Cormac,McLaggen,Male,Gryffindor,5,Half,Defense 5,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Cormac,McLaggen,Male,Gryffindor,5,Half,Herbology 5,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Cormac,McLaggen,Male,Gryffindor,5,Half,Potions 5,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Cormac,McLaggen,Male,Gryffindor,5,Half,Transfiguration 5,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Cormac,McLaggen,Male,Gryffindor,5,Half,Astronomy 5,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Cormac,McLaggen,Male,Gryffindor,5,Half,History 5,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Cormac,McLaggen,Male,Gryffindor,5,Half,Arithmancy 5,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Cormac,McLaggen,Male,Gryffindor,5,Half,Runes 5,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Theodore,Nott,Male,Slytherin,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Theodore,Nott,Male,Slytherin,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Theodore,Nott,Male,Slytherin,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Theodore,Nott,Male,Slytherin,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Theodore,Nott,Male,Slytherin,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Theodore,Nott,Male,Slytherin,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Theodore,Nott,Male,Slytherin,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Theodore,Nott,Male,Slytherin,4,Pure,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Theodore,Nott,Male,Slytherin,4,Pure,Runes 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Classroom 6A,Bathsheda,Babbling,Runes,Office 6B
+Pansy,Parkinson,Female,Slytherin,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Pansy,Parkinson,Female,Slytherin,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Pansy,Parkinson,Female,Slytherin,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Pansy,Parkinson,Female,Slytherin,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Pansy,Parkinson,Female,Slytherin,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Pansy,Parkinson,Female,Slytherin,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Pansy,Parkinson,Female,Slytherin,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Pansy,Parkinson,Female,Slytherin,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Pansy,Parkinson,Female,Slytherin,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Padma,Patil,Female,Ravenclaw,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Padma,Patil,Female,Ravenclaw,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Padma,Patil,Female,Ravenclaw,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Padma,Patil,Female,Ravenclaw,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Padma,Patil,Female,Ravenclaw,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Padma,Patil,Female,Ravenclaw,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Padma,Patil,Female,Ravenclaw,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Padma,Patil,Female,Ravenclaw,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Padma,Patil,Female,Ravenclaw,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Parvati,Patil,Female,Gryffindor,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Parvati,Patil,Female,Gryffindor,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Parvati,Patil,Female,Gryffindor,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Parvati,Patil,Female,Gryffindor,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Parvati,Patil,Female,Gryffindor,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Parvati,Patil,Female,Gryffindor,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Parvati,Patil,Female,Gryffindor,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Parvati,Patil,Female,Gryffindor,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Parvati,Patil,Female,Gryffindor,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Jimmy,Peakes,Male,Gryffindor,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Jimmy,Peakes,Male,Gryffindor,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Jimmy,Peakes,Male,Gryffindor,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Jimmy,Peakes,Male,Gryffindor,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Jimmy,Peakes,Male,Gryffindor,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Jimmy,Peakes,Male,Gryffindor,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Jimmy,Peakes,Male,Gryffindor,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Harry,Potter,Male,Gryffindor,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Harry,Potter,Male,Gryffindor,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Harry,Potter,Male,Gryffindor,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Harry,Potter,Male,Gryffindor,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Harry,Potter,Male,Gryffindor,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Harry,Potter,Male,Gryffindor,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Harry,Potter,Male,Gryffindor,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Harry,Potter,Male,Gryffindor,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Harry,Potter,Male,Gryffindor,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Graham,Pritchard,Male,Slytherin,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Graham,Pritchard,Male,Slytherin,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Graham,Pritchard,Male,Slytherin,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Graham,Pritchard,Male,Slytherin,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Graham,Pritchard,Male,Slytherin,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Graham,Pritchard,Male,Slytherin,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Graham,Pritchard,Male,Slytherin,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Adrian,Pucey,Male,Slytherin,6,Pure,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Adrian,Pucey,Male,Slytherin,6,Pure,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Adrian,Pucey,Male,Slytherin,6,Pure,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Adrian,Pucey,Male,Slytherin,6,Pure,Astronomy 6,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Adrian,Pucey,Male,Slytherin,6,Pure,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Orla,Quirke,Female,Ravenclaw,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Orla,Quirke,Female,Ravenclaw,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Orla,Quirke,Female,Ravenclaw,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Orla,Quirke,Female,Ravenclaw,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Orla,Quirke,Female,Ravenclaw,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Orla,Quirke,Female,Ravenclaw,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Orla,Quirke,Female,Ravenclaw,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Zacharias,Smith,Male,Hufflepuff,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Zacharias,Smith,Male,Hufflepuff,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Zacharias,Smith,Male,Hufflepuff,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Zacharias,Smith,Male,Hufflepuff,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Zacharias,Smith,Male,Hufflepuff,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Zacharias,Smith,Male,Hufflepuff,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Zacharias,Smith,Male,Hufflepuff,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Zacharias,Smith,Male,Hufflepuff,4,Half,Arithmancy 4,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 7A,Septima,Vector,Arithmancy,Office 7B
+Zacharias,Smith,Male,Hufflepuff,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Alicia,Spinnet,Female,Gryffindor,6,Half,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Alicia,Spinnet,Female,Gryffindor,6,Half,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Alicia,Spinnet,Female,Gryffindor,6,Half,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Alicia,Spinnet,Female,Gryffindor,6,Half,Transfiguration 6,Tuesday 12:30 - 1:50,Friday 9:30 - 10:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Alicia,Spinnet,Female,Gryffindor,6,Half,History 6,Monday 2:00 - 3:20,Thursday 8:00 - 9:20,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Dean,Thomas,Male,Gryffindor,4,Half,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Dean,Thomas,Male,Gryffindor,4,Half,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Dean,Thomas,Male,Gryffindor,4,Half,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Dean,Thomas,Male,Gryffindor,4,Half,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Dean,Thomas,Male,Gryffindor,4,Half,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Dean,Thomas,Male,Gryffindor,4,Half,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Dean,Thomas,Male,Gryffindor,4,Half,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Dean,Thomas,Male,Gryffindor,4,Half,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Dean,Thomas,Male,Gryffindor,4,Half,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Romilda,Vane,Female,Gryffindor,2,Half,Charms 2,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Romilda,Vane,Female,Gryffindor,2,Half,Defense 2,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Romilda,Vane,Female,Gryffindor,2,Half,Herbology 2,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Romilda,Vane,Female,Gryffindor,2,Half,Potions 2,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Romilda,Vane,Female,Gryffindor,2,Half,Transfiguration 2,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Romilda,Vane,Female,Gryffindor,2,Half,Astronomy 2,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Romilda,Vane,Female,Gryffindor,2,Half,History 2,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Cassius,Warrington,Male,Slytherin,6,Half,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Cassius,Warrington,Male,Slytherin,6,Half,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Cassius,Warrington,Male,Slytherin,6,Half,Potions 6,Monday 12:30 - 1:50,Thursday 9:30 - 10:50,Dungons,Severus,Snape,Potions,Dungons
+Cassius,Warrington,Male,Slytherin,6,Half,Astronomy 6,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Cassius,Warrington,Male,Slytherin,6,Half,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Fred,Weasley,Male,Gryffindor,6,Pure,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Fred,Weasley,Male,Gryffindor,6,Pure,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Fred,Weasley,Male,Gryffindor,6,Pure,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Fred,Weasley,Male,Gryffindor,6,Pure,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Fred,Weasley,Male,Gryffindor,6,Pure,Astronomy 6,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+George,Weasley,Male,Gryffindor,6,Pure,Charms 6,Monday 9:30 - 10:50,Wednesday 12:30 - 1:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+George,Weasley,Male,Gryffindor,6,Pure,Defense 6,Tuesday 9:30 - 10:50,Thursday 12:30 - 1:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+George,Weasley,Male,Gryffindor,6,Pure,Herbology 6,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+George,Weasley,Male,Gryffindor,6,Pure,Care 6,Wednesday 8:00 - 9:20,Friday 2:00 - 3:20,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+George,Weasley,Male,Gryffindor,6,Pure,Astronomy 6,Monday 8:00 - 9:20,Wednesday 2:00 - 3:20,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Charms 3,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Defense 3,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Herbology 3,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Potions 3,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Transfiguration 3,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Astronomy 3,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Ginevra,Weasley,Female,Gryffindor,3,Pure,History 3,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Ginevra,Weasley,Female,Gryffindor,3,Pure,Care 3,Wednesday 9:30-10:50,Friday 12:30 - 1:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Ronald,Weasley,Male,Gryffindor,4,Pure,Charms 4,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Ronald,Weasley,Male,Gryffindor,4,Pure,Defense 4,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Ronald,Weasley,Male,Gryffindor,4,Pure,Herbology 4,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Ronald,Weasley,Male,Gryffindor,4,Pure,Potions 4,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Ronald,Weasley,Male,Gryffindor,4,Pure,Transfiguration 4,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Ronald,Weasley,Male,Gryffindor,4,Pure,Astronomy 4,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Ronald,Weasley,Male,Gryffindor,4,Pure,History 4,Tuesday 9:30 - 10:50,Friday 9:30 - 10:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Ronald,Weasley,Male,Gryffindor,4,Pure,Care 4,Monday 9:30 - 10:50,Thursday 9:30 - 10:50,Grounds,Rubeus,Hagrid,Care,Gamekeeper's Hut
+Ronald,Weasley,Male,Gryffindor,4,Pure,Divination 4,Monday 12:30 - 1:50,Wednesday 12:30 - 1:50,North Tower,Sybill,Trelawney,Divination,Divination Tower
+Kevin,Whitby,Male,Hufflepuff,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Kevin,Whitby,Male,Hufflepuff,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Kevin,Whitby,Male,Hufflepuff,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Kevin,Whitby,Male,Hufflepuff,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Kevin,Whitby,Male,Hufflepuff,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Kevin,Whitby,Male,Hufflepuff,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Kevin,Whitby,Male,Hufflepuff,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E
+Nigel,Wolpert,Male,Gryffindor,1,Half,Charms 1,Monday 8:00 - 9:20,Wednesday 2:00 - 4:50,Classroom 2E,Filius,Flitwick,Charms,Office 2D
+Nigel,Wolpert,Male,Gryffindor,1,Half,Defense 1,Tuesday 8:00 - 9:20,Thursday 2:00 - 4:50,Classroom 3C,Alastor,Moody,Defense,Office 3B
+Nigel,Wolpert,Male,Gryffindor,1,Half,Herbology 1,Wednesday 8:00 - 9:20,Friday 2:00 - 4:50,Greenhouses,Pomona,Sprout,Herbology,Greenhouses
+Nigel,Wolpert,Male,Gryffindor,1,Half,Potions 1,Thursday 8:00 - 9:20,Monday 2:00 - 4:50,Dungons,Severus,Snape,Potions,Dungons
+Nigel,Wolpert,Male,Gryffindor,1,Half,Transfiguration 1,Friday 8:00 - 9:20,Tuesday 2:00 - 4:50,Classroom 1B,Minerva,McGonagall,Transfiguration,Office 1A
+Nigel,Wolpert,Male,Gryffindor,1,Half,Astronomy 1,Monday 9:30 - 10:50,Thursday 09:30 - 10:50,Astronomy Tower,Aurora,Sinistra,Astronomy,Astronomy Tower
+Nigel,Wolpert,Male,Gryffindor,1,Half,History 1,Tuesday 12:30 - 1:50,Thursday 12:30 - 1:50,Classroom 4F,Cuthbert,Binns,History,Office 4E

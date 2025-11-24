@@ -1,0 +1,903 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 1 - Puzzles, Patterns, and Mathematical Language \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+This course will focus on logic and proof, with different focus areas that emphasize areas of mathematics seen in computer science. In this chapter we will lay the foundations and build the language we need to discuss logical arguments in this course.
+
+%----------------------------------------------------------------------------------------
+%	Section 1.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 1.1 - First Examples}
+
+One of the best reasons to learn logic is to beat other people at games. Consider the Josephus game (see the text for the legend surrounding the game). Players stand in a circle of size $N$ and every $n$th player is eliminated. The last player to be eliminated wins!\\
+
+Consider the Josephus game with $N$ people, where $N = 16$, the number of people in class. Find the winning position when every $1$th, $2$nd, $3$rd, and $4$th person is eliminated. Form a conjecture about the winning position when every $n$th person is eliminated.\\
+
+$J \left( N, 1 \right) = 16$
+
+$J \left( N, 2 \right) = 1$
+
+$J \left( N, 3 \right) = 8$
+
+$J \left( N, 4 \right) = 1$
+
+$J \left( N, 5 \right) = 6$
+
+$J \left( N, 6 \right) = 13$
+
+$J \left( N, 7 \right) = 12$
+
+$J \left( N, n \right) = ?$\\
+
+Note: Lesson 2\rq{}s homework involves an investigation where $n$ is fixed and $N$ varies. This is more tractable than the problem presented here.
+
+%----------------------------------------------------------------------------------------
+%	Section 1.2
+%----------------------------------------------------------------------------------------
+
+\section{Section 1.2 - Number Puzzles and Sequences}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Recursive Formula - a formula where each term is described in relation to a previous term (or terms) of the sequence (also known as a recurrence relation)
+
+\item Closed Formula - a formula where each term is described only in relation to its position in the list
+
+\item Sequence Notation - $a_n$ indicates the $n^{th}$ term of the sequence we are writing as $a$
+
+\item Summation Notation - the notation $\sum\limits_{k = 1}^n a_k$ denotes the sum of the first $n$ terms of a sequence
+
+\end{enumerate}
+
+Sometimes our text stretches the notion of a game, but we are going to go ahead and indulge the authors. In this case, the game is to be able to switch between the sequence, the recursive formula, and the closed formula.\\
+
+Note: Our text starts indexing at $1$. This lamentable state of affairs is irritating; however, it cannot be changed.\\
+
+Let\rq{}s start with an easy example. Given the sequence $1, 4, 9, 16, 25, ...$, find the pattern between the terms and find a formula to find the next term if given the current term. Put this formula into summation notation.\\
+
+Solution:\\
+
+The pattern is that each time you add the next odd number.\\
+
+$a_n = a_{n - 1} + \left( 2 n - 1 \right) = \sum\limits_{i = 1}^n \left( 2 n - 1 \right)$, with $a_1 = 1$\\
+
+With this same sequence, $1, 4, 9, 16, 25, ...$, let\rq{}s find a formula for the $n$th term.\\
+
+Solution:\\
+
+Also notice that each term of the sequence is a square. Thus, the closed formula is $a_n = n^2$\\
+
+Now that we are familiar with the three representations of a sequence and moving back and forth between them, let\rq{}s try an applied problem. Compute the sum of all numbers from $1$ to $10$. (Hint: Try writing out a number line of the numbers from $1$ to $10$ and a second number line of the numbers from $10$ to $1$. Are there any patterns you can draw on?) Compute the sum of all numbers from $1$ to $100$. In general, what is the sum of all numbers from $1$ to $n$?\\
+
+Solution:\\
+
+
+$\sum\limits_{i=1}^{10} i = 55$
+
+$\sum\limits_{i=1}^{100} i = 5050$
+
+$\sum\limits_{i=1}^{n} i = \frac{n \left( n + 1 \right)}{2}$\\
+
+How could we relate $J \left( N, n \right)$ to $J \left( N - 1, n \right)$ using the ideas from this section? How could this be used to recursively solve the Josephus problem? Explain in detail.\\
+
+Solution:\\
+
+$J \left( N - 1, n \right)$ is the resulting problem when you have executed the first step of finding $J \left( N, n \right)$. Your numbering between $J \left( N - 1, n \right)$ and $J \left( N, n \right)$ will be off by $n$, as you have rotated the starting point from the size $N$ problem by $n$ spaces when you eliminate the first person and move on to the $N - 1$ problem. Thus, $J \left( N, n \right) = J \left( N - 1, n \right) - n$ ($mod N$, as needed).\\
+
+Challenge: $1, 5, 11, 19, \dots$ UJLXDGOZCJZGNU, Blaise de Vigen\`{e}re\\
+
+Solution: The message is encrypted with a Vigen\`{e}re cypher with the sequence as the key. ``Tea. Earl Grey. Hot.'' - Jean Luc Picard
+
+%----------------------------------------------------------------------------------------
+%	Section 1.3
+%----------------------------------------------------------------------------------------
+
+\section{Section 1.3 - Truth-Tellers, Liars, and Propositional Logic}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Proposition - unambiguously true or false statement
+
+\item Propositional Variable - variable name that stands for a proposition
+
+\item Formal Proposition - proposition written using propositional logic notation according to the following rules
+
+\begin{enumerate}
+
+\item Any propositional variable alone is a formal proposition
+
+\item Given formal propositions $p$ and $q$, the compound statement $p \wedge q$, ``both $p$ and $q$ is true'', or ``$p$ {\bf and} $q$'', is a formal proposition
+
+\item Given formal propositions $p$ and $q$, the compound statement $p \vee q$, ``either $p$ or $q$ or both is true'', or ``$p$ {\bf or} $q$'', is a formal proposition
+
+\item Given a formal proposition $p$, the compound statement $\neg p$, ``$p$ is not true'', or ``{\bf not} $p$'', is a formal proposition
+
+\end{enumerate}
+
+\item Logically Equivalent - two statements are logically equivalent if they have the same truth value for every row of a truth table
+
+\item Tautology - a proposition whose value is true for all possible combinations of the truth values of the propositional variables
+
+\item Contradiction - a proposition whose value is false for all possible combinations of the truth values of the propositional variables
+
+\end{enumerate}
+
+I imagine many of us are familiar with this popular riddle or one of its variants: You are standing before a pair of doors, each with its own guard. You know that one door leads to certain death, while the other leads to endless happiness. The guard on the left says \lq\lq{}At least one of us is telling the truth\rq\rq{} and the guard on the right says \lq\lq{}At least one of us is lying\rq\rq{}. Which guard should you ask for directions?\\
+
+We can employ pr0positional logic to solve this particular game. (It\rq{}s super effective!) In order to do so, we need to define some propositions and use a truth table to assess the validity of both guards\rq{} statements.\\
+
+$p$ - Proposition: The left guard is telling the truth
+
+$q$ - Proposition: The right guard is telling the truth\\
+
+It also helps to convert the statements the guards made into propositions. These symbols may be helpful: $\vee$, $\wedge$, and $\neg$\\
+
+At least one is truthful - Proposition: $p \vee q$
+
+At least one is lying - Proposition: $\neg p \vee \neg q$\\
+
+Now we can make a truth table:\\
+
+\begin{tabular}{c c|c|c}
+
+ & & Left Guard Statement & Right Guard Statement \\
+
+$p$ & $q$ & $p \vee q$ & $\neg p \vee \neg q$ \\
+
+\hline
+
+T & T & T & F\\
+
+T & F & T & T\\
+
+F & T & T & T\\
+
+F & F & F & T
+ 
+\end{tabular}\\
+
+From this, we can see that the only possibility is... none of them. This situation is not possible to resolve.\\
+
+Let\rq{}s do a more complex scenario: The guard on the left says \lq\lq{}At least one of us is telling the truth\rq\rq{} and the guard on the right says \lq\lq{}Exactly one of us is lying\rq\rq{}. Which guard should you ask for directions from?\\
+
+Again, we need to define some propositions and use a truth table to assess the validity of both guards\rq{} statements.\\
+
+$p$ - Proposition: The left guard is telling the truth
+
+$q$ - Proposition: The right guard is telling the truth\\
+
+It again helps to convert the statements the guards made into propositions. These symbols may be helpful: $\vee$, $\wedge$, and $\neg$\\
+
+At least one is truthful - Proposition: $p \vee q$
+
+Exactly one (careful!) is lying - Proposition: $\left( p \wedge \neg q \right) \vee \left( \neg p \wedge q \right)$\\
+
+Notice the important difference between \lq{}at least one\rq{} and \lq{}exactly one\rq{}. 
+
+Now we can make a truth table:\\
+
+\begin{tabular}{c c|c|c}
+
+ & & Left Guard Statement & Right Guard Statement \\
+
+$p$ & $q$ & $p \vee q$ & $\left( p \wedge \neg q \right) \vee \left( \neg p \wedge q \right)$ \\
+
+\hline
+
+T & T & T & F\\
+
+T & F & T & T\\
+
+F & T & T & T\\
+
+\hline
+
+F & F & F & F\\
+
+\hline
+ 
+\end{tabular}\\
+
+From this, we can see that the only possibility is... both guards are lying\\
+
+Notice the important difference between \lq{}$p$ or $q$\rq{} in a logical sense (at least one statement is true) and \lq{}$p$ or $q$\rq{} in a colloquial sense (exactly one statement is true). We call this second understanding the \lq{}exclusive or\rq{} or \lq{}xor\rq{} (as opposed to the \lq{}inclusive or\rq{} or \lq{}or\rq{}).\\
+
+At this point, we should be equipped to tackle a larger problem. Use propositional logic and truth tables to determine which of the following three statements are logically equivalent or are negations of each other.
+
+\begin{enumerate}
+
+\item John turned in all of the homework and got at least a 60\% on the final exam or he did not pass the class.
+
+\item $1 = 1$ or purple is orange, and John did not pass the class or he turned in all of the homework and got at least a 60\% on the final exam.
+
+\item John passed the class and did not turn in all of the homework or did not get at least a 60\% on the final exam.
+
+\end{enumerate}
+
+Solution:\\
+
+Let the following prepositions be defined:
+
+\begin{enumerate}
+
+\item $h$ - Proposition: John turned in all of the homework
+
+\item $f$ - Proposition: John got at least a 60\% on the final exam
+
+\item $p$ - Proposition: John passed the class
+
+\item John turned in all of the homework and got at least a 60\% on the final exam or he did not pass the class - Proposition: $\left( h \wedge f \right) \vee \neg p$
+
+\item $1 = 1$ or purple is orange, and John did not pass the class or he turned in all of the homework and got at least a 60\% on the final exam - Proposition: $\left( T \vee F \right) \wedge \left( \neg p \vee \left( h \wedge f \right) \right)$
+
+\item John passed the class and did not turn in all of the homework or did not get at least a 60\% on the final exam - Proposition: $p \wedge \left( \neg h \vee \neg f \right)$
+
+\end{enumerate}
+
+\begin{tabular}{c c c|c c c}
+
+$h$ & $f$ & $p$ & $\left( h \wedge f \right) \vee \neg p$ & $\left( T \vee F \right) \wedge \left( \neg p \vee \left( h \wedge f \right) \right)$ & $p \wedge \left( \neg h \vee \neg f \right)$\\
+
+\hline
+
+T & T & T & T & T & F\\
+
+T & T & F & T & T & F\\
+
+T & F & T & F & F & T\\
+
+T & F & F & T & T & F\\
+
+F & T & T & F & F & T\\
+
+F & T & F & T & T & F\\
+
+F & F & T & F & F & T\\
+
+F & F & F & T & T & F
+
+\end{tabular}\\
+
+The predicates $\left( h \wedge f \right) \vee \neg p$ and $\left( T \vee F \right) \wedge \left( \neg p \vee \left( h \wedge f \right) \right)$ are equivalent and $p \wedge \left( \neg h \vee \neg f \right)$ is their negation.\\
+
+We can see some important properties in this example, such as the commutative and identity properties as well as DeMorgan\rq{}s laws.\\
+
+Challenge: $\left( q \wedge \neg r \right) \vee \left( p \wedge \neg \left( q \vee r \right) \right)$, binary\\
+
+Solution: The truth table for this predicate produces the binary number $00101010$ from top to bottom, which is $42$ in base $10$.
+
+%----------------------------------------------------------------------------------------
+%	Section 1.4
+%----------------------------------------------------------------------------------------
+
+\section{Section 1.4 - Predicates}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Predicate - a statement that incorporates a variable $x$, such that whenever $x$ is replaced by a value, the resulting proposition is unambiguously true of false
+
+\item $\in$ - ``An Element Of'', indicates membership in a set
+
+\item Quantifiers - see below
+
+\begin{enumerate}
+
+\item $\forall$ - ``For All''
+
+\item $\exists$ - ``There Exists''
+
+\end{enumerate}
+
+\item Counterexample - an example illustrating that a ``for all'' statement is false
+
+\end{enumerate}
+
+Propositions are single statements about an individual. By contrast, predicates incorporate a variable, and the truth of the predicated is predicated upon the value that is used to populate the variable. Take, for example, the predicate $P \left( x \right)$: $x$ is a computer science student. $x$ can be replaced with some values to make this statement true and with other values to make this statement false.\\
+
+Let $x \in D$, where $D = \lbrace 0, 1, 3, 5, 7, 9 \rbrace$. Determine which elements of $D$ satisfy the predicates given below. Also, indicate which predicates are satisfied by at least one member of $D$ and which predicates are satisfied by all members of $D$.
+
+\begin{enumerate}
+
+\item $P \left( x \right): x^2 < x$
+
+\item $Q \left( x \right): x$ is even
+
+\item $R \left( x \right): x \leq 2 \vee x$ is odd
+
+\end{enumerate}
+
+Solution:\\
+
+\begin{tabular}{c|c|c|c}
+
+Predicate & True for these values of $x$ & True for at least one? & True for all?\\
+
+\hline
+
+$P \left( x \right)$ & $\lbrace \rbrace$ & F & F \\
+
+$Q \left( x \right)$ & $\lbrace 0 \rbrace$ & T & F \\
+
+$R \left( x \right)$ & $\lbrace 0, 1, 3, 5, 7, 9 \rbrace$ & T & T
+
+\end{tabular}\\
+
+Now determine the validity of the following statements. If the statement is false, provide sufficient evidence to demonstrate this fact.
+
+\begin{enumerate}
+
+\item $\forall x \in D, P \left( x \right)$, false, $P \left( x \right)$ is false for $0$
+
+\item $\exists x \in D, P \left( x \right)$, false, $P \left( x \right)$ is true for no values
+
+\item $\forall x \in D, Q \left( x \right)$, false, $Q \left( x \right)$ is false for $1$
+
+\item $\exists x \in D, Q \left( x \right)$, true, $Q \left( x \right)$ is true for $0$
+
+\item $\forall x \in D, R \left( x \right)$, true, $R \left( x \right)$ is true for all values
+
+\item $\exists x \in D, R \left( x \right)$, true, $R \left( x \right)$ is true for $0$
+
+\end{enumerate}
+
+Formally write the negation for each of the six statements above, both with predicate notation and with the predicate written out.\\
+
+Solution:\\
+
+\begin{enumerate}
+
+\item $\exists x \in D, \neg P \left( x \right)$, There exists an $x$ in $D$ where $x^2 \geq x$ (At least one $x$ in $D$ satisfies $x^2 \geq x$)
+
+\item $\forall x \in D, \neg P \left( x \right)$, For all $x$ in $D$, $x^2 \geq x$ (All $x$ in $D$ satisfy $x^2 \geq x$)
+
+\item $\exists x \in D, \neg Q \left( x \right)$, There exists an $x$ in $D$ where $x$ is odd (At least one $x$ in $D$ is odd)
+
+\item $\forall x \in D, \neg Q \left( x \right)$, For all $x$ in $D$, $x$ is odd (All $x$ in $D$ are odd)
+
+\item $\exists x \in D, \neg R \left( x \right)$, There exists an $x$ in $D$ where $x > 2$ and $x$ is even (At least one $x$ in $D$ is greater than $2$ and even)
+
+\item $\forall x \in D, \neg R \left( x \right)$, For all $x$ in $D$, $x > 2$ and $x$ is even (All $x$ in $D$ are greater than $2$ and even)
+
+\end{enumerate}
+
+Let\rq{}s look at a problem that will incorporate our knowledge from last section as well: We have three guards standing in front of eight doors. The doors are numbered with the following values: $\lbrace 0, 2, 4, 5, 8, 9, 13, 25 \rbrace$. As usual, only one door leads to safety and the other doors lead to certain death. Each guard makes two statements, the first about the truthfulness of the guards, and the second about the safety of the doors. Here is what they say:
+
+\begin{enumerate}
+
+\item Guard A: 
+
+\begin{enumerate}
+
+\item Exactly two guards are telling the truth.
+
+\item $A \left( x \right): x \geq 7$
+
+\end{enumerate}
+
+\item Guard B: 
+
+\begin{enumerate}
+
+\item At least two guards are lying.
+
+\item $B \left( x \right): x \geq 9$
+
+\end{enumerate}
+
+\item Guard C: 
+
+\begin{enumerate}
+
+\item At least one guard is lying.
+
+\item $C \left( x \right): x \leq 10$
+
+\end{enumerate}
+
+\end{enumerate}
+
+Which door should you take?\\
+
+Solution:\\
+
+First we need to define some propositions and propositional variables:
+
+$a$ - Proposition: Guard A is truthful
+
+$b$ - Proposition: Guard B is truthful
+
+$c$ - Proposition: Guard C is truthful\\
+
+And we need to make write the guards' statements as formal propositions:
+
+Guard A Statement - Proposition: $\left( a \wedge b \wedge \neg c \right) \vee \left( a \wedge \neg b \wedge c \right) \vee \left( \neg a \wedge b \wedge c \right)$
+
+Guard B Statement - Proposition: $\left( \neg a \wedge \neg b \right) \vee \left( \neg a \wedge \neg c \right) \vee \left( \neg b \wedge \neg c \right)$
+
+Guard C Statement - Proposition: $\neg a \vee \neg b \vee \neg c$\\
+
+And now for our truth table:\\
+
+\begin{tabular}{c c c|c c c}
+
+$a$ & $b$ & $c$ & Guard A Statement & Guard B Statement & Guard C Statement\\
+
+\hline
+
+T & T & T & F & F & F\\
+
+T & T & F & T & F & T\\
+
+\hline
+
+T & F & T & T & F & T\\
+
+\hline
+
+T & F & F & F & T & T\\
+
+F & T & T & T & F & T\\
+
+F & T & F & F & T & T\\
+
+F & F & T & F & T & T\\
+
+F & F & F & F & T & T
+
+\end{tabular}\\
+
+From this we can see that Guards A and C are truthful and Guard B is lying. Therefore, the predicates $A \left( x \right)$ and $C \left( x \right)$ are true and the predicate $B \left( x \right)$ is false. Thus, $x \geq 7$, $x \leq 10$, and $x < 9$. Thus, $x = 8$.\\
+
+Challenge: $\lbrace 5, 8, 10, F, D, E, 8, 11, 3, A, F, D, 9, 2, 8, C, A, B \rbrace$, $P \left( x \right)$: $log \left( x \right) = 3$, $Q \left( x \right)$: $x \equiv_{16} 0$, $R \left( x \right)$: $x \equiv_{16} 13$, Color\\
+
+Solution: The members of the set for which the predicates are true are $8F8F8C$, which is the hexadecimal values for the RGB color that the Air Force uses as silver on the current logo.
+
+%----------------------------------------------------------------------------------------
+%	Section 1.5
+%----------------------------------------------------------------------------------------
+
+\section{Section 1.5 - Implications}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Implication - a statement of the for ``if $p$ is true, then $q$ is true'' or $p \rightarrow q$
+
+\item Hypothesis - $p$
+
+\item Conclusion - $q$
+
+\item Converse - $q \rightarrow p$
+
+\item Inverse - $\neg p \rightarrow \neg q$
+
+\item Contrapositive - $\neg q \rightarrow \neg p$
+
+\end{enumerate}
+
+Here we move into one of the last pieces of formal logic that we need before we begin proofs: the implication. If $p$, then $q$, or $p \rightarrow q$.\\
+
+Suppose for a moment that we live in a location that follows standard weather patterns. Consider the implication \lq\lq{}If it is raining, then the sky is cloudy\rq\rq{}. What are the possible truth values of the hypothesis and conclusion, and what do they say about the truth of the implication?\\
+
+\begin{tabular}{c c|c}
+
+$p$ & $q$ & $p \rightarrow q$\\
+
+\hline
+
+T & T & T \\
+
+T & F & F \\
+
+F & T & T \\
+
+F & F & T
+
+\end{tabular}\\
+
+Note: \textbf{AN IMPLICATION IS ONLY FALSE WHEN ITS HYPOTHESIS IS TRUE AND ITS CONCLUSION IS FALSE!}\\
+
+In terms of the original statement, the only way to demonstrate that the implication \lq\lq{}If it is raining, then the sky is cloudy\rq\rq{} is false is to observe rain without clouds (as is common in Colorado).\\
+
+Symbolically, that means that $\neg \left( p \rightarrow q \right)$ is equivalent to 
+$p \wedge \neg q$ and $\neg \left( \neg \left( p \rightarrow q \right) \right)$ is equivalent to $\neg p \vee q$\\
+
+Let\rq{}s show this via a truth table:\\
+
+\begin{tabular}{c c|c c c}
+
+$p$ & $q$ & $p \rightarrow q$ & $\neg p \vee q$ \\
+
+\hline
+
+T & T & T & T \\
+
+T & F & F & F \\
+
+F & T & T & T \\
+
+F & F & T & T 
+
+\end{tabular}\\
+
+Let\rq{}s practice both converting from words to propositions and modifying the implication in various ways.\\
+
+Convert the following statements into symbolic form, clearly defining all propositions or predicates. Find the negation, converse, inverse, and contrapositive of each statement symbolically and in words.
+
+\begin{enumerate}
+
+\item If it is raining, then the sky is cloudy.
+
+\item If it is raining, then I am doing homework or watching a movie.
+
+\item If an integer is even, then the square of the integer is even.
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item If it is raining, then the sky is cloudy.
+
+\begin{enumerate}
+
+\item Negation: It is raining and the sky is not cloudy.
+
+\item Converse: If the sky is cloudy, then it is raining.
+
+\item Inverse: If it is not raining, then the sky is not cloudy.
+
+\item Contrapositive: If it is not cloudy, then it is not raining.
+
+\end{enumerate}
+
+\item If it is raining, then I am doing homework or watching a movie.
+
+\begin{enumerate}
+
+\item Negation: It is raining and I am neither doing homework nor watching a movie.
+
+\item Converse: If I am doing homework or watching a movie, then it is raining.
+
+\item Inverse: If it is not raining, then I am neither doing homework nor watching a movie.
+
+\item Contrapositive: If I am neither doing homework nor watching a movie, then it is not raining.
+
+\end{enumerate}
+
+\item If an integer is even, then the square of the integer is even.
+
+\begin{enumerate}
+
+\item Negation: The integer is even and the square of the integer is odd.
+
+\item Converse: If the square of the integer is even, then the integer is even.
+
+\item Inverse: If an integer is odd, then the square of the integer is odd.
+
+\item Contrapositive: If the square of an integer is odd, then the integer is odd.
+
+\end{enumerate}
+
+\end{enumerate}
+
+Finally, we need to compare an implication, its negation, its converse, its inverse, and its contrapositive to determine which are logically equivalent.\\
+
+\begin{tabular}{c c|c c c c c}
+
+ & & Implication & Negation & Converse & Inverse & Contrapositive \\
+
+$p$ & $q$ & $p \rightarrow q$ & $p \wedge \neg q$ & $q \rightarrow p$ & $\neg p \rightarrow \neg q$ & $\neg q \rightarrow \neg p$ \\
+
+\hline
+
+T & T & T & F & T & T & T \\
+
+T & F & F & T & T & T & F \\
+
+F & T & T & F & F & F & T \\
+
+F & F & T & F & T & T & T
+
+\end{tabular}\\
+
+From this, we can see that the implication and the contrapositive are logically equivalent and the converse and the inverse are logically equivalent.\\
+
+Challenge: If you fell victim to one of the classic blunders, then you got involved in a land war in Asia or you went in against a Sicilian when death is on the line. If you haven't beaten a giant or haven't bested a Spaniard, then you haven't gotten involved in a land war in Asia and haven't gone in against a Sicilian when death is on the line. You haven't beaten a giant or haven't bested a Spaniard, or you built up an immunity to iocane powder. If you don't have an immunity to iocane, then you didn't live in Austria. What is the inevitable conclusion of falling victim to one of the classic blunders?\\
+
+Solution:
+
+$p$ - you fell victim to one of the classic blunders
+
+$q$ - you got involved in a land war in Asia or you went in against a Sicilian when death is on the line
+
+$r$ - you have beaten a giant and bested a Spaniard
+
+$s$ - you built up an immunity to iocane
+
+$t$ - you lived in Austria
+
+$p \rightarrow q, \neg r \rightarrow \neg q, \neg r \vee s, \neg s \rightarrow \neg t$
+
+or
+
+$p \rightarrow q, q \rightarrow r, r \rightarrow s, t \rightarrow s, p \therefore s$
+
+You built up an immunity to iocane.
+
+%----------------------------------------------------------------------------------------
+%	Section 1.6
+%----------------------------------------------------------------------------------------
+
+\section{Section 1.6 - Validity of Arguments}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Converse Fallacy - invalid reasoning form given by $p \rightarrow q, q \therefore p$
+
+\item Inverse Fallacy - invalid reasoning form given by $p \rightarrow q, \neg p \therefore \neg q$
+
+\item Modus Ponens - valid reasoning form given by $p \rightarrow q, p \therefore q$
+
+\item Modus Tollens - valid reasoning form given by $p \rightarrow q, \neg q \therefore \neg p$
+
+\end{enumerate}
+
+We are very close to starting proofs. First, however, we need to discuss valid arguments. This section will highlight two valid argument structures that will provide a template for our first two types of proofs, and this section will also highlight some tempting pitfalls in the form of invalid argument structures.\\
+
+We will use truth tables to identify valid and invalid argument structures. (Our use of the phrase \lq{}valid argument structure\rq{} is a bit pedantic, as the book explains, but it is also more accurate and helps us feel pretentious, so we will use it.) In these truth tables, it is important to highlight both the premises and the conclusion of the argument.\\
+
+Consider the following argument:\\
+
+\begin{tabular} {c}
+
+$p \rightarrow q$\\
+
+$p$\\
+
+\hline
+
+$\therefore q$
+
+\end{tabular}\\
+
+and its truth table:\\
+
+\begin{tabular}{c c|c c|c}
+ & & \multicolumn{2}{c|}{Premises} & Conclusion \\
+
+ $p$ & $q$ & $p \rightarrow q$ & $p$ & $q$ \\
+
+\hline
+
+T & T & T & T & T \\
+
+\hline
+
+T & F & F & T & F \\
+
+F & T & T & F & T \\
+
+F & F & T & F & F 
+
+\end{tabular}\\
+
+We can see that this is a valid argument, because all lines where all of the premises are true also result in the conclusion being true. Notice that our analysis presupposes that the premises are true and verifies that the conclusion must also be true.\\
+
+Consider the following argument: If you identify a truth telling guard, then you will not go through a door that presents certain death. You went through a door that presents certain death (you are sitting in this class while waiting for said fate, apparently). Therefore, you did not identify a truth telling guard.\\
+
+Convert this argument to symbols, clearly identify all predicates. Then use a truth table to analyze the validity of this argument.\\
+
+Solution:\\
+
+$p$ - Proposition: you identify a truth telling guard
+
+$q$ - Proposition: you will not go through a door that presents certain death\\
+
+Argument:
+
+$p \rightarrow q, \neg q \therefore \neg p$
+
+and its truth table:\\
+
+\begin{tabular}{c c|c c|c}
+ & & \multicolumn{2}{c|}{Premises} & Conclusion \\
+
+ $p$ & $q$ & $p \rightarrow q$ & $\neg q$ & $\neg p$ \\
+
+\hline
+
+T & T & T & F & F \\
+
+T & F & F & T & F \\
+
+F & T & T & F & T \\
+
+\hline
+
+F & F & T & T & T \\
+
+\hline
+
+\end{tabular}\\
+
+These are the two valid argument structures in this section. We will use both of these argument structures in our proofs. Let us consider one final lengthy example that will incorporate much of this chapter:\\
+
+You once again find yourself standing before three doors, two of which hide certain death and one of which leads to safety. You should perhaps consider a new occupation, as your current one seems rather hazardous. Hopefully you are being paid well. In any case, the doors are labeled with the following sequences.
+
+\begin{enumerate}
+
+\item $2, 4, 6, 8, \dots$
+
+\item $a_1 = 2, a_n = 2 \cdot 3^{n - 1}$
+
+\item $a_1 = 8, a_n = a_{n-1} + 3$
+
+\end{enumerate}
+
+Each guard makes the following arguments and statements:
+
+\begin{enumerate}
+
+\item Guard A:
+
+\begin{enumerate}
+
+\item Let $D = \lbrace 0, 2, 4, 6, 8 \rbrace$ and let $x \in D$. If $x \geq 5$, then $x$ is a multiple of $2$. $x$ is a multiple of $2$. Therefore, $x \geq 5$.
+
+\item The sequence on the safe door has the recursive form $a_n = 3 a_{n-1}$.
+
+\end{enumerate}
+
+\item Guard B:
+
+\begin{enumerate}
+
+\item Let $D = \lbrace 3, 5, 7, 9, 11 \rbrace$ and let $x \in D$. If $x < 8$, then $x$ is prime. $x \nless 8$. Therefore, $x$ is not prime.
+
+\item The sequence on the safe door has the closed form $a_n = 3n + 5$.
+
+\end{enumerate}
+
+\item Guard C:
+
+\begin{enumerate}
+
+\item If dogs have seven legs, then pigs cannot fly. Pigs can fly. Therefore, dogs do not have seven legs.
+
+\item The sequence on the safe door has the recursive form $a_n = a_{n-1} + 2$.
+
+\end{enumerate}
+
+\end{enumerate}
+
+First determine which door each guard is referring to. Then determine the validity of each guard\rq{}s argument structure. Only the guard with the valid argument structure is telling the truth. Which door you should choose?\\
+
+Solution:
+
+\begin{enumerate}
+
+\item Guard A:
+
+\begin{enumerate}
+
+\item Let $D = \lbrace 0, 2, 4, 6, 8 \rbrace$ and let $x \in D$. If $x \geq 5$, then $x$ is a multiple of $2$. $x$ is a multiple of $2$. Therefore, $x \geq 5$.
+
+Converse Fallacy
+
+\item The sequence on the safe door has the recursive form $a_n = 3 a_{n-1}$.
+
+Door 2
+
+\end{enumerate}
+
+\item Guard B:
+
+\begin{enumerate}
+
+\item Let $D = \lbrace 3, 5, 7, 9, 11 \rbrace$ and let $x \in D$. If $x < 8$, then $x$ is prime. $x \nless 8$. Therefore, $x$ is not prime.
+
+Inverse Fallacy
+
+\item The sequence on the safe door has the closed form $a_n = 3 n + 5$.
+
+Door 3
+
+\end{enumerate}
+
+\item Guard C:
+
+\begin{enumerate}
+
+\item If dogs have seven legs, then pigs cannot fly. Pigs can fly. Therefore, dogs do not have seven legs.
+
+Contrapositive
+
+\item The sequence on the safe door has the recursive form $a_n = a_{n-1} + 2$.
+
+Door 1
+
+\end{enumerate}
+
+\end{enumerate}
+
+Choose Door 1
+
+\end{document}

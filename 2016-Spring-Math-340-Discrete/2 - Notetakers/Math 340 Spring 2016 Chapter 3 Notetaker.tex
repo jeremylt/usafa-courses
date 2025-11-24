@@ -1,0 +1,303 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{color} % Colors!
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 3 - Sets and Boolean Algebra \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+In this chapter we will take our newly minted proof skills and apply them to sets. There are a variety of applications for sets, as we will see on Project Part II.
+
+%----------------------------------------------------------------------------------------
+%	Section 3.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 3.1 - Set Definitions and Operations}
+
+Definitions:
+
+\begin{enumerate}
+
+\item $\mathbb{N}$ -
+
+\item $\mathbb{Z}$ -
+
+\item $\mathbb{Q}$ -
+
+\item $\mathbb{R}$ -
+
+\item $\mathbb{R}^+$ -
+
+\item $\mathbb{R}^{\geq 0}$ -
+
+\item $x \in A$ -
+
+\item $A \subseteq B$ -
+
+\item $A = B$ -
+
+\item $\lbrace \rbrace$ or $\emptyset$ -
+
+\item $U$ -
+
+\item $A \cap B$ -
+
+\item $A \cup B$ -
+
+\item $A - B$ -
+
+\item Disjoint -
+
+\item $A'$ -
+
+\item $n \left( A \right)$ -
+
+\end{enumerate}
+
+This lesson will be done primarily through example. Consider the sets $U = \lbrace x \in \mathbb{Z} \vert 0 \leq x \leq 15 \rbrace$, $A = \lbrace x \in U \vert \exists k \in \mathbb{Z}, x = 2 k \rbrace$, and $B = \lbrace \exists k \in \mathbb{Z}, x \in U \vert x = 3 k \rbrace$.\\
+
+These sets are being described in ``set-builder notation''. List all elements of each of theses sets and make a Venn Diagram showing all elements of these sets.\\
+
+On separate Venn Diagrams, identify $A \cap B$, $A \cup B$, $A - B$, $B - A$, $A'$, $B'$, and $U'$. List all elements in these new sets. Use set builder notation to describe these new sets.
+
+\begin{enumerate}
+
+\item $A \cap B$
+
+\item $A \cup B$
+
+\item $A - B$
+
+\item $B - A$
+
+\item $A'$
+
+\item $B'$
+
+\item $U'$
+
+\end{enumerate}
+
+Calculate the following values:
+
+\begin{enumerate}
+
+\item $n \left( A \right)$
+
+\item $n \left( B \right)$
+
+\item $n \left( A \cap B \right)$
+
+\item $n \left( A \cup B \right)$ (use answers 1-3)
+
+\end{enumerate}
+
+\section{3.2 More Operations on Sets}
+
+Definitions:
+
+\begin{enumerate}
+
+\item $A \times B$ -
+
+\item Cartesian graph -
+
+\item $n$-tuple -
+
+\item $S^n$ -
+
+\item $\mathcal{P} \left( A \right)$ -
+
+\item Partition -
+
+\begin{enumerate}
+
+\item
+
+\item
+
+\item
+
+\end{enumerate}
+
+\end{enumerate}
+
+Consider the sets $U = \lbrace x \in \mathbb{Z} \vert -5 \leq x \leq 5 \rbrace$, $A = \lbrace -5, 0, 5 \rbrace$, and $B = \lbrace -2, 1, 3 \rbrace$.\\
+
+Consider the set $A \times B$. Describe this set using ``set-builder notation''. List all elements of this set. Plot all elements of this set on a ``Cartesian graph''. Calculate $n \left( A \times B \right)$. What will this value be in general?\\
+
+This can generalize to tuples of different lengths.\\
+
+Consider the set $A = \lbrace x = 2^n \vert n \in \lbrace 0, 1, 2, 3 \rbrace \rbrace$. List all elements of $\mathcal{P} \left( A \right)$. List four subsets of $\mathcal{P} \left( A \right)$ that are partitions of $A$.\\
+
+We haven't done a proof yet, so let's do one!\\
+
+Claim: If $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$, then $x$ and $x'$ are a partition on $A$.\\
+
+Scratch: This has to follow all three rules of partitions, 1) No empty sets (should be good because we removed $A$ and $\emptyset$), 2) Different parts have no overlap (should be good because of compliments), and 3) Every element is covered (should be good because a subset and it's compliment cover the whole universe (this time $A$)).\\
+
+Proof: If $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$, then $x$ and $x'$ are a partition on $A$. We will prove this directly. Let $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$. We will show that $x$ and $x'$ partition $A$.\\
+
+First, we will show that $x$ and $x'$ are nonempty. We know that $x \neq \emptyset$ by the definition of difference. Also, we know that $x \neq A$ by the definition of difference, so $x' \neq \emptyset$ by the definition of compliment. Thus, each part is nonempty.\\
+
+Second, we will show that the $x$ and $x'$ have no elements in common. By the definition of compliment $x' = \lbrace y \in A \vert y \not\in x \rbrace$. Thus, $x$ and $x'$ have no elements in common.\\
+
+Finally, we will show that every element of $A$ is in $x$ or $x'$.  Let $y \in A$. Either $y \in x$ or $y \not\in x$. If $y \in x$, then $y$ is in the first part of the partition. If $y \not\in x$, then $y \in x'$ and $y$ is in the second part of the partition. In either case, every element of $A$ is in the partition.\\
+
+The sets $x$ and $x'$ fit all three properties of a partition. Thus, if $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$, then $x$ and $x'$ are a partition on $A$. $\blacksquare$\\
+
+Proof: If $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$, then $x$ and $x'$ are a partition on $A$. We will prove this directly. Let $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$. {\color{red} Almost every set proof will involve ``element chasing''. We grab a ``random'' element from the set in the hypothesis and ``chase'' it into the set/property in the conclusion.} We will show that $x$ and $x'$ partition $A$.\\
+
+First, we will show that $x$ and $x'$ are nonempty. {\color{red} One paragraph for each property. Keep this flow in mind, as it will come in handy in Chapter 4.} We know that $x \neq \emptyset$ by the definition of difference. Also, we know that $x \neq A$ by the definition of difference, so $x' \neq \emptyset$ by the definition of compliment. {\color{red} You're going to want to be comfortable with these definitions.} Thus, each part is nonempty.\\
+
+Second, we will show that the $x$ and $x'$ have no elements in common. By the definition of compliment $x' = \lbrace y \in A \vert y \not\in x \rbrace$. Thus, $x$ and $x'$ have no elements in common.\\
+
+Finally, we will show that every element of $A$ is in $x$ or $x'$.  Let $y \in A$. {\color{red} Pay extra careful attention here. I am grabbing a random element and showing it fits in one of two elements of the power set. Crazy, eh?} Either $y \in x$ or $y \not\in x$. If $y \in x$, then $y$ is in the first part of the partition. If $y \not\in x$, then $y \in x'$ and $y$ is in the second part of the partition. In either case, every element of $A$ is in the partition.\\
+
+The sets $x$ and $x'$ fit all three properties of a partition. {\color{red} As usual, tie all three paragraphs above together.} Thus, if $x \in \left( \left( \mathcal{P} \left( A \right) - \emptyset \right) - A \right)$, then $x$ and $x'$ are a partition on $A$. $\blacksquare$ {\color{red} Now, this was more involved than most of the proofs you will do.}
+
+\section{3.3 - Proving Set Properties}
+
+Definitions:
+
+\begin{enumerate}
+
+\item $A = B$ -
+
+\item Dual expression -
+
+\item Duality principle -
+
+\end{enumerate}
+
+Claim: If $\left( A \cup B \right) \subseteq B$, then $A \subseteq \left( A \cap B \right)$.\\
+
+Scratch: We need to show that in this case if $x \in A$, then $x \in B$. If $x \in A$ then $x \in \left( A \cup B \right)$. But then $x \in B$, by our hypothesis. Thus, if $x \in A$, then $x \in B$, or $A \subseteq \left( A \cap B \right)$.\\
+
+Proof: If $\left( A \cup B \right) \subseteq B$, then $A \subseteq \left( A \cap B \right)$. We will prove this directly. Let $x \in A$. Then, by the definition of union, $x \in \left( A \cup B \right)$. But, our hypothesis tells us that $x \in B$ by the definition of subsets. Thus $x \in A$ and $x \in B$, so $x \in \left( A \cap B \right)$. Therefore, if $\left( A \cup B \right) \subseteq B$, then $A \subseteq \left( A \cap B \right)$. $\blacksquare$\\
+
+Your turn:\\
+
+First half of the class:\\
+
+Claim: For all sets $A$ and $B$, $A - B = A \cap B'$.\\
+
+Scratch:\\
+
+Proof:\\
+
+Second half of the class:\\
+
+Claim: For all sets $A$ and $B$, $\left( \mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) \right) \subseteq \mathcal{P} \left( A \cup B \right)$.\\
+
+Scratch:\\
+
+Proof:
+
+\section{3.4 - Boolean Algebra}
+
+Definition:
+
+\begin{enumerate}
+
+\item Boolean Algebra -
+
+\begin{enumerate}
+
+\item
+
+\setcounter{enumii}{2}
+
+\item
+
+\item
+
+\item
+
+\end{enumerate}
+
+\end{enumerate}
+
+It turns out that Logic and Set Theory actually form Boolean Algebras. You may have noticed that the rules for $\vee$ and $\cup$ seemed to agree, as well as the rules for $\wedge$ and $\cap$. This should not be a surprise, as the ``set-builder notation'' for sets constructed using $\cup$ and $\cap$ relies upon $\vee$ and $\wedge$.\\
+
+Boolean Algebra applies to a wider range of applications.\\
+
+Convert these expressions to the other two forms seen in our text (Logic, Set Theory, and Boolean Algebra):
+
+\begin{enumerate}
+
+\item $p \vee \neg q$
+
+\item $A \cup \left( B \cap C \right)$
+
+\item $0' + 1$
+
+\end{enumerate}
+
+Simplify the expression $\left( a + b \right) \left( a' c \right)'$. Use a truth table to verify your simplification. Sketch a circuit for the simplified expression.
+
+\end{document}

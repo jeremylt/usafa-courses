@@ -1,0 +1,168 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[      4894,        158]
+NotebookOptionsPosition[      4443,        139]
+NotebookOutlinePosition[      4883,        156]
+CellTagsIndexPosition[      4840,        153]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "15.", " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"Function", " ", "Definition"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"F", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        SuperscriptBox["y", "2"], " ", 
+        SuperscriptBox["\[ExponentialE]", "x"]}], ",", 
+       RowBox[{
+        SuperscriptBox["x", "2"], " ", 
+        SuperscriptBox["\[ExponentialE]", "y"]}]}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"r1", "[", "t_", "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "+", 
+        RowBox[{"2", " ", "t"}]}], ",", "1"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"r2", "[", "t_", "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"t", ",", 
+       RowBox[{"2", "-", 
+        SuperscriptBox["t", "2"]}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Line", " ", "Integral"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     SubsuperscriptBox["\[Integral]", "0", "1"], 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"r1", "[", "t", "]"}], "\[LeftDoubleBracket]", "1", 
+          "\[RightDoubleBracket]"}], ",", 
+         RowBox[{
+          RowBox[{"r1", "[", "t", "]"}], "\[LeftDoubleBracket]", "2", 
+          "\[RightDoubleBracket]"}]}], "]"}], ".", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "t"], 
+        RowBox[{"r1", "[", "t", "]"}]}]}], 
+      RowBox[{"\[DifferentialD]", "t"}]}]}], "+", 
+    RowBox[{
+     SubsuperscriptBox["\[Integral]", "1", 
+      RowBox[{"-", "1"}]], 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"r2", "[", "t", "]"}], "\[LeftDoubleBracket]", "1", 
+          "\[RightDoubleBracket]"}], ",", 
+         RowBox[{
+          RowBox[{"r2", "[", "t", "]"}], "\[LeftDoubleBracket]", "2", 
+          "\[RightDoubleBracket]"}]}], "]"}], ".", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "t"], 
+        RowBox[{"r2", "[", "t", "]"}]}]}], 
+      RowBox[{"\[DifferentialD]", "t"}]}]}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Double", " ", "Integral"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    SubsuperscriptBox["\[Integral]", 
+     RowBox[{"-", "1"}], "1"], 
+    RowBox[{
+     SubsuperscriptBox["\[Integral]", "1", 
+      RowBox[{"2", "-", 
+       SuperscriptBox["x", "2"]}]], 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         SubscriptBox["\[PartialD]", "x"], 
+         RowBox[{
+          RowBox[{"F", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], "\[LeftDoubleBracket]", "2", 
+          "\[RightDoubleBracket]"}]}], "-", 
+        RowBox[{
+         SubscriptBox["\[PartialD]", "y"], 
+         RowBox[{
+          RowBox[{"F", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], "\[LeftDoubleBracket]", "1", 
+          "\[RightDoubleBracket]"}]}]}], ")"}], 
+      RowBox[{"\[DifferentialD]", "y"}], 
+      RowBox[{"\[DifferentialD]", "x"}]}]}]}]}]}]], "Input",
+ CellChangeTimes->{{3.5752173626681976`*^9, 3.5752177370796347`*^9}, {
+  3.5752177751952558`*^9, 3.5752178828012557`*^9}, {3.575217968792256*^9, 
+  3.575217972982256*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["48", "\[ExponentialE]"], "-", 
+  RowBox[{"8", " ", "\[ExponentialE]"}]}]], "Output",
+ CellChangeTimes->{3.5752177065015774`*^9, 3.575217869318256*^9, 
+  3.5752179737882557`*^9}],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["48", "\[ExponentialE]"], "-", 
+  RowBox[{"8", " ", "\[ExponentialE]"}]}]], "Output",
+ CellChangeTimes->{3.5752177065015774`*^9, 3.575217869318256*^9, 
+  3.575217973904256*^9}]
+}, Open  ]]
+},
+WindowSize->{707, 867},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+Magnification:>FEPrivate`If[
+  FEPrivate`Equal[FEPrivate`$VersionNumber, 6.], 1.5, 1.5 Inherited],
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 3412, 100, 427, "Input"],
+Cell[3994, 124, 216, 5, 62, "Output"],
+Cell[4213, 131, 214, 5, 62, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

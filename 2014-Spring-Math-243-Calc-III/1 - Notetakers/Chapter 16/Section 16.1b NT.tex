@@ -1,0 +1,189 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 16.1 Vector Fields \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Visualize a vector field from its equation using one of the tools discussed in class.
+
+\item List and describe $2$D \& $3$D vector fields that exist in the real world.
+
+\item Articulate the definition of a conservative vector field.
+
+\item Understand that all vectors in a conservative vector field are normal to the level curves/surfaces of their potential functions when the two are plotted together.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Vector Fields}
+
+You can think of a scalar function of $2$ or $3$ variables as creating a scalar field. It takes each $\left( x, y \right)$ or $\left( x, y, z \right)$ coordinate and assigns a scalar. Therefore, a vector function creates a vector field by taking each $\left( x, y \right)$ or $\left( x, y, z \right)$ coordinate and assigning a \_ \_ \_ \_ \_ \_.\\
+
+Frequently, the terms Vector Function and Vector Field are used interchangably.
+
+\subsection{Drawing Vector Fields}
+
+Given a vector function, you should be able to sketch the vector field.\\
+
+Sketch the vector field for the function $\vec{F} \left( x, y \right) = \langle -y, x \rangle$.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+\subsection{Gradients and Conservative Vector Fields}
+
+We have already covered an important vector function, the gradient. Lets sketch the gradient field for the function $f \left( x, y \right) = x ^ 2 - y ^ 2$ along with some level curves.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+~\\
+
+~\\
+
+Note, gradient fields are important in vector calculus. Any vector function that is the gradient of a scalar function is known as a \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ vector field.
+
+\section{Curl and Divergence}
+
+Now we will add two new descriptions of vector fields, Curl and Divergence.
+
+\subsection{Curl}
+
+Curl is a measure of rotation in a vector field, with the direction of $curl \vec{F}$ giving an axis about which the vector field flows at a point $\left( x, y, z \right)$ and the magnitude of $curl \vec{F}$ determining how quickly particles move about that axis.\\
+
+$curl \vec{F} =$\\
+
+Note: If $P$, $Q$, and $R$ have continuous partial derivatives and $curl \vec{F} = \vec{0}$, then $\vec{F}$ is:\\
+
+Compute $curl \vec{F}$ for the vector field $\vec{F} = \langle y sin \left( x y \right), 2 y + x sin \left( x y \right), e ^ z \rangle$. Determine if the fundamental theorem of line integrals can be used in this vector field.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+\subsection{Divergence}
+
+Divergence is a measure of the net rate of change of the mass of fluid/gas flowing from the point $\left( x, y, z \right)$ per unit volume.\\
+
+$div \vec{F} =$\\
+
+Note: If $div \vec{F} = 0$, then $\vec{F}$ is:\\
+
+Compute $div \vec{F}$ for the vector field $\vec{F} = \langle y sin \left( x y \right), 2 y + x sin \left( x y \right), e ^ z \rangle$. Determine if $\vec{F}$ is incompressible.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+\end{document}

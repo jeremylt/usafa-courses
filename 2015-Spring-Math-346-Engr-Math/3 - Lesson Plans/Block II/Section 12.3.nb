@@ -1,0 +1,454 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     15866,        445]
+NotebookOptionsPosition[     14874,        407]
+NotebookOutlinePosition[     15250,        423]
+CellTagsIndexPosition[     15207,        420]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Section 12.3", "Title",
+ CellChangeTimes->{{3.6320694407982893`*^9, 3.6320694534890957`*^9}, {
+  3.6322361084030495`*^9, 3.632236108750084*^9}}],
+
+Cell[CellGroupData[{
+
+Cell["Warm - Up", "Chapter",
+ CellChangeTimes->{{3.632069578839257*^9, 3.632069585340557*^9}}],
+
+Cell[TextData[{
+ "Given : f (x) = x^4, g(x)=x^9\n\nWant : Fourier Series of f (x) on [-\[Pi], \
+\[Pi]]\n\nSolve :\nf(x) = ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox[
+    SubscriptBox["a", "0"], "2"], TraditionalForm]]],
+ "+",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    UnderoverscriptBox["\[Sum]", 
+     RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["a", "n"], 
+       RowBox[{"cos", "(", 
+        RowBox[{
+         FractionBox["n\[Pi]", "p"], "x"}], ")"}]}], "+", 
+      RowBox[{
+       SubscriptBox["b", "n"], 
+       RowBox[{"sin", "(", 
+        RowBox[{
+         FractionBox["n\[Pi]", "p"], "x"}], ")"}]}]}], ")"}]}], 
+   TraditionalForm]]]
+}], "Text",
+ CellChangeTimes->{{3.619959856676915*^9, 3.619960053049551*^9}, {
+  3.632235730311244*^9, 3.6322357365868716`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Set", " ", "Up"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"f", "[", "x_", "]"}], "=", 
+     RowBox[{"x", "^", "4"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"g", "[", "x_", "]"}], "=", 
+     RowBox[{"x", "^", "9"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Find", " ", "the", " ", "Coefficients"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"a0", "=", 
+    RowBox[{
+     FractionBox["1", "\[Pi]"], 
+     RowBox[{
+      SubsuperscriptBox["\[Integral]", 
+       RowBox[{"-", "\[Pi]"}], "\[Pi]"], 
+      RowBox[{
+       RowBox[{"f", "[", "x", "]"}], 
+       RowBox[{"\[DifferentialD]", "x"}]}]}]}]}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"an", "[", "n_", "]"}], "=", 
+     RowBox[{
+      FractionBox["1", "\[Pi]"], 
+      RowBox[{
+       SubsuperscriptBox["\[Integral]", 
+        RowBox[{"-", "\[Pi]"}], "\[Pi]"], 
+       RowBox[{
+        RowBox[{"f", "[", "x", "]"}], 
+        RowBox[{"Cos", "[", 
+         RowBox[{"n", " ", "x"}], "]"}], 
+        RowBox[{"\[DifferentialD]", "x"}]}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"bn", "[", "n_", "]"}], "=", 
+     RowBox[{
+      FractionBox["1", "\[Pi]"], 
+      RowBox[{
+       SubsuperscriptBox["\[Integral]", 
+        RowBox[{"-", "\[Pi]"}], "\[Pi]"], 
+       RowBox[{
+        RowBox[{"f", "[", "x", "]"}], 
+        RowBox[{"Sin", "[", 
+         RowBox[{"n", " ", "x"}], "]"}], 
+        RowBox[{"\[DifferentialD]", "x"}]}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "This", " ", "command", " ", "simplifies", " ", "the", " ", 
+     "coefficients", " ", "with", " ", "the", " ", "assumption", " ", "that", 
+     " ", "n", " ", "is", " ", "an", " ", "integer"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"an", "[", "n_", "]"}], "=", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"an", "[", "n", "]"}], ",", 
+      RowBox[{"Element", "[", 
+       RowBox[{"n", ",", "Integers"}], "]"}]}], "]"}]}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"bn", "[", "n_", "]"}], "=", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"bn", "[", "n", "]"}], ",", 
+      RowBox[{"Element", "[", 
+       RowBox[{"n", ",", "Integers"}], "]"}]}], "]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Find", " ", "the", " ", "second", " ", "set", " ", "of", " ", 
+     "Coefficients"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"a20", "=", 
+    RowBox[{
+     FractionBox["1", "\[Pi]"], 
+     RowBox[{
+      SubsuperscriptBox["\[Integral]", 
+       RowBox[{"-", "\[Pi]"}], "\[Pi]"], 
+      RowBox[{
+       RowBox[{"g", "[", "x", "]"}], 
+       RowBox[{"\[DifferentialD]", "x"}]}]}]}]}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"a2n", "[", "n_", "]"}], "=", 
+     RowBox[{
+      FractionBox["1", "\[Pi]"], 
+      RowBox[{
+       SubsuperscriptBox["\[Integral]", 
+        RowBox[{"-", "\[Pi]"}], "\[Pi]"], 
+       RowBox[{
+        RowBox[{"g", "[", "x", "]"}], 
+        RowBox[{"Cos", "[", 
+         RowBox[{"n", " ", "x"}], "]"}], 
+        RowBox[{"\[DifferentialD]", "x"}]}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"b2n", "[", "n_", "]"}], "=", 
+     RowBox[{
+      FractionBox["1", "\[Pi]"], 
+      RowBox[{
+       SubsuperscriptBox["\[Integral]", 
+        RowBox[{"-", "\[Pi]"}], "\[Pi]"], 
+       RowBox[{
+        RowBox[{"g", "[", "x", "]"}], 
+        RowBox[{"Sin", "[", 
+         RowBox[{"n", " ", "x"}], "]"}], 
+        RowBox[{"\[DifferentialD]", "x"}]}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "This", " ", "command", " ", "simplifies", " ", "the", " ", 
+     "coefficients", " ", "with", " ", "the", " ", "assumption", " ", "that", 
+     " ", "n", " ", "is", " ", "an", " ", "integer"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"a2n", "[", "n_", "]"}], "=", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"a2n", "[", "n", "]"}], ",", 
+      RowBox[{"Element", "[", 
+       RowBox[{"n", ",", "Integers"}], "]"}]}], "]"}]}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"b2n", "[", "n_", "]"}], "=", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"b2n", "[", "n", "]"}], ",", 
+      RowBox[{"Element", "[", 
+       RowBox[{"n", ",", "Integers"}], "]"}]}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{3.6199591699782524`*^9, 3.619959209776232*^9}, {
+  3.6199593199442472`*^9, 3.6199593205133047`*^9}, {3.6199600662398696`*^9, 
+  3.61996015185643*^9}, {3.619960282112455*^9, 3.6199602941646595`*^9}, {
+  3.6199603652317657`*^9, 3.6199603935445967`*^9}, {3.619960423795622*^9, 
+  3.619960436455888*^9}, {3.6199608939116287`*^9, 3.6199610642836637`*^9}, {
+  3.6320695168918695`*^9, 3.632069533501191*^9}, {3.6322280889584036`*^9, 
+  3.6322280937364035`*^9}, {3.6322357488180943`*^9, 3.6322357534785604`*^9}, {
+  3.632235967449956*^9, 3.632236044154625*^9}, {3.632236101820391*^9, 
+  3.6322361057617855`*^9}}],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"2", " ", 
+   SuperscriptBox["\[Pi]", "4"]}], "5"]], "Output",
+ CellChangeTimes->{{3.6199592015114055`*^9, 3.6199592106363177`*^9}, 
+   3.6199593214293957`*^9, 3.6199601530025454`*^9, 3.6199602950457478`*^9, {
+   3.6199603846107035`*^9, 3.619960436961938*^9}, {3.6199609047437115`*^9, 
+   3.6199609750367403`*^9}, 3.619961024807717*^9, 3.6199610648417196`*^9, {
+   3.632236087796989*^9, 3.6322361130775166`*^9}}],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"8", " ", 
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"-", "1"}], ")"}], "n"], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "6"}], "+", 
+     RowBox[{
+      SuperscriptBox["n", "2"], " ", 
+      SuperscriptBox["\[Pi]", "2"]}]}], ")"}]}], 
+  SuperscriptBox["n", "4"]]], "Output",
+ CellChangeTimes->{{3.6199592015114055`*^9, 3.6199592106363177`*^9}, 
+   3.6199593214293957`*^9, 3.6199601530025454`*^9, 3.6199602950457478`*^9, {
+   3.6199603846107035`*^9, 3.619960436961938*^9}, {3.6199609047437115`*^9, 
+   3.6199609750367403`*^9}, 3.619961024807717*^9, 3.6199610648417196`*^9, {
+   3.632236087796989*^9, 3.632236113116521*^9}}],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{{3.6199592015114055`*^9, 3.6199592106363177`*^9}, 
+   3.6199593214293957`*^9, 3.6199601530025454`*^9, 3.6199602950457478`*^9, {
+   3.6199603846107035`*^9, 3.619960436961938*^9}, {3.6199609047437115`*^9, 
+   3.6199609750367403`*^9}, 3.619961024807717*^9, 3.6199610648417196`*^9, {
+   3.632236087796989*^9, 3.6322361131185207`*^9}}],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{{3.6199592015114055`*^9, 3.6199592106363177`*^9}, 
+   3.6199593214293957`*^9, 3.6199601530025454`*^9, 3.6199602950457478`*^9, {
+   3.6199603846107035`*^9, 3.619960436961938*^9}, {3.6199609047437115`*^9, 
+   3.6199609750367403`*^9}, 3.619961024807717*^9, 3.6199610648417196`*^9, {
+   3.632236087796989*^9, 3.6322361131235213`*^9}}],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{{3.6199592015114055`*^9, 3.6199592106363177`*^9}, 
+   3.6199593214293957`*^9, 3.6199601530025454`*^9, 3.6199602950457478`*^9, {
+   3.6199603846107035`*^9, 3.619960436961938*^9}, {3.6199609047437115`*^9, 
+   3.6199609750367403`*^9}, 3.619961024807717*^9, 3.6199610648417196`*^9, {
+   3.632236087796989*^9, 3.6322361148386927`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    SuperscriptBox[
+     RowBox[{"(", 
+      RowBox[{"-", "1"}], ")"}], "n"], " ", 
+    RowBox[{"(", 
+     RowBox[{"362880", "-", 
+      RowBox[{"60480", " ", 
+       SuperscriptBox["n", "2"], " ", 
+       SuperscriptBox["\[Pi]", "2"]}], "+", 
+      RowBox[{"3024", " ", 
+       SuperscriptBox["n", "4"], " ", 
+       SuperscriptBox["\[Pi]", "4"]}], "-", 
+      RowBox[{"72", " ", 
+       SuperscriptBox["n", "6"], " ", 
+       SuperscriptBox["\[Pi]", "6"]}], "+", 
+      RowBox[{
+       SuperscriptBox["n", "8"], " ", 
+       SuperscriptBox["\[Pi]", "8"]}]}], ")"}]}], 
+   SuperscriptBox["n", "9"]]}]], "Output",
+ CellChangeTimes->{{3.6199592015114055`*^9, 3.6199592106363177`*^9}, 
+   3.6199593214293957`*^9, 3.6199601530025454`*^9, 3.6199602950457478`*^9, {
+   3.6199603846107035`*^9, 3.619960436961938*^9}, {3.6199609047437115`*^9, 
+   3.6199609750367403`*^9}, 3.619961024807717*^9, 3.6199610648417196`*^9, {
+   3.632236087796989*^9, 3.632236114879697*^9}}]
+}, Open  ]],
+
+Cell["Conclusion :", "Text",
+ CellChangeTimes->{{3.6199610729135265`*^9, 3.6199610826384993`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Print", "[", 
+  RowBox[{"\"\<The Fourier Series is: x^4 = \>\"", ",", " ", 
+   RowBox[{"a0", "/", "2"}], ",", " ", 
+   "\"\< + \!\(TraditionalForm\`\*UnderoverscriptBox[\(\[Sum]\), \(n = 1\), \
+\(\[Infinity]\)](\)\>\"", ",", " ", 
+   RowBox[{"an", "[", "n", "]"}], ",", 
+   "\"\<cos(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x) + \>\"", ",", 
+   RowBox[{"bn", "[", "n", "]"}], ",", 
+   "\"\<sin(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x))\>\""}], "]"}]], "Input",
+ CellChangeTimes->{{3.619961084365672*^9, 3.619961203713606*^9}, {
+  3.6320695367858477`*^9, 3.6320695385411987`*^9}, {3.6322360718683963`*^9, 
+  3.632236072955505*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"The Fourier Series is: x^4 = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    SuperscriptBox["\[Pi]", "4"], "5"], 
+   "\[InvisibleSpace]", "\<\" + \
+\\!\\(TraditionalForm\\`\\*UnderoverscriptBox[\\(\[Sum]\\), \\(n = 1\\), \\(\
+\[Infinity]\\)](\\)\"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{"8", " ", 
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"-", "1"}], ")"}], "n"], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "6"}], "+", 
+       RowBox[{
+        SuperscriptBox["n", "2"], " ", 
+        SuperscriptBox["\[Pi]", "2"]}]}], ")"}]}], 
+    SuperscriptBox["n", "4"]], 
+   "\[InvisibleSpace]", "\<\"cos(\\!\\(\\*FractionBox[\\(n\[Pi]\\), \
+\\(p\\)]\\)x) + \"\>", "\[InvisibleSpace]", "0", 
+   "\[InvisibleSpace]", "\<\"sin(\\!\\(\\*FractionBox[\\(n\[Pi]\\), \
+\\(p\\)]\\)x))\"\>"}],
+  SequenceForm[
+  "The Fourier Series is: x^4 = ", Rational[1, 5] Pi^4, 
+   " + \!\(TraditionalForm\`\*UnderoverscriptBox[\(\[Sum]\), \(n = 1\), \(\
+\[Infinity]\)](\)", 
+   8 (-1)^$CellContext`n $CellContext`n^(-4) (-6 + $CellContext`n^2 Pi^2), 
+   "cos(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x) + ", 0, 
+   "sin(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x))"],
+  Editable->False]], "Print",
+ CellChangeTimes->{
+  3.6199612045346875`*^9, {3.632236088777087*^9, 3.6322361150137105`*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Print", "[", 
+  RowBox[{"\"\<The Fourier Series is: x^9 = \>\"", ",", " ", 
+   RowBox[{"a20", "/", "2"}], ",", " ", 
+   "\"\< + \!\(TraditionalForm\`\*UnderoverscriptBox[\(\[Sum]\), \(n = 1\), \
+\(\[Infinity]\)](\)\>\"", ",", " ", 
+   RowBox[{"a2n", "[", "n", "]"}], ",", 
+   "\"\<cos(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x) + \>\"", ",", 
+   RowBox[{"b2n", "[", "n", "]"}], ",", 
+   "\"\<sin(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x))\>\""}], "]"}]], "Input",
+ CellChangeTimes->{{3.619961084365672*^9, 3.619961203713606*^9}, {
+  3.6320695367858477`*^9, 3.6320695385411987`*^9}, {3.6322360763528447`*^9, 
+  3.6322360834925585`*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"The Fourier Series is: x^9 = \"\>", "\[InvisibleSpace]", "0", 
+   "\[InvisibleSpace]", "\<\" + \
+\\!\\(TraditionalForm\\`\\*UnderoverscriptBox[\\(\[Sum]\\), \\(n = 1\\), \\(\
+\[Infinity]\\)](\\)\"\>", "\[InvisibleSpace]", "0", 
+   "\[InvisibleSpace]", "\<\"cos(\\!\\(\\*FractionBox[\\(n\[Pi]\\), \
+\\(p\\)]\\)x) + \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox[
+     RowBox[{"2", " ", 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"-", "1"}], ")"}], "n"], " ", 
+      RowBox[{"(", 
+       RowBox[{"362880", "-", 
+        RowBox[{"60480", " ", 
+         SuperscriptBox["n", "2"], " ", 
+         SuperscriptBox["\[Pi]", "2"]}], "+", 
+        RowBox[{"3024", " ", 
+         SuperscriptBox["n", "4"], " ", 
+         SuperscriptBox["\[Pi]", "4"]}], "-", 
+        RowBox[{"72", " ", 
+         SuperscriptBox["n", "6"], " ", 
+         SuperscriptBox["\[Pi]", "6"]}], "+", 
+        RowBox[{
+         SuperscriptBox["n", "8"], " ", 
+         SuperscriptBox["\[Pi]", "8"]}]}], ")"}]}], 
+     SuperscriptBox["n", "9"]]}], 
+   "\[InvisibleSpace]", "\<\"sin(\\!\\(\\*FractionBox[\\(n\[Pi]\\), \
+\\(p\\)]\\)x))\"\>"}],
+  SequenceForm[
+  "The Fourier Series is: x^9 = ", 0, 
+   " + \!\(TraditionalForm\`\*UnderoverscriptBox[\(\[Sum]\), \(n = 1\), \(\
+\[Infinity]\)](\)", 0, 
+   "cos(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x) + ", (-2) \
+(-1)^$CellContext`n $CellContext`n^(-9) (362880 - 60480 $CellContext`n^2 Pi^2 + 
+    3024 $CellContext`n^4 Pi^4 - 72 $CellContext`n^6 
+    Pi^6 + $CellContext`n^8 Pi^8), 
+   "sin(\!\(\*FractionBox[\(n\[Pi]\), \(p\)]\)x))"],
+  Editable->False]], "Print",
+ CellChangeTimes->{{3.6322360887840877`*^9, 3.632236115019711*^9}}]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1024, 726},
+WindowMargins->{{-8, Automatic}, {Automatic, -8}},
+Magnification:>1.5 Inherited,
+FrontEndVersion->"10.0 for Microsoft Windows (64-bit) (December 4, 2014)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 150, 2, 150, "Title"],
+Cell[CellGroupData[{
+Cell[755, 28, 94, 1, 108, "Chapter"],
+Cell[852, 31, 836, 28, 204, "Text"],
+Cell[CellGroupData[{
+Cell[1713, 63, 5253, 146, 858, "Input"],
+Cell[6969, 211, 450, 8, 69, "Output"],
+Cell[7422, 221, 680, 17, 73, "Output"],
+Cell[8105, 240, 378, 5, 44, "Output"],
+Cell[8486, 247, 378, 5, 44, "Output"],
+Cell[8867, 254, 378, 5, 44, "Output"],
+Cell[9248, 261, 1027, 26, 73, "Output"]
+}, Open  ]],
+Cell[10290, 290, 98, 1, 45, "Text"],
+Cell[CellGroupData[{
+Cell[10413, 295, 651, 12, 135, "Input"],
+Cell[11067, 309, 1351, 33, 69, "Print"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12455, 347, 656, 12, 135, "Input"],
+Cell[13114, 361, 1720, 41, 128, "Print"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

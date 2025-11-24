@@ -1,0 +1,644 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{color} % Colors!
+\usepackage{tikz}
+\usetikzlibrary{arrows,positioning,shapes,fit,calc}
+
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Chapter 4 Homework \\ % The section title
+\textsc{Solution}\\ %add your name!!
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{Assignment Summary} % Note: This command starts a new section
+
+\subsection{References}
+
+Fill in detailed documentation here
+
+\subsection{Self Assessment}
+
+\begin{tabular}{l | l | l} % Note: This code starts a table with three left (l) justified columns separated by lines (|)
+
+Problem & Date Completed & Estimated Grade\\ % Fill in this table with your values
+
+\hline % Note: \hline... as in horizontal line
+
+4.1 \#25/26 & 31 Dec 2015 & A+ \\ % Note: & separates columns in the table
+
+\hline
+
+4.2 \#10 & & \\% Note: \\ begins a new paragraph, or a new line in a table
+
+\hline
+
+4.4 \#10 & & \\
+
+\hline
+
+4.5 \#10 & & \\
+
+\hline
+
+4.6 \#16 & & \\
+
+\hline
+
+4.8 \#9 & & \\
+
+\hline
+
+1.5 \#11 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+2.5 \#6 & \multicolumn{1}{c|}{---} & \\
+
+\hline
+
+3.2 \#10 & \multicolumn{1}{c|}{---} &
+
+\end{tabular} % Note: This finished the table
+
+\subsection{Instructor Assessment}
+
+\begin{tabular} {l | l | l | l} % I fill this part in
+
+Completion & Timeliness & Selected Problem & Review Problem\\
+
+\hline
+
+ & & &\\
+ 
+ & & &
+
+\end{tabular}\\
+
+\begin{tabular} {l l}
+
+A+ & Perfect\\
+
+A & Exemplary: Few minor errors\\
+
+B & Above Average: Multiple minor errors\\
+
+C & Average: Understand key idea(s)\\
+
+D & Deficient: Misunderstanding key idea(s)\\
+
+F & Failing: Significant progress, no understanding\\
+
+F- & Failing: Some progress on problem\\
+
+0 & Failing: No progress on problem
+
+\end{tabular}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Problems
+%----------------------------------------------------------------------------------------
+
+\section{Problem 4.1 \#25/26}
+\horrule{0.5pt} \\
+
+Problem: Give arrow diagrams for the following relations, each given as a set of ordered pairs. Use the arrow diagrams to decide if the relation is a function.
+
+\begin{enumerate}
+
+\item Domain $= \lbrace 4, 5, 8, 9 \rbrace$, Codomain $= \lbrace 1, 2, 3, 5 \rbrace$, $R_a = \lbrace \left( 4, 5 \right), \left( 5, 3 \right), \left( 8, 1 \right), \left( 9, 2 \right) \rbrace$
+
+\item Domain $= \lbrace 1, 2, 3 \rbrace$, Codomain $= \lbrace 6, 7, 8, 9 \rbrace$, $R_b = \lbrace \left( 1, 6 \right), \left( 2, 7 \right), \left( 3, 8 \right) \rbrace$
+
+\item Domain $= \lbrace 2, 3, 4, 5 \rbrace$, Codomain $= \lbrace 2, 5, 6 \rbrace$, $R_c = \lbrace \left( 2, 2 \right), \left( 3, 5 \right), \left( 5, 6 \right) \rbrace$
+
+\item Domain $= \lbrace 1, 2, 3, 4 \rbrace$, Codomain $= \lbrace 5, 6, 7 \rbrace$, $R_d = \lbrace \left( 1, 5 \right), \left( 2, 5 \right), \left( 3, 6 \right), \left( 4, 7 \right) \rbrace$
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item Domain $= \lbrace 4, 5, 8, 9 \rbrace$, Codomain $= \lbrace 1, 2, 3, 5 \rbrace$, $R_a = \lbrace \left( 4, 5 \right), \left( 5, 3 \right), \left( 8, 1 \right), \left( 9, 2 \right) \rbrace$
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$4$] (a) {};
+\node [setA,below = of a,label=left:$5$] (b) {};
+\node [setA,below = of b,label=left:$8$] (c) {};
+\node [setA,below = of c,label=left:$9$] (d) {};
+\node[above=of a,anchor=south] {Domain};
+
+% set B
+\node[inner sep=0pt,right=3cm of a] (w) {$1$};
+\node[below = of w] (x) {$2$};
+\node[inner sep=0pt,below = of x] (y) {$3$};
+\node[inner sep=0pt,below = of y] (z) {$5$};
+\node[above=of w,anchor=south] {Codomain};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (z);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (y);
+\draw[->,shorten >= 3pt] (c) -- node[] {} (w);
+\draw[->,shorten >= 3pt] (d) -- node[] {} (x);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (d) ] {};
+\node[fit= (w) (z) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+This relation is a function, as the entire domain is mapped to exactly one element in the codomain.
+
+\item Domain $= \lbrace 1, 2, 3 \rbrace$, Codomain $= \lbrace 6, 7, 8, 9 \rbrace$, $R_b = \lbrace \left( 1, 6 \right), \left( 2, 7 \right), \left( 3, 8 \right) \rbrace$
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$1$] (a) {};
+\node [setA,below = of a,label=left:$2$] (b) {};
+\node [setA,below = of b,label=left:$3$] (c) {};
+\node[above=of a,anchor=south] {Domain};
+
+% set B
+\node[inner sep=0pt,right=3cm of a] (w) {$6$};
+\node[below = of w] (x) {$7$};
+\node[inner sep=0pt,below = of x] (y) {$8$};
+\node[inner sep=0pt,below = of y] (z) {$9$};
+\node[above=of w,anchor=south] {Codomain};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (w);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (x);
+\draw[->,shorten >= 3pt] (c) -- node[] {} (y);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (c) ] {};
+\node[fit= (w) (z) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+This relation is a function, as the entire domain is mapped to exactly one element in the codomain.
+
+\item Domain $= \lbrace 2, 3, 4, 5 \rbrace$, Codomain $= \lbrace 2, 5, 6 \rbrace$, $R_c = \lbrace \left( 2, 2 \right), \left( 3, 5 \right), \left( 5, 6 \right) \rbrace$
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$2$] (a) {};
+\node [setA,below = of a,label=left:$3$] (b) {};
+\node [setA,below = of b,label=left:$4$] (c) {};
+\node [setA,below = of c,label=left:$5$] (d) {};
+\node[above=of a,anchor=south] {Domain};
+
+% set B
+\node[inner sep=0pt,right=3cm of a] (w) {$2$};
+\node[below = of w] (x) {$5$};
+\node[inner sep=0pt,below = of x] (y) {$6$};
+\node[above=of w,anchor=south] {Codomain};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (w);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (x);
+\draw[->,shorten >= 3pt] (d) -- node[] {} (y);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (d) ] {};
+\node[fit= (w) (y) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+This relation is not a function, as not every element of the domain is mapped to an element of the codomain.
+
+\item Domain $= \lbrace 1, 2, 3, 4 \rbrace$, Codomain $= \lbrace 5, 6, 7 \rbrace$, $R_d = \lbrace \left( 1, 5 \right), \left( 2, 5 \right), \left( 3, 6 \right), \left( 4, 7 \right) \rbrace$
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$1$] (a) {};
+\node [setA,below = of a,label=left:$2$] (b) {};
+\node [setA,below = of b,label=left:$3$] (c) {};
+\node [setA,below = of c,label=left:$4$] (d) {};
+\node[above=of a,anchor=south] {Domain};
+
+% set B
+\node[inner sep=0pt,right=3cm of a] (w) {$5$};
+\node[below = of w] (x) {$6$};
+\node[inner sep=0pt,below = of x] (y) {$7$};
+\node[above=of w,anchor=south] {Codomain};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (w);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (w);
+\draw[->,shorten >= 3pt] (c) -- node[] {} (x);
+\draw[->,shorten >= 3pt] (d) -- node[] {} (y);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (d) ] {};
+\node[fit= (w) (y) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+This relation is a function, as the entire domain is mapped to exactly one element in the codomain.
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 4.2 \#10}
+\horrule{0.5pt} \\
+
+Problem: Let $\beta$ be the set of binary strings of length $5$. Define $f: \beta \rightarrow \lbrace 0, 1, 2, 3, 4, 5 \rbrace$, where $f \left( s \right)$ is the number of $1$s in the string $s$. Define $g: \lbrace 0, 1, 2, 3, 4, 5 \rbrace \rightarrow \beta$, where $g \left( n \right)$ is the binary string consisting of $n$ $1$s, followed by $5 - n$ $0$s.
+
+\begin{enumerate}
+
+\item Find $f \left( 11011 \right)$, $f \left( 01101 \right)$, and $f \left( 11000 \right)$. Is $f$ invertible? If not, why not? (Be specific.)
+
+\item Find $g \left( 0 \right)$, $g \left( 2 \right)$, and $g \left( 4 \right)$. Is $g$ invertible? If not, why not? (Be specific.)
+
+\item Find $\left( f \circ g \right) \left( 2 \right)$, $\left( f \circ g \right) \left( 0 \right)$, and $\left( g \circ f \right) \left( 11010 \right)$, $\left( g \circ f \right) \left( 11100 \right)$.
+
+\item Are $f$ and $g$ inverses of each other?
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item Find $f \left( 11011 \right)$, $f \left( 01101 \right)$, and $f \left( 11000 \right)$. Is $f$ invertible? If not, why not? (Be specific.)
+
+$f \left( 11011 \right) = 4$
+
+$f \left( 01101 \right) = 3$
+
+$f \left( 11000 \right) = 2$
+
+This function is not invertible because it is not one-to-one. $f \left( 11100 \right) = f \left( 00111 \right)$
+
+\item Find $g \left( 0 \right)$, $g \left( 2 \right)$, and $g \left( 4 \right)$. Is $g$ invertible? If not, why not? (Be specific.)
+
+$g \left( 0 \right) = 00000$
+
+$g \left( 2 \right) = 11000$
+
+$g \left( 4 \right) = 11110$
+
+This function is not invertible because it is not onto. $10101 \in \beta$ has no element $x$ in $\lbrace 0, 1, 2, 3, 4, 5 \rbrace$ such that $g \left( x \right) = 10101$.
+
+\item Find $\left( f \circ g \right) \left( 2 \right)$, $\left( f \circ g \right) \left( 0 \right)$, and $\left( g \circ f \right) \left( 11010 \right)$, $\left( g \circ f \right) \left( 11100 \right)$.
+
+$\left( f \circ g \right) \left( 2 \right) = 2$
+
+$\left( f \circ g \right) \left( 0 \right) = 0$
+
+$\left( g \circ f \right) \left( 11010 \right) = 11100$
+
+$\left( g \circ f \right) \left( 11100 \right) = 11100$
+
+\item Are $f$ and $g$ inverses of each other?
+
+$f$ and $g$ are not inverses of each other.
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 4.4 \#10}
+\horrule{0.5pt} \\
+
+Problem: For a finite set of numbers $S$, define $\sigma \left( S \right)$ to be the sum of the numbers in the set $S$.\\
+
+For each of the following relations on $A = \mathcal{P} \left( \lbrace 1, 2, 3, 4 \rbrace \right)$, decide if it is reflexive, irreflexive, transitive, or antisymmetric. (Each can satisfy more than one of these properties.)
+
+\begin{enumerate}
+
+\item $R_1 = \lbrace \left( S, T \right) \in A \times A \vert \sigma \left( S \right) \leq \sigma \left( T \right) \rbrace$
+
+\item $R_2 = \lbrace \left( S, T \right) \in A \times A \vert \sigma \left( S \right) < \sigma \left( T \right) \rbrace$
+
+\item $R_3 = \lbrace \left( S, T \right) \in A \times A \vert \sigma \left( S - T \right) < \sigma \left( S \cap T \right) \rbrace$
+
+\end{enumerate}
+
+For each property that a relation fails to satisfy, give a specific example to illustrate this.\\
+
+Solution:
+
+\begin{enumerate}
+
+\item $R_1 = \lbrace \left( S, T \right) \in A \times A \vert \sigma \left( S \right) \leq \sigma \left( T \right) \rbrace$
+
+This relation is reflexive and transitive but not irreflexive or antisymmetric.
+
+Irreflexive: $S = \lbrace \rbrace$, $\sigma \left( S \right) = 0 = \sigma \left( S \right)$, so $\left( S, S \right) \in R_1$
+
+Antisymmetric: $S = \lbrace 1, 3 \rbrace, T = \lbrace 4 \rbrace$, $\sigma \left( S \right) = 4 = \sigma \left( T \right)$, so $\left( S, T \right) \in R_1$ and $\left( T, S \right) \in R_1$
+
+\item $R_2 = \lbrace \left( S, T \right) \in A \times A \vert \sigma \left( S \right) < \sigma \left( T \right) \rbrace$
+
+This relation is irreflexive, transitive, and antisymmetric, but not reflexive.
+
+Reflexive: $S = \lbrace \rbrace$, $\sigma \left( S \right) = 0$ and $0 \not< 0$, so $\left( S, S \right) \not\in R_2$
+
+\item $R_3 = \lbrace \left( S, T \right) \in A \times A \vert \sigma \left( S - T \right) < \sigma \left( S \cap T \right) \rbrace$
+
+This relation is not reflexive, irreflexive, antisymmetric, or transitive.
+
+Reflexive: $S = \lbrace \rbrace$, $\sigma \left( S - S \right) = 0 = \sigma \left( S \cap S \right)$, so $\left( S, S \right) \not\in R_3$
+
+Irreflexive: $S = \lbrace 1 \rbrace$, $\sigma \left( S - S \right) = 0 < \sigma \left( S \cap S \right) = 1$, so $\left( S, S \right) \in R_3$
+
+Antisymmetric: $S = \lbrace 1, 3 \rbrace, T = \lbrace 2, 3 \rbrace$, $\sigma \left( S - T \right) = 1 < \sigma \left( S \cap T \right) = 3$ but $\sigma \left( T - S \right) = 2 < \sigma \left( T \cap S \right) = 3$, so $\left( S, T \right) \in R_3$ and $\left( T, S \right) \in R_3$.
+
+Transitive: $S = \lbrace 1, 2 \rbrace, T = \lbrace 2, 3 \rbrace, U = \lbrace 3 \rbrace$. $\sigma \left( S - T \right) = 1 < \sigma \left( S \cap T \right) = 2$ and $\sigma \left( T - U \right) = 2 < \sigma \left( T \cap U \right) = 3$ but $\sigma \left( S - U \right) = 3 \not< \sigma \left( S \cap U \right) = 0$, so $\left( S, T \right) \in R_3$ and $\left( T, U \right) \in R_3$ but $\left( S, U \right) \not\in R_3$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 4.5 \#10}
+\horrule{0.5pt} \\
+
+Problem: Let $A = \lbrace 0, 1, 2, 3, 4, 5, 6 \rbrace$ and $R = \lbrace \left( x, y \right) \in A \times A \vert x - y \equiv_3 0 \rbrace$.
+
+\begin{enumerate}
+
+\item Prove that $R$ is reflexive.
+
+\item Prove that $R$ is symmetric.
+
+\item Prove that $R$ is transitive.
+
+\item What is the partition of $A$ induced by the equivalence relation $R$?
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item Prove that $R$ is reflexive.
+
+$R$ is reflexive. We will prove this directly. Let $a \in A$. We know that $a - a = 0$ and $0 \equiv_3 0$, so $a - a \equiv_3 0$. Thus, $\left( a , a \right) \in R$ and $R$ is reflexive. $\blacksquare$
+
+\item Prove that $R$ is symmetric.
+
+$R$ is symmetric. We will prove this directly. Let $a, b \in A$ such that $a \neq b$ and $\left( a, b \right) \in R$. By the relation, we know that $a - b \equiv_3 0$. Multiplying each side by $-1$, we see that $b - a \equiv_3 0$. Thus, $\left( b, a \right) \in R$ and $R$ is symmetric. $\blacksquare$
+
+\item Prove that $R$ is transitive.
+
+$R$ is transitive. We will prove this directly. Let $a, b, c \in A$ such that $\left( a, b \right) \in R$ and $\left( b, c \right) \in R$. By the relation, we know that $a - b \equiv_3 0$ and $b - c \equiv_3 0$. Simplifying, we can see that $a \equiv_3 b$. Substituting yields $a - c \equiv_3 0$. Thus, $\left( a, c \right) \in R$ and $R$ is transitive. $\blacksquare$
+
+\item What is the partition of $A$ induced by the equivalence relation $R$?
+
+$P = \lbrace \lbrace 0, 3, 6 \rbrace, \lbrace 1, 4 \rbrace, \lbrace 2, 5 \rbrace \rbrace$
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 4.6 \#16}
+\horrule{0.5pt} \\
+
+Problem: How many odd numbers less than $2,000$ are divisible by $3$ or $5$?\\
+
+Solution:\\
+
+$\lfloor \frac{1999}{3} \rfloor$ is the number of multiples of $3$ less than $2000$
+
+$\lfloor \frac{1999}{5} \rfloor$ is the number of multiples of $5$ less than $2000$
+
+$\lfloor \frac{1999}{15} \rfloor$ is the number of multiples of both $3$ and $5$ less than $2000$\\
+
+$\lfloor \frac{1999}{6} \rfloor$ is the number of even multiples of $3$ less than $2000$
+
+$\lfloor \frac{1999}{10} \rfloor$ is the number of even multiples of $5$ less than $2000$
+
+$\lfloor \frac{1999}{30} \rfloor$ is the number of even multiples of both $3$ and $5$ less than $2000$\\
+
+To find the number of odd multiples of $3$ and $5$, we find the total number of multiples of $3$ and $5$ and subtract the number of even multiples of $3$ and $5$:
+
+$\left( \lfloor \frac{1999}{3} \rfloor + \lfloor \frac{1999}{5} \rfloor - \lfloor \frac{1999}{15} \rfloor \right) - \left( \lfloor \frac{1999}{6} \rfloor + \lfloor \frac{1999}{10} \rfloor - \lfloor \frac{1999}{30} \rfloor \right) = 466$
+
+\newpage
+
+\section{Problem 4.8 \#9}
+\horrule{0.5pt} \\
+
+Problem: Let $a_n = 5 n^3 + 4 n^2 + 6 n + 7$. Show that $a_n \in \Theta \left( n^3 \right)$ as follows: Taking the ratio $a_n / n^3$ and simplifying yields $5 + \frac{4}{n} + \frac{6}{n^2} + \frac{7}{n^3}$. Since $n \geq 1$, what is the largest value that $\frac{4}{n} + \frac{6}{n^2} + \frac{7}{n^3}$ can have? How does this (along with Proposition 3) show that $a_n \in \Theta \left( n^3 \right)$?\\
+
+Solution:\\
+
+Since $n \geq 1$, the largest value that $\frac{4}{n} + \frac{6}{n^2} + \frac{7}{n^3}$ can have is $17$ and the largest value that $5 + \frac{4}{n} + \frac{6}{n^2} + \frac{7}{n^3}$ can have is $22$, when $n = 1$, as larger values of $n$ yield smaller values in this equation. This means that $5 \leq a_n / n^3 \leq 22$ for all $n > 0$. Thus, by Proposition 3, $a_n \in \Theta \left( n^3 \right)$.
+
+\newpage
+
+\section{Problem 1.5 \#11}
+\horrule{0.5pt} \\
+
+Problem: Let $D$ be the set $\lbrace 1, 3, 5, 7, 8, 10, 11, 12 \rbrace$. For each of the following, decide whether it is true for all the elements of $D$. If it is not, give a counterexample.
+
+\begin{enumerate}
+
+\item If $x$ is even and $x > 7$, then $x < 20$.
+
+\item If $x$ is odd, then $x < 10$.
+
+\item If $x < 10$ and $x \neq 8$, then $x$ is odd.
+
+\item If $x$ is odd or $x < 5$, then $x - 1$ is even.
+
+\item If $x > 5$ and $x < 7$, then $x$ is negative.
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item If $x$ is even and $x > 7$, then $x < 20$.
+
+True for all elements
+
+\item If $x$ is odd, then $x < 10$.
+
+False, $x = 11$ is a counterexample
+
+\item If $x < 10$ and $x \neq 8$, then $x$ is odd.
+
+True for all elements
+
+\item If $x$ is odd or $x < 5$, then $x - 1$ is even.
+
+True for all elements
+
+\item If $x > 5$ and $x < 7$, then $x$ is negative.
+
+True for all elements
+
+\end{enumerate}
+
+\newpage
+
+\section{Problem 2.5 \#6}
+\horrule{0.5pt} \\
+
+Problem: Use ``proof by contradiction'' to explain why no integer can be both odd and even.\\
+
+Solution: No integer can be both odd and even. We will prove this by contradiction. Suppose that an integer $n$ was both odd and even. By the definition of even, we know that $n = 2 j$, where $j$ is an integer. By the definition of odd, we know that $n = 2 k + 1$, where $k$ is an integer. Therefore $n = 2 j = 2 k + 1$. Subtracting, we see that $2 j - 2 k = 1$. Simplifying, we see that $2 \left( j - k \right) = 1$. Due to closure, we know that $l = j - k$ is an integer. Therefore, $2 l = 1$, which means that $1$ is even. We know this is false, so our assumption must be false. No integer can be both odd and even. $\blacksquare$
+
+\newpage
+
+\section{Problem 3.2 \#10}
+\horrule{0.5pt} \\
+
+Problem: Each of these statements is false. Find a counterexample for each. (That is, provide specific sets $A$, $B$, and $C$ and show that the statement is false for those sets.)
+
+\begin{enumerate}
+
+\item For all sets $A$, $B$, and $C$, $A \times \left( B \cup C \right) = \left( A \times B \right) \cap \left( A \times C \right)$.
+
+\item For all sets $A$ and $B$, $A \times \left( B - A \right) = A \times B$.
+
+\item For all sets $A$ and $B$, $\mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) = \mathcal{P} \left( A \cup B \right)$.
+
+\item For all sets $A$ and $B$, if $A - B = \lbrace \rbrace$, then $A = B$.
+
+\end{enumerate}
+
+Solution:
+
+\begin{enumerate}
+
+\item For all sets $A$, $B$, and $C$, $A \times \left( B \cup C \right) = \left( A \times B \right) \cap \left( A \times C \right)$.
+
+$A = \lbrace 0 \rbrace$
+
+$B = \lbrace 1 \rbrace$
+
+$C = \lbrace 2 \rbrace$
+
+$A \times \left( B \cup C \right) = \lbrace \left( 0, 1 \right), \left( 0, 2 \right) \rbrace$
+
+$\left( A \times B \right) \cap \left( A \times C \right) = \lbrace \rbrace$
+
+\item For all sets $A$ and $B$, $A \times \left( B - A \right) = A \times B$.
+
+$A = \lbrace 1 \rbrace, B = \lbrace 0, 1 \rbrace$
+
+$A \times \left( B - A \right) = \lbrace \left( 0, 1 \right) \rbrace$
+
+$A \times B = \lbrace \left( 0, 0 \right), \left( 0, 1 \right) \rbrace$
+
+\item For all sets $A$ and $B$, $\mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) = \mathcal{P} \left( A \cup B \right)$.
+
+$A = \lbrace 0 \rbrace$
+
+$B = \lbrace 1 \rbrace$
+
+$\mathcal{P} \left( A \right) \cup \mathcal{P} \left( B \right) = \lbrace \lbrace \rbrace, \lbrace 0 \rbrace, \lbrace 1 \rbrace \rbrace$
+
+$\mathcal{P} \left( A \cup B \right) = \lbrace \lbrace \rbrace, \lbrace 0 \rbrace, \lbrace 1 \rbrace, \lbrace 0, 1 \rbrace$
+
+\item For all sets $A$ and $B$, if $A - B = \lbrace \rbrace$, then $A = B$.
+
+$A = \lbrace \rbrace$
+
+$B = \lbrace 1 \rbrace$
+
+$A - B = \lbrace \rbrace$, but $A \not= B$
+
+\end{enumerate}
+
+\end{document}

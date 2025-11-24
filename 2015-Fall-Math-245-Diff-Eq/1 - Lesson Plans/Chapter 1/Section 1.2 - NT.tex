@@ -1,0 +1,171 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 1.2 - Initial-Value Problems \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand and apply the terms existence and uniqueness
+
+\item Given a family of solutions to an initial value problem (IVP), find a specific solution
+
+\item Comprehend the Uniqueness and Existence Thm 1.2.1 so that when given an IVP you can explain if the theorem applies and what you are able to conclude, including the largest interval on which the IVP has a unique solution
+
+\item Understand how solution graphs correspond to various initial conditions for an IVP
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Given: See below\\
+
+Want: Classify the given DEs by type, order, and linearity\\
+
+Solve:
+
+\begin{enumerate}
+
+\item $\left( 1 - x \right) y'' - 4 x y' + 5y = cos \left( x \right)$
+
+\item $y'' = x + y + 9$
+
+\item $\frac{\partial y}{\partial x} \frac{\partial y}{\partial t} = y e^x ln \left( t \right)$
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Initial-Value Problem}
+
+Given: $y'' + y = 0$ and $y = c_1 cos \left( x \right) + c_2 sin \left( x \right)$\\
+
+Want: Solutions that satisfy $y \left( 0 \right) = 1, y' \left( 0 \right) = 9$ and $y \left( \pi \right) = 0, y' \left( 1 \right) = 1$\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+\section{Existence and Uniqueness}
+
+Define the terms below in the context of DEs
+
+\begin{enumerate}
+
+\item Existence\\
+
+\item Uniqueness\\
+
+\end{enumerate}
+
+Consider the following DE.\\
+
+Given: $y' = x y^{1/2}$, $y = 0$ or $y = \left( \frac{1}{4} x^2 + c \right)^2$\\
+
+Want: Solutions through $\left( 0, 0 \right)$ and $\left( 2, 1 \right)$\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+Explain what happened in terms of Theorem 1.2.1 Existence of a Unique Solution\\
+
+~\\
+
+~\\
+
+~\\
+
+Let's read the remarks block on the bottom of page 15\\
+
+\end{document}

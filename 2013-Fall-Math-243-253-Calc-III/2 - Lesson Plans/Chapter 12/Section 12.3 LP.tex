@@ -1,0 +1,244 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 12.3 - The Dot Product \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Compute the dot product algebraically.
+
+\item Apply properties of dot products.
+
+\item Use the dot product to find the angle between vectors.
+
+\item Determine whether vectors are orthogonal using the dot product.
+
+\item Find the vector and scalar projections and the orthogonal projection (prob. 45) of one vector onto another.
+
+\item Explain which parts of the projection formula represent the length and direction.
+
+\item Use dot products to solve work problems.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Given: $\vec{a} = \langle 4, 7, 9 \rangle, \vec{b} = \langle 1, 3, 1 \rangle, \vec{c} = \langle 4, 0, 2 \rangle, c = 9, d = 2$
+
+Compute:
+
+\begin{enumerate}
+
+\item $\vec{a} + \vec{b} = \langle 4, 7, 9 \rangle + \langle 1, 3, 1 \rangle = \langle 5, 10, 10 \rangle$
+
+\item $\vec{a} + \left( \vec{b} + \vec{c} \right) = 5\hat{\imath} + 10\hat{\jmath} + 10\hat{k} + 4\hat{\imath} + 0\hat{\jmath} + 2\hat{k} = 9\hat{\imath} + 10\hat{\jmath} + 12\hat{k}$
+
+\item $\vec{a} + \vec{0} = \langle 4, 7, 9 \rangle + \langle 0, 0, 0 \rangle = \langle 4, 7, 9 \rangle$
+
+\item $\vec{a} + \left( - \vec{a} \right) = 4\hat{\imath} + 7\hat{\jmath} + 9\hat{k} - 4\hat{\imath} - 7\hat{\jmath} - 9\hat{k} = 0\hat{\imath} + 0\hat{\jmath} + 0\hat{k} = \vec{0}$
+
+\item $c\left( \vec{a} + \vec{b} \right) = 9 \langle 5, 10, 10 \rangle = \langle 45, 90, 90 \rangle$
+
+\item $\left( c + d \right) \vec{a} = \left( 9 + 2 \right) \langle 4, 7, 9 \rangle = \langle 44, 77, 99 \rangle$
+
+\item $\left( c d \right) \vec{a} = \left( 9 \cdot 2 \right) \langle 4, 7, 9 \rangle = \langle 72, 126, 162 \rangle$
+
+\item $ 1 \vec{a} = 1 \langle 4, 7, 9 \rangle = \langle 4, 7, 9 \rangle$
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Admin
+%----------------------------------------------------------------------------------------
+
+\section{Administration}
+
+This is an extremely challenging course which will require a large volume of effort on your part. I fully expect you to be spending at least two hours outside of class studying and doing homework for every lesson. I have four basic expectations for your effort in this course:
+
+\begin{enumerate}
+
+\item Read the text before class. Take detailed notes on each section in the book.
+
+\item Take notes and participate in class. I provide note-takers for each lesson. You will need to bring the note-takers, your book, and your computer to each class.
+
+\item Complete all homework after class. Write all problems out on paper and include them with your notes. I will collect and grade your non-WebWork homework.
+
+\item Review the previous week's material over the weekend. Make a condensed note sheet with important formulas and theorems.
+
+\end{enumerate}
+
+I have a binder in my office with my notes, lesson plans, and homework solutions, and you are welcome to look at my binder any time.\\
+
+I encourage you to come in for EI early and often. This course can be difficult and overwhelming; however, with proper effort and a willingness to seek help, this course is a strong foundation to successful technical academics.\\
+
+A note on computers: Expect to use Mathematica heavily in this course; however, if we are not working in Mathematica in class, your computer is to be put away.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{The Dot Product}
+
+After adding and subtracting vectors and multiplication by scalars, the next logical question is: How do we multiply vectors? In this class, we will use two vector multiplication operations, the Dot Product and the Cross Product.
+
+\subsection{Algebraic Definition}
+
+Consider two vectors, $\vec{a} = \langle a_1, a_2, a_3 \rangle$ and $\vec{b} = \langle b_1, b_2, b_3 \rangle$. Then,
+
+\begin{math} \vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 \end{math}\\
+
+This is known as the dot product, scalar dot product, or inner product.\\
+
+Given: $\vec{a} = 8\hat{\imath} + 20\hat{\jmath} + 1 \hat{k}, \vec{b} = 9\hat{\imath} + 3\hat{k}, \vec{c}=5\hat{\jmath}$
+
+Compute: $\vec{a} \cdot \vec{b}$ and $\vec{c} \cdot \vec{b}$
+
+\begin{enumerate}
+
+\item $\vec{a} \cdot \vec{b} = \langle 8, 20, 1 \rangle \cdot \langle 9, 0, 3 \rangle = 8 \cdot 9 + 20 \cdot 0 + 1 \cdot 3 = 75$
+
+\item $\vec{c} \cdot \vec{b} = \langle 0, 5, 0 \rangle \cdot \langle 9, 0, 3 \rangle = 0 \cdot 9 + 5 \cdot 0 + 0 \cdot 3 = 0$
+
+\end{enumerate}
+
+There are two important things to note about $\vec{c} \cdot \vec{b}$. First, note that $\vec{c} \cdot \vec{b} = 0$ implies that the two vectors are orthogonal to each other. Second, note that there is no overlap in the direction that these vectors go.
+
+\subsection{Relationship to Angle}
+
+Consider the angle, $0 \leq \theta \leq \pi$, between our two vectors, $\vec{a}$ and $\vec{b}$. Recall from the reading, $\vec{a} \cdot \vec{b} = \lvert \vec{a} \rvert \lvert \vec{b} \rvert cos \left(  \theta \right)$.\\
+
+You should pay particular care to why this is true and the implications of this theorem when taking notes on this section. This type of thinking and style of proof is prevalent in the material we will cover.
+
+\subsection{Projections}
+
+We can quantify how much vectors appear to overlap with the scalar and vector projections of one vector onto another.\\
+
+Scalar Projection of $\vec{b}$ onto $\vec{a}$: $comp_{\vec{a}} \left( \vec{b} \right) = \frac{\vec{a} \cdot \vec{b}}{\lvert \vec{a} \rvert}$\\
+
+Think of this as a measure of how much the vector $\vec{b}$ points in the direction of $\vec{a}$.\\
+
+Vector projection of $\vec{b}$ onto $\vec{a}$:  $proj_{\vec{a}} \left( \vec{b} \right) = comp_{\vec{a}} \left( \vec{b} \right) \hat{a}$
+
+Alternatively, $proj_{\vec{a}} \left( \vec{b} \right) = \frac{\vec{a} \cdot \vec{b}}{\lvert \vec{a} \rvert} \frac{\vec{a}}{\lvert \vec{a} \rvert} = \frac{\vec{a} \cdot \vec{b}}{\lvert \vec{a} \rvert ^2} \vec{a}$.\\
+
+Consider this the component of $\vec{b}$ in the direction of $\vec{a}$.\\
+
+Given: $\vec{a} = \langle 3, 4, 5 \rangle, \vec{b} = \langle 2, 8, 3 \rangle$
+
+Compute: $comp_{\vec{a}} \left( \vec{b} \right)$ and $proj_{\vec{a}} \left( \vec{b} \right)$
+
+\begin{enumerate}
+
+\item  $comp_{\vec{a}} \left( \vec{b} \right) = \frac{\langle 3, 4, 5 \rangle \cdot \langle 2, 8, 3 \rangle}{\lvert \langle 3, 4, 5 \rangle \rvert} = \frac{6 + 32 + 15}{\sqrt{9 + 16 + 25}} = \frac{53}{5 \sqrt{2}}$
+
+\item $proj_{\vec{a}} \left( \vec{b} \right) =  comp_{\vec{a}} \left( \vec{b} \right) \hat{a} = \frac{53}{5 \sqrt{2}} \frac{\langle 3, 4, 5 \rangle}{5 \sqrt{2}} = \frac{53}{50} \langle 3, 4, 5 \rangle$
+
+\end{enumerate}
+
+Note: I do not have sufficient time to cover all of the objectives in a lesson (Check today's lesson objectives carefully.). This is why it is critical that you read the section before hand, take notes before and during class, do the homework carefully, and review each week's material over the weekend.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+\subsection{Today}
+
+Webwork: Lesson 1 Problems 1 - 7
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 12.1-12.3 (catch-up reading) Section 12.4 (normal reading)
+
+Webwork: Lesson 1 Problems 8 - 11
+
+Mathematica: Stewart Section 12.3 Problem 23
+
+Stewart: Section 12.3 Problems 26, 45
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 12.1, 12.2, 12.3
+
+\end{document}

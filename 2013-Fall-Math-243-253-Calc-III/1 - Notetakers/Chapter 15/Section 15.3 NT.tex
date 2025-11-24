@@ -1,0 +1,165 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 15.3 Double Integrals Over General Regions \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Use the limits of integration of a double integral to sketch the $2$D region of integration.
+
+\item Calculate the area of a plane region and the volume of an object over a plane region by using double integrals.
+
+\item Explain when it is appropriate and be able to reverse the order of integration for a double integral.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Evaluate the following double integrals, reversing the order of integration as necessary.\\
+
+\begin{enumerate}
+
+\item $\int ^ 1 _ 0 \int ^ 0 _ 3 \left( 3 x ^ 2 + 4 x y + y ^ 2 \right) dx dy =$\\
+
+\item $\int ^ \pi _ 0 \int ^ 9 _ 0 cos \left( y \right) dy dx =$\\
+
+\item $\int ^ 1 _ 0 \int ^ 2 _ 1 \left( \pi ^ x ln \left( \pi \right) y \right) dx dy =$\\
+
+\item $\int ^ 1 _ 0 \int ^ 0 _ 1 \frac{x}{1 + x y} dx dy =$
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Double Integrals Over General Regions}
+
+\subsection{Type I and Type II Regions}
+
+Type I Region:\\
+
+Type II Region:\\
+
+Note: It is less important that you know which region is which. It is more important that you understand how to integrate over either type of region.\\
+
+Integrate the function $z = 2 x ^ 2 + 2 y$ over the region between the functions $y = cos \left( x \right)$ and $y = - cos \left( x \right)$ in the $x y$ plane, when $\frac{- \pi}{2} \leq x \leq \frac{\pi}{2}$. Interpret your results.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+\subsection{Plane Regions}
+
+Finding the volume over plane regions involves integrating over the appropriate Type I or Type II region.\\
+
+Find the volume enclosed by the cylinders $z = x ^ 2$, $y = x ^ 2$ and the planes $z = 0$, $y = 4$.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+\subsection{Reversing Order of Integration}
+
+As with double integrals over rectangular regions, it is often beneficial to reverse the limits of integration in order to simplify an integral.\\
+
+Evaluate the integral $\int ^ 1 _ 0 \int ^ 3 _ {3 y} 6 e ^ {x ^ 2} dx dy$ by reversing the order of integration.\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+\end{document}

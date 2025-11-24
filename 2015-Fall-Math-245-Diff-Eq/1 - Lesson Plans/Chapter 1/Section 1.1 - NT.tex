@@ -1,0 +1,199 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 1.1 - Definitions and Terminology \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand and apply new terms to classify differential equations (DEs) by type
+
+\item Understand that a solution to a DE is a function
+
+\item Given a solution and a DE, verify that the solution satisfies the DE
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Given: $y' \left( x \right) = y$\\
+
+Want: Solve the DE via separation of variables\\
+
+Solve:\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+%----------------------------------------------------------------------------------------
+%	Admin
+%----------------------------------------------------------------------------------------
+
+\section{Administration}
+
+This is an challenging course which will require a large volume of effort on your part. I fully expect you to be spending at least two hours outside of class studying and doing homework for every lesson. I have four basic expectations for your effort in this course:
+
+\begin{enumerate}
+
+\item (N)otes - Read the text before class. Take detailed notes on each section in the book.
+
+\item note(T)aker - Take notes and participate in class. I provide note-takers for each lesson. You will need to bring the note-takers, your book, and your computer to each class.
+
+\item (H)omework - Complete all homework after class. Write all problems out on paper and include them with your notes. I will collect and grade your non-WebWork homework.
+
+\item (S)tudy - Review the previous week's material over the weekend. Make a condensed note sheet with important formulas and theorems.
+
+\end{enumerate}
+
+I have a binder in my office with my notes, lesson plans, and homework solutions, and you are welcome to look at my binder any time.\\
+
+I encourage you to come in for EI early and often. This course can be difficult and overwhelming; however, with proper effort and a willingness to seek help, this course is a strong foundation to successful technical academics.\\
+
+A note on computers: Expect to use Mathematica heavily in this course; however, if we are not working in Mathematica in class, your computer is to be put away.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Definitions}
+
+\subsection{Type}
+
+Classify these DEs by type (Ordinary DE or Partial DE)
+
+\begin{enumerate}
+
+\item $y' = y$
+
+\item $y'' = x e^y$
+
+\item $x' + \left( x - y \right) y' = xy$
+
+\item $\frac{\partial y}{\partial x} + \frac{\partial ^2 y}{\partial t^2} = x y t + 8$
+
+\end{enumerate}
+
+\subsection{Order}
+
+Classify these DEs by order
+
+\begin{enumerate}
+
+\item $y' = y$
+
+\item $y'' = x e^y$
+
+\item $x' + \left( x - y \right) y' = xy$
+
+\item $\frac{\partial y}{\partial x} + \frac{\partial ^2 y}{\partial t^2} = x y t + 8$
+
+\end{enumerate}
+
+\subsection{Linearity}
+
+Classify these DEs by linearity
+
+\begin{enumerate}
+
+\item $y' = y$
+
+\item $y'' = x e^y$
+
+\item $x' + \left( x - y \right) y' = xy$
+
+\item $\frac{\partial y}{\partial x} + \frac{\partial ^2 y}{\partial t^2} = x y t + 8$
+
+\end{enumerate}
+
+\section{Solutions}
+
+Given: $y' = 2 x y^2$ and $y = f \left( x \right) = \frac{1}{4 - x^2}$\\
+
+Want: Verify that $y = f \left( x \right)$ is a solution to the given DE and find the interval of convergence\\
+
+Solve:
+
+\end{document}

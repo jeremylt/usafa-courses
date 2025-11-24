@@ -1,0 +1,111 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 (5/5/12)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker (http://www.howtotex.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Block I Review \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+\begin{enumerate}
+
+\item Show that the distance between the parallel planes $a x + b y + c z + d_1 = 0$ and $a x + b y + c z + d_2 = 0$ is
+
+\begin{center}
+
+$D=\frac{\lvert d_1 - d_2 \rvert}{\sqrt{a^2 + b^2 + c^2}}$
+
+\end{center}
+
+\item The position function of a spaceship is
+
+\begin{center}
+
+$\vec{r} \left( t \right) = \left( 3 + t \right) \hat{\imath} + \left( 2 + ln \left( t \right) \right) \hat{\jmath} + \left( 7 - \frac{4}{t^2 + 1} \right) \hat{k}$
+
+\end{center}
+
+and the coordinates of a space station are $ \left( 6, 4, 9 \right)$. The captain wants the spaceship to coast into the space station. When should the engines be turned off?
+
+\item Let $C$ be the curve of intersection of the parabolic cylinder $x^2 = 2 y$ and the surface $3 z = x y$. Find the exact length of $C$ from the origin to the point $\left( 6, 18, 36 \right)$.
+
+\item A wrench $30$ cm long lies along the positive $y$- axis and grips a bolt at the origin. A force is applied in the direction $\langle 0, 3, -4 \rangle$ at the end of the wrench. Find the magnitude of the force needed to supply $100$ Nm of torque to the bolt.
+
+\item Challenge Problem for Motivated Students (Above GR Level): Let $L_1$ be the line through the origin and the point $\left( 2, 0, -1 \right)$. Let $L_2$ be the line of intersection of the planes $\pi _1$ and $\pi _2$, where $\pi _1$ is the plane $x - y + 2 z + 1 = 0$ and $\pi _2$ is the plane through the points $\left( 3, 2, -1 \right)$, $\left( 0, 0, 1 \right)$, and $\left( 1, 2, 1 \right)$. Calculate the distance between $L_1$ and $L_2$.
+
+\item Suppose the trajectories of two particles are given by the vector functions
+
+\begin{center}
+
+$\vec{r_1} = \langle t^2, 7 t - 12, t^2 \rangle$  $\vec{r_2} = \langle 4 t, t^2, 5 t - 6 \rangle$
+
+\end{center}
+
+for $t \geq 0$. Do the particles collide?
+
+\item Suppose that all sides of a quadrilateral are equal in length and opposite sides are parallel. Show that the diagonals are perpendicular.
+
+\end{enumerate}
+
+\end{document}

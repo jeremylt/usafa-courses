@@ -1,0 +1,183 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 9.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[      5909,        173]
+NotebookOptionsPosition[      5477,        154]
+NotebookOutlinePosition[      5821,        169]
+CellTagsIndexPosition[      5778,        166]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Define", " ", "Three", " ", "Points"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Notice", " ", "that", " ", "vectors", " ", "are", " ", "defined", " ", 
+     "with", " ", 
+     RowBox[{
+      RowBox[{"{", "}"}], "'"}], 
+     RowBox[{"s", ".", " ", "Also"}], " ", "notice", " ", "that", " ", "I", 
+     " ", "used", " ", "\"\<;\>\"", " ", "to", " ", "supress", " ", "the", 
+     " ", "output", " ", "of", " ", "these", " ", "lines"}], " ", "*)"}], " ",
+    "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"a", "=", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "2", ",", "3"}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"b", "=", 
+     RowBox[{"{", 
+      RowBox[{"4", ",", "5", ",", "6"}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"c", "=", 
+     RowBox[{"{", 
+      RowBox[{"9", ",", "16", ",", "17"}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Form", " ", "Two", " ", "Vectors", " ", "From", " ", "These", " ", 
+     "Points"}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"ab", "=", 
+    RowBox[{"b", "-", "a"}]}], "\[IndentingNewLine]", 
+   RowBox[{"ac", "=", 
+    RowBox[{"c", "-", "a"}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Use", " ", "Cross", " ", "to", " ", "Make", " ", "an", " ", "Orthogonal",
+      " ", "Vector"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{"Notice", " ", "that", " ", "I", " ", 
+      RowBox[{"didn", "'"}], "t", " ", "supress", " ", "the", " ", "output", 
+      " ", "of", " ", "this", " ", 
+      RowBox[{"line", ".", " ", "Also"}], " ", "notice", " ", "that", " ", 
+      "Mathematica", " ", "functions", " ", "start", " ", "with", " ", 
+      "capitalized", " ", "letters", " ", "and", " ", 
+      RowBox[{
+       RowBox[{"use", " ", "[", "]"}], "'"}], "s", " ", "around", " ", "the", 
+      " ", 
+      RowBox[{"arguments", "."}]}], " ", "*)"}], " ", "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"v", "=", 
+    RowBox[{"Cross", "[", 
+     RowBox[{"ab", ",", "ac"}], "]"}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Use", " ", "Dot", " ", "to", " ", "Make", " ", "the", " ", "Equation", 
+     " ", "of", " ", "the", " ", "Plane"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+      RowBox[{
+      "Notice", " ", "that", " ", "I", " ", "wrapped", " ", "this", " ", "in",
+        " ", "a", " ", "Print", " ", 
+       RowBox[{"command", ".", " ", "Also"}], " ", "notice", " ", "that", " ",
+        "I", " ", "used", " ", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", "y", ",", "z"}], "}"}]}], "-", 
+      RowBox[{
+      "c", " ", "for", " ", "a", " ", "vector", " ", "in", " ", "the", " ", 
+       RowBox[{"plane", ".", " ", "I"}], " ", "could", " ", "have", " ", 
+       "used", " ", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", "y", ",", "z"}], "}"}]}], " ", "-", " ", 
+      RowBox[{"any", " ", "point", " ", "I", " ", "was", " ", 
+       RowBox[{"given", "."}]}]}], " ", "*)"}], " ", "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<Equation of the plane: \>\"", ",", " ", 
+     RowBox[{"Dot", "[", 
+      RowBox[{"v", ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"x", ",", "y", ",", "z"}], "}"}], "-", "c"}]}], "]"}], ",", 
+     " ", "\"\< = 0\>\""}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.598610686680301*^9, 3.5986110205383015`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3", ",", "3", ",", "3"}], "}"}]], "Output",
+ CellChangeTimes->{3.598610951919301*^9, 3.598611014233301*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"8", ",", "14", ",", "14"}], "}"}]], "Output",
+ CellChangeTimes->{3.598610951919301*^9, 3.5986110142363014`*^9}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", 
+   RowBox[{"-", "18"}], ",", "18"}], "}"}]], "Output",
+ CellChangeTimes->{3.598610951919301*^9, 3.598611014237301*^9}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Equation of the plane: \"\>", "\[InvisibleSpace]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "18"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "16"}], "+", "y"}], ")"}]}], "+", 
+    RowBox[{"18", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "17"}], "+", "z"}], ")"}]}]}], 
+   "\[InvisibleSpace]", "\<\" = 0\"\>"}],
+  SequenceForm[
+  "Equation of the plane: ", (-18) (-16 + $CellContext`y) + 
+   18 (-17 + $CellContext`z), " = 0"],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.5986109519273014`*^9, 3.598611014239301*^9}]
+}, Open  ]]
+},
+WindowSize->{1584, 1105},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"9.0 for Microsoft Windows (64-bit) (January 25, 2013)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 3794, 93, 432, "Input"],
+Cell[4376, 117, 147, 3, 31, "Output"],
+Cell[4526, 122, 151, 3, 31, "Output"],
+Cell[4680, 127, 168, 4, 31, "Output"],
+Cell[4851, 133, 610, 18, 23, "Print"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

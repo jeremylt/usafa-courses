@@ -1,0 +1,457 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     17636,        448]
+NotebookOptionsPosition[     16530,        406]
+NotebookOutlinePosition[     17058,        425]
+CellTagsIndexPosition[     17015,        422]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Math 243/253 Project", "Title",
+ CellChangeTimes->{{3.5758087627384915`*^9, 3.575808774214639*^9}},
+ TextAlignment->Center,
+ FontSize->24],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Block I: Vectors, Curves, and Surfaces\n",
+ StyleBox["Plot the possible envelope shapes.", "Text",
+  FontSize->14,
+  FontWeight->"Plain"]
+}], "Section",
+ CellChangeTimes->{{3.575808867600977*^9, 3.57580890953817*^9}, {
+  3.57580900424664*^9, 3.575809005107726*^9}, {3.575809072616476*^9, 
+  3.575809073183533*^9}, {3.5758094769049015`*^9, 3.5758094880530157`*^9}},
+ FontSize->18,
+ Background->GrayLevel[0.85]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Plot", " ", "Possible", " ", "Envelope", " ", "Shapes"}], " ", 
+   "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Animate", "[", 
+    RowBox[{
+     RowBox[{"ContourPlot3D", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         FractionBox[
+          SuperscriptBox["x", "2"], 
+          SuperscriptBox["a", "2"]], "+", 
+         FractionBox[
+          SuperscriptBox["y", "2"], 
+          SuperscriptBox["b", "2"]], "+", 
+         FractionBox[
+          SuperscriptBox["z", "2"], 
+          SuperscriptBox["a", "2"]]}], "\[Equal]", "1"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"z", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"a", ",", "0.01", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"b", ",", "0.01", ",", "1"}], "}"}], ",", " ", 
+     RowBox[{"AnimationRunning", "\[Rule]", "False"}]}], "]"}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{
+  3.575809129412155*^9, {3.5758092899172044`*^9, 3.575809378414053*^9}, {
+   3.5758094583390446`*^9, 3.575809458523063*^9}, {3.5758098139476023`*^9, 
+   3.575809826669874*^9}, {3.5758100933055353`*^9, 3.5758100965118556`*^9}, 
+   3.589032007206851*^9}],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`a$$ = 0.01, $CellContext`b$$ = 0.01, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{
+      Hold[$CellContext`a$$], 0.01, 1}, {
+      Hold[$CellContext`b$$], 0.01, 1}}, Typeset`size$$ = {
+    720., {390., 411.}}, Typeset`update$$ = 0, Typeset`initDone$$, 
+    Typeset`skipInitDone$$ = True, $CellContext`a$1813$$ = 
+    0, $CellContext`b$1814$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`a$$ = 0.01, $CellContext`b$$ = 0.01}, 
+      "ControllerVariables" :> {
+        Hold[$CellContext`a$$, $CellContext`a$1813$$, 0], 
+        Hold[$CellContext`b$$, $CellContext`b$1814$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      ContourPlot3D[$CellContext`x^2/$CellContext`a$$^2 + \
+$CellContext`y^2/$CellContext`b$$^2 + $CellContext`z^2/$CellContext`a$$^2 == 
+        1, {$CellContext`x, -1, 1}, {$CellContext`y, -1, 
+         1}, {$CellContext`z, -1, 1}], 
+      "Specifications" :> {{$CellContext`a$$, 0.01, 1, AnimationRunning -> 
+         False, AppearanceElements -> {
+          "ProgressSlider", "PlayPauseButton", "FasterSlowerButtons", 
+           "DirectionButton"}}, {$CellContext`b$$, 0.01, 1, AnimationRunning -> 
+         False, AppearanceElements -> {
+          "ProgressSlider", "PlayPauseButton", "FasterSlowerButtons", 
+           "DirectionButton"}}}, 
+      "Options" :> {
+       ControlType -> Animator, AppearanceElements -> None, DefaultBaseStyle -> 
+        "Animate", DefaultLabelStyle -> "AnimateLabel", SynchronousUpdating -> 
+        True, ShrinkingDelay -> 10.}, "DefaultOptions" :> {}],
+     ImageSizeCache->{808., {495., 506.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Animate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.5890320137735076`*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Block II: Partial Derivatives\n",
+ StyleBox["Optimize the envelope shape to minimize cost. Plot your optimized \
+envelope and calculate cost.", "Text",
+  FontSize->14,
+  FontWeight->"Plain"]
+}], "Section",
+ CellChangeTimes->{{3.575808890261243*^9, 3.575808910409257*^9}, {
+  3.5758096074199514`*^9, 3.575809617065916*^9}, {3.575809762207429*^9, 
+  3.575809769983206*^9}, {3.5759827835323296`*^9, 3.5759827951024866`*^9}},
+ FontSize->18,
+ Background->GrayLevel[0.85]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Object", " ", "Equation"}], " ", "-", " ", "Cost"}], " ", "*)"}],
+   "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"e", "=", 
+     SqrtBox[
+      RowBox[{"1", "-", 
+       FractionBox[
+        SuperscriptBox["a", "2"], 
+        SuperscriptBox["b", "2"]]}]]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"cost", "[", 
+      RowBox[{"a_", ",", "b_"}], "]"}], "=", 
+     RowBox[{
+      RowBox[{"20", "\[Pi]", " ", 
+       SuperscriptBox["a", "2"], " ", 
+       RowBox[{"(", 
+        RowBox[{"1", "+", 
+         FractionBox[
+          RowBox[{"b", 
+           RowBox[{"ArcSin", "[", "e", "]"}]}], 
+          RowBox[{"a", "e"}]]}], ")"}]}], "+", 
+      RowBox[{"20", "\[Pi]", " ", 
+       SuperscriptBox["a", "2"], " ", "b"}]}]}], ";"}], "\n", "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Constraint", " ", "Equation"}], " ", "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"(*", "  ", 
+     RowBox[{"Frame", " ", "Equations"}], " ", "*)"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"h", "=", 
+     FractionBox[
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"a", "-", "b"}], ")"}], "2"], 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"a", "+", "b"}], ")"}], "2"]]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"long", "[", 
+      RowBox[{"a_", ",", "b_"}], "]"}], "=", 
+     RowBox[{"\[Pi]", " ", 
+      RowBox[{"(", 
+       RowBox[{"a", "+", "b"}], ")"}], " ", 
+      RowBox[{"(", 
+       RowBox[{"1", "+", 
+        FractionBox[
+         RowBox[{"3", " ", "h"}], 
+         RowBox[{"10", "+", 
+          SqrtBox[
+           RowBox[{"4", "-", 
+            RowBox[{"3", " ", "h"}]}]]}]]}], ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ring", "[", 
+      RowBox[{"a_", ",", "b_", ",", "y_"}], "]"}], "=", 
+     RowBox[{"2", " ", "\[Pi]", " ", "a", " ", 
+      SqrtBox[
+       RowBox[{"1", "-", 
+        FractionBox[
+         SuperscriptBox["y", "2"], 
+         SuperscriptBox["b", "2"]]}]]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"frame", "[", 
+      RowBox[{"a_", ",", "b_"}], "]"}], "=", 
+     RowBox[{"2780", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"3", " ", 
+         RowBox[{"long", "[", 
+          RowBox[{"a", ",", "b"}], "]"}]}], "+", 
+        RowBox[{"ring", "[", 
+         RowBox[{"a", ",", "b", ",", 
+          FractionBox[
+           RowBox[{"0", " ", "b"}], "5"]}], "]"}], "+", 
+        RowBox[{"2", " ", 
+         RowBox[{"ring", "[", 
+          RowBox[{"a", ",", "b", ",", 
+           FractionBox[
+            RowBox[{"1", "b"}], "5"]}], "]"}]}], "+", 
+        RowBox[{"2", " ", 
+         RowBox[{"ring", "[", 
+          RowBox[{"a", ",", "b", ",", 
+           FractionBox[
+            RowBox[{"2", " ", "b"}], "5"]}], "]"}]}], "+", 
+        RowBox[{"2", " ", 
+         RowBox[{"ring", "[", 
+          RowBox[{"a", ",", "b", ",", 
+           FractionBox[
+            RowBox[{"3", " ", "b"}], "5"]}], "]"}]}], "+", 
+        RowBox[{"2", " ", 
+         RowBox[{"ring", "[", 
+          RowBox[{"a", ",", "b", ",", 
+           FractionBox[
+            RowBox[{"4", " ", "b"}], "5"]}], "]"}]}]}], ")"}], " ", 
+      FractionBox["1", "2"], 
+      SuperscriptBox[
+       RowBox[{"(", 
+        FractionBox["1", "2"], ")"}], "2"]}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"(*", " ", "Lift", " ", "*)"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"lift", "[", 
+      RowBox[{"a_", ",", "b_"}], "]"}], "=", 
+     RowBox[{
+      RowBox[{"1.114", " ", 
+       FractionBox["4", "3"], "\[Pi]", 
+       SuperscriptBox["a", "2"], "b"}], "-", 
+      RowBox[{"frame", "[", 
+       RowBox[{"a", ",", "b"}], "]"}]}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{
+  3.5758091374259567`*^9, {3.5758098319574027`*^9, 3.57580986003021*^9}, {
+   3.575810111038308*^9, 3.57581011136034*^9}, {3.575810435319733*^9, 
+   3.5758104493251333`*^9}, {3.5758105088600864`*^9, 
+   3.5758105142476254`*^9}, {3.5758105656067605`*^9, 
+   3.5758107585500526`*^9}, {3.575820004114993*^9, 3.575820050257318*^9}, {
+   3.575820101615053*^9, 3.57582021265557*^9}, {3.575820247892789*^9, 
+   3.5758205743764114`*^9}, {3.5758206064697256`*^9, 
+   3.5758206127105255`*^9}, {3.5758207332983837`*^9, 3.575820745373884*^9}, {
+   3.5758208645171213`*^9, 3.575820974356722*^9}, {3.575889210302969*^9, 
+   3.5758893814680843`*^9}, {3.575889419903927*^9, 3.575889655819516*^9}, {
+   3.5758897546664*^9, 3.5758897891648493`*^9}, {3.5758898256564984`*^9, 
+   3.5758899100189333`*^9}, {3.575889944396371*^9, 3.5758899495928907`*^9}, {
+   3.575897867261354*^9, 3.575897978395689*^9}, {3.5758980849486885`*^9, 
+   3.575898371502689*^9}, {3.575898408926689*^9, 3.5758984261066885`*^9}, {
+   3.575898532044835*^9, 3.575898595549185*^9}, 3.575898641518781*^9, {
+   3.5758987072323523`*^9, 3.5758988046940975`*^9}, {3.5758988844360704`*^9, 
+   3.575898915160143*^9}, {3.575898968891909*^9, 3.5758990496629095`*^9}, {
+   3.5758992982854557`*^9, 3.575899391255752*^9}, 3.5758995601346383`*^9, {
+   3.5758995921078353`*^9, 3.5758996037179966`*^9}, {3.575899653779002*^9, 
+   3.575899676854309*^9}, {3.575900396258486*^9, 3.575900455789486*^9}, {
+   3.5759005160684853`*^9, 3.5759005203584857`*^9}, 3.5759022292002788`*^9, {
+   3.5759023635922785`*^9, 3.5759023773022785`*^9}, {3.575902434461279*^9, 
+   3.575902490893279*^9}, {3.5759026282754407`*^9, 3.575902656979311*^9}, {
+   3.575902725302142*^9, 3.575902726892301*^9}, {3.5759037489495015`*^9, 
+   3.5759037911057167`*^9}, {3.575903875415147*^9, 3.5759038844310484`*^9}, {
+   3.575903932833888*^9, 3.575904013999004*^9}, {3.575904058778074*^9, 
+   3.575904189296074*^9}, 3.5759042536470737`*^9, {3.57590721054465*^9, 
+   3.575907212226818*^9}, {3.5759073613367276`*^9, 3.575907417525346*^9}, {
+   3.5759074828048735`*^9, 3.575907548518444*^9}, {3.5759075804166336`*^9, 
+   3.575907612569848*^9}, {3.5759076957391644`*^9, 3.575907699439534*^9}, {
+   3.5759077650970993`*^9, 3.5759077689354835`*^9}, {3.575907809856575*^9, 
+   3.575908403918659*^9}, {3.5759084757846594`*^9, 3.5759085473066597`*^9}, {
+   3.575908605326659*^9, 3.5759087030196595`*^9}, {3.575908734958659*^9, 
+   3.575908873167905*^9}, {3.575908913392927*^9, 3.5759090030968966`*^9}, {
+   3.575909049368523*^9, 3.5759091150830936`*^9}, {3.5759091956051455`*^9, 
+   3.5759092248540697`*^9}, {3.5759092708316674`*^9, 3.575909312979882*^9}, {
+   3.575909367648348*^9, 3.5759094722238045`*^9}, {3.5759095169052725`*^9, 
+   3.575909541543736*^9}, {3.575909637283309*^9, 3.575909714712051*^9}, {
+   3.575909854424021*^9, 3.575910009793556*^9}, 3.5759110874133167`*^9, {
+   3.5759148251600685`*^9, 3.5759148254791*^9}, {3.5759148643129835`*^9, 
+   3.57591493258681*^9}, {3.5759149672002707`*^9, 3.5759149685504055`*^9}, {
+   3.5759771692619257`*^9, 3.5759771748944893`*^9}, {3.5759775475597515`*^9, 
+   3.5759776190449*^9}, {3.575977716725667*^9, 3.5759777185808525`*^9}, {
+   3.575977999706962*^9, 3.5759780212721186`*^9}, {3.575978578396139*^9, 
+   3.575978578457139*^9}, {3.575978736875139*^9, 3.5759789486281395`*^9}, {
+   3.5759791417931395`*^9, 3.575979175117139*^9}, {3.575979277329139*^9, 
+   3.575979300831139*^9}, {3.575979769853992*^9, 3.5759797789429007`*^9}, {
+   3.5759804645484543`*^9, 3.5759804668286824`*^9}, {3.5759805626892676`*^9, 
+   3.575980573665365*^9}, {3.5759806849504924`*^9, 3.5759806918451815`*^9}, {
+   3.5759808618261786`*^9, 3.575980864673463*^9}, {3.5759812063156233`*^9, 
+   3.575981209156908*^9}, {3.5759814006740575`*^9, 3.575981409846975*^9}, {
+   3.575981469583948*^9, 3.575981545332522*^9}, {3.5759816246144495`*^9, 
+   3.575981655501538*^9}, {3.5759824984238214`*^9, 3.5759825244154205`*^9}, {
+   3.5762368319394627`*^9, 3.5762368878964624`*^9}, {3.5762369749034624`*^9, 
+   3.576237230827462*^9}, 3.5762373187344627`*^9, {3.5762374035044622`*^9, 
+   3.5762374977154627`*^9}, {3.5762375586064625`*^9, 3.576237619025462*^9}, {
+   3.5762380973114624`*^9, 3.5762381098284626`*^9}, {3.576238219327462*^9, 
+   3.5762382316924624`*^9}, 3.5762384124024625`*^9, 3.5762384661594625`*^9, {
+   3.5762387057534623`*^9, 3.576238720419462*^9}, 3.5762388320104623`*^9, {
+   3.5762389150674624`*^9, 3.5762389939504623`*^9}, {3.5762390456884623`*^9, 
+   3.5762390457584624`*^9}, 3.576239236320462*^9, {3.5762394546524625`*^9, 
+   3.576239458801462*^9}, {3.576239581579462*^9, 3.5762395816354623`*^9}, 
+   3.5762397518824625`*^9, 3.576240588900462*^9, 3.576240726242462*^9, 
+   3.5762407818324623`*^9, {3.5762421591334624`*^9, 3.576242161421462*^9}, {
+   3.580571570889491*^9, 3.580571572971491*^9}, {3.5805716164321833`*^9, 
+   3.5805716169452353`*^9}, 3.587395335711591*^9, {3.5926760533612995`*^9, 
+   3.5926760556442995`*^9}, 3.5928285024044228`*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Block III: Multiple Integrals\n",
+ StyleBox["Adjust the calculations to account for the fins. Plot your \
+optimized envelope and calculate cost.", "Text",
+  FontSize->14,
+  FontWeight->"Plain"]
+}], "Section",
+ CellChangeTimes->{{3.575808905353752*^9, 3.575808927457962*^9}, {
+   3.575809638837093*^9, 3.575809649075116*^9}, {3.5758097724874563`*^9, 
+   3.5758097800802155`*^9}, {3.575915062648815*^9, 3.5759150707686267`*^9}, 
+   3.575982803166293*^9},
+ FontSize->18,
+ Background->GrayLevel[0.85]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.580571586928491*^9, 3.580571587563491*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Specifications:\n",
+ StyleBox["Summarize the specifications of your design.",
+  FontSize->14,
+  FontWeight->"Plain"]
+}], "Section",
+ CellChangeTimes->{{3.5762421232454624`*^9, 3.5762421311774626`*^9}, {
+  3.5762471025614624`*^9, 3.5762471694484625`*^9}},
+ Background->GrayLevel[0.85]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.580571591952491*^9, 3.580571592595491*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Documentation:\n",
+ StyleBox["Document all resources used.",
+  FontSize->14,
+  FontWeight->"Plain"]
+}], "Section",
+ CellChangeTimes->{{3.5759825861825967`*^9, 3.5759826103560133`*^9}, {
+  3.5762471730244627`*^9, 3.5762471780084624`*^9}},
+ Background->GrayLevel[0.85]],
+
+Cell["\<\
+Prolate Ellipsoid Surface Area and Volume: \
+http://en.wikipedia.org/wiki/Prolate_spheroid
+Ellipse Circumference Approximation: http://en.wikipedia.org/wiki/Ellipse
+Lifting Capability of Helium: http://en.wikipedia.org/wiki/Lifting_gas
+Density of 2024 Aluminum Alloy: http://en.wikipedia.org/wiki/2024_aluminum
+Hindenburg Class Airship: \
+http://en.wikipedia.org/wiki/Hindenburg_class_airship\
+\>", "Text",
+ CellChangeTimes->{{3.5759826191968975`*^9, 3.5759827368296595`*^9}, {
+   3.576238157051462*^9, 3.5762381960644627`*^9}, 3.5805715976644907`*^9}]
+}, Open  ]]
+}, Open  ]]
+},
+PrintingStyleEnvironment->"Condensed",
+WindowSize->{1280, 1002},
+WindowMargins->{{Automatic, -1288}, {Automatic, -65}},
+PrintingPageRange->{Automatic, Automatic},
+Magnification:>FEPrivate`If[
+  FEPrivate`Equal[FEPrivate`$VersionNumber, 6.], 2., 2. Inherited],
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 144, 3, 136, "Title"],
+Cell[CellGroupData[{
+Cell[748, 29, 427, 10, 183, "Section"],
+Cell[CellGroupData[{
+Cell[1200, 43, 1469, 40, 222, "Input"],
+Cell[2672, 85, 2444, 48, 1033, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5165, 139, 484, 11, 221, "Section"],
+Cell[5652, 152, 8882, 189, 1021, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14571, 346, 515, 12, 221, "Section"],
+Cell[15089, 360, 92, 1, 57, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[15218, 366, 302, 8, 184, "Section"],
+Cell[15523, 376, 92, 1, 57, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[15652, 382, 285, 8, 184, "Section"],
+Cell[15940, 392, 562, 10, 187, "Text"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,149 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 15.1 Double Integrals Over Rectangles\\ Section 15.2 Iterated Integrals \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Explain the geometric representation of single and double integrals.
+
+\item Interpret double integrals relating to volume as an infinite sum of height over an area (a direct generalization of single-variable Reimann sums).
+
+\item Evaluate double integrals with iterated techniques by hand.
+
+\item Explain that Fubini's Theorem allows for the order of integration to be switched only if the limits of integration are modified.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+I imagine that the computation of double integrals is a fairly natural process. Evaluate the following double integrals:\\
+
+\begin{enumerate}
+
+\item $\int _ 0 ^ 5 \int _ 0 ^ 5 \left( x ^ 4 y ^ 4 \right) dy dx =$\\
+
+\item $\int _ 0 ^ {2 \pi} \int _ 0 ^ \pi \left( sin \left( x \right) cos \left( y \right) \right) dx dy =$\\
+
+\item $\int ^ 2 _ 1 \int ^ 3 _ 1 \left( e ^ x ln \left( y \right) \right) dx dy =$\\
+
+\item $\int ^ \pi _ 0 \int ^ 3 _ 1 \left( x sin \left( x y \right) \right) dy dx =$
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Double Integrals Over Cartesian Rectangles}
+
+Now that we are confident in our computational capabilities, let's focus on why double integrals work.
+
+\subsection{Geometric Significance}
+
+The geometric significance of a two dimensional integral is area under the curve. The geometric significance of a three dimensional integral is the natural extension:\\
+
+The two dimensional Reiemann sum adds an infinite number of infinitesimal changes in input lengths multiplied by function values, representing infinite infinitesimally small rectangles of area.\\
+
+The three dimensional Reiemann sum adds an infinite number of infinitesimal changes in input \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore  multiplied by function values, representing infinite infinitesimally small  \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore   of \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore \textunderscore .\\
+
+Understanding this concept helps helps approximate double integrals based upon discrete data or apply double integrals to a variety of contexts.
+
+\subsection{Fubini's Theorem}
+
+The book mentions Fubini's Theorem. What does Fubini's Theorem allow us to do?\\
+
+$ $\\
+
+Note: Take notice of the conditions imposed upon Fubini's Theorem. The conditions imposed insure that the integrand is 'well behaved' enough for Fubini's Theorem to work.\\
+
+If appropriate, simply the following double integrals by switching the limits of integration; then evaluate the double integrals.\\
+
+\begin{enumerate}
+
+\item $\int ^ 1 _ 0 \int ^ 1 _ 0 \left( v \left( u + v ^ 2 \right) ^ 4 \right) du dv =$\\
+
+\item $\int ^ 0 _ 1 \int ^ 1 _ 0 \left( y e ^ {x y} \right) dy dx =$\\
+
+\item $\int ^ 9 _ 1 \int ^ 3 _ 1 \frac{ln \left( x \right)}{x y} dx dy =$
+
+\end{enumerate}
+
+\end{document}

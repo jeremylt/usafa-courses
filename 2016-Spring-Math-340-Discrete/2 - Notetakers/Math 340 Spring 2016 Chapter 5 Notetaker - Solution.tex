@@ -1,0 +1,471 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{multirow}
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 5 - Combinatorics \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+In this chapter we will focus on combinatorics, the study of counting.
+
+%----------------------------------------------------------------------------------------
+%	Section 5.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 5.1 - Introduction}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Permutation - An ordered list with no repetitions
+
+\item $P \left( n, r \right)$ - The number of $r$ element permutations of a set of $n$ elements
+
+\item Set - An unordered list with no repetitions
+
+\item $C \left( n, r \right)$ - The number of $r$ element subsets of a set of $n$ elements
+
+\item Ordered List - Finite sequence of objects in which number and order is important
+
+\item Unordered List - Finite sequence of objects in which number is important and order is not important
+
+\end{enumerate}
+
+Consider the question (straight from the book, but it really illuminates the distinctions in this chapter) of handing out prizes. How many ways can I hand out two prizes to the section?\\
+
+The answer, in true mathematical sense, is that it depends. Can one person get two prizes (is repetition allowed?) and are the prizes different (does order matter?)?\\
+
+This leads to the four basic types of questions we will be answering in this chapter:\\
+
+\begin{tabular}{c|c|c|c|}
+
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{Order matter?}\\
+
+\cline{3-4}
+
+\multicolumn{2}{c|}{} & Yes & No\\
+
+\cline{2-4}
+
+\multicolumn{1}{c|}{Repetitions} & Yes & Ordered list & Unordered list\\
+
+\cline{2-4}
+
+\multicolumn{1}{c|}{allowed?} & No & Permutation & Set\\
+
+\cline{2-4}
+
+\end{tabular}
+
+~\\
+
+Get together with a couple of friends and list out the different ways to hand out two prizes for $5$ people for each of the $4$ different scenarios above.
+
+\begin{enumerate}
+
+\item Ordered list - One person can earn both prizes and the prizes are different - 25 results $\lbrace aa, ab, ac, ad, ae, ba, bb, bc, bd, be, ca, cb, cc, cd, ce, da, db, dc, dd, de, ea, eb, ec, ed, ee \rbrace$
+
+\item Unordered list - One person can earn both prizes and the prizes are the same - 15 results $\lbrace aa, ab, ac, ad, ae, bb, bc, bd, be, cc, cd, ce, dd, de, ee \rbrace$
+
+\item Permutation - One person cannot earn both prizes and the prizes are different - 20 results $\lbrace ab, ac, ad, ae, ba, bc, bd, be, ca, cb, cd, ce, da, db, dc, de, ea, eb, ec, ed \rbrace$
+
+\item Set - One person cannot earn both prizes and the prizes are the same - 10 results $\lbrace ab, ac, ad, ae, bc, bd, be, cd, ce, de \rbrace$
+
+\end{enumerate}
+
+As you no doubt noticed, enumerating the possibilities is a very difficult way to determine how many ways something can happen. Fortunately, we will discuss shortcuts in this chapter.\\
+
+This chapter will focus on how to count, but we will occasionally look at some counting arguments. We will look at how these questions are similar rather than how to solve these questions. That will come later. Consider the following examples of combinatorial equivalence:\\
+
+How many ways can I arrange the letters of "CAT"?\\
+
+How many ways can I give three unique prizes to three different people, Cathy, Alice, and Tom, if no person receives more than one prize?\\
+
+This is a reasonably obvious example of combinatorial equivalence. Let's consider a more interesting example:\\
+
+How many ways can I select $25$ different integers from the range of $1$ to $28$ inclusive?\\
+
+How many ways can I select $3$ different integers from the range of $1$ to $28$ inclusive?\\
+
+We will see this equivalence when we learn how to count sets. Lastly, consider this example:\\
+
+How many ways can I buy $28$ apples, bananas, and clementines if I must purchase at least one of each?\\
+
+How many two element subsets are there of the set of all integers from $1$ to $27$?
+
+\section{Section 5.2 - Basic Rules for Counting}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Rule of Products - If each entry in a list can be created by first selecting one of $x$ objects and then one of $y$ objects, then the list has a total of $x y$ entries.
+
+\item Rule of Sums - If the list to count can be split into two disjoint pieces of size $x$ and $y$, then the original list has $x + y$ entries.
+
+\item Inclusion Exclusion Principle - If the list to count can be split into two pieces of size $x$ and $y$, and the pieces have $z$ objects in common, then the original lest has $x + y - z$ entries.
+
+\item $P \left( n, r \right)$ - $P \left( n, r \right) = \frac{n!}{\left( n - r \right)!}$
+
+\end{enumerate}
+
+This section focuses upon counting ordered lists and permutations, as that will help provide the basis for the rest of the counting in this chapter. We will use combinatorial equivalence to help us understand the rule of products, which is the basis of how to count permutations.\\
+
+Consider the following example:\\
+
+How many ordered pairs are in the set $A \times B$ (i.e. what is $n \left( A \times B \right)$) when $A$ is the set of all squadrons and $B$ is the set of aircraft on the terrazzo?\\
+
+As we saw in Chapter 3, $n \left( A \times B \right) = n \left( A \right) n \left( B \right)$, so in this case $n \left( A \times B \right) = 20 \cdot 4 = 80$.\\
+
+How many ways can I randomly select one squadron to clean one of the aircraft on the terrazzo?\\
+
+That would be the same result, $80$ ways.\\
+
+The example is perhaps a bit contrived, but it draws the parallel between the cardinality of Cartesian products and the number of ways for two independent events to occur in order, as order matters for both Cartesian products and permutations. Thinking about the problem in the correct context can make the problem easier to solve. Consider the following example in this light:\\
+
+How many ways are there to generate unique five character alphanumeric codes, with repetition?\\
+
+There are $36$ possible characters, so there are $36^5$ different unique alphanumeric codes.\\
+
+How many ways are there to generate unique five character alphanumeric codes, without repetition?\\
+
+Hint: For the second question, consider how many options are left for the second character after the first character has been selected?\\
+
+The first character has $36$, but the second character has $35$ options, and so on. There are therefore $36 \cdots 35 \cdot 34 \cdot 33 \cdot 32$ unique alphanumeric codes if the characters are not repeated.\\
+
+How many ways are there to generate unique six character alphanumeric codes, without repetition?\\
+
+There are $36 \cdots 35 \cdot 34 \cdot 33 \cdot 32 \cdot 31$ unique alphanumeric codes if the characters are not repeated.\\
+
+How many ways are there to select $r$ objects from a set of $n$ objects, if order matters and repetition is allowed? That is to say, how many ordered lists of length $r$ can be formed from a set of $n$ objects?\\
+
+In this case, we will have $r^n$ options.\\
+
+How many ways are there to select $r$ objects from a set of $n$ objects, if order matters and repetition is not allowed? That is to say, how many permutations of length $r$ can be formed from a set of $n$ objects?\\
+
+In this case, we will have $\frac{n!}{\left( n - r \right)!}$ options.
+
+Now let us consider the rule of sums. If we can break our counting problem into two (or more) non-overlapping subproblems, then the total count will be the sum of the counts in the subproblems. An example will help make this clear:\\
+
+How many different integers from $1$ to $1,000$ can be formed by unique even digits?\\
+
+There are three relevant cases, $1$ digit, $2$ digit, and $3$ digit numbers. There are $5$ one digit numbers consisting of even digits, $5 \cdot 4$ two digit numbers consisting of even digits, and $5 \cdot 4 \cdot 3$ three digit numbers consisting of even digits. Therefore, there are $5 + 20 + 60 = 85$ different integers from $1$ to $1,000$ that can be formed by unique even digits.\\
+
+Recall that we can find the total number of items in a union of non-disjoint sets if we use the inclusion exclusion principle. How many integers between $1$ and $1,000$ are multiples of $2$ or $3$?\\
+
+There are $n \left( A \right) + n \left( B \right) - n \left( A \cap B \right)$ or $\lfloor \frac{1000}{2} \rfloor + \lfloor \frac{1000}{3} \rfloor - \lfloor \frac{1000}{6} \rfloor = 667$.\\
+
+Of course, this isn't the only set theory idea that helps us with counting. Consider this example:\\
+
+How many ways are there to generate unique five character alphanumeric codes, with repetition, if no code can have five of the same character?\\
+
+In this case, we have $n \left( U \right) - n \left( A' \right)$ or $36^5 - 36$ different options.\\
+
+(Wow, we are reviewing cross products, cardinality of sets, the inclusion exclusion principle, and compliments all in one lesson. Isn't this notetaker doing a masterful job connecting course content and motivating you to review and study for the final?)
+
+\section{5.3 - Combinations and the Binomial Theorem}
+
+Definition:
+
+\begin{enumerate}
+
+\item $C \left( n, r \right)$ - $C \left( n, r \right) = \frac{n!}{\left( n - r \right)! r!}$
+
+\end{enumerate}
+
+Last time we counted permutations. This time we will count sets.\\
+
+The book brings up equivalence relations in an interesting way to help us understand how to count sets. We will consider an example and then extrapolate.\\
+
+How many three element subsets are there of the set $\lbrace 1, 2, 3, 4, 5 \rbrace$?\\
+
+There are $\frac{5!}{3!}\frac{1}{6}$ or $\frac{5!}{3!2!}$ possible three element subsets.\\
+
+Notice that starting with how many three element permutations can be formed from the set is reasonable, but order doesn't matter in subsets, so we need to account for the duplication from the alternate presentations of the same subset.\\
+
+More generally, consider the following questions:\\
+
+How many $r$ element permutations can be formed from a $n$ element set?\\
+
+$P \left( n, r \right) = \frac{n!}{\left( n - r \right)!}$\\
+
+How many $r$ element permutations can be formed from a $r$ element subset? (These would be the equivalent elements of the $r$ permutations when order no longer matters!)\\
+
+$P \left( r, r \right) = \frac{r!}{\left( r - r \right)!}$\\
+
+How many $r$ element subsets can be formed from a $n$ element set?\\
+
+$C \left( n, r \right) = \frac{n!}{\left( n - r \right)! r!}$\\
+
+Tangible example: How many ways can we select three puppies from all $28$ puppies at the pound?\\
+
+$C \left( 28, 3 \right) = \frac{28!}{25! 3!}$\\
+
+Let's combine this new counting idea with ideas from last section:\\
+
+How many ways can we select three puppies and two kittens from all $28$ puppies and $40$ kittens at the pound?\\
+
+$C \left( 28, 3 \right) C \left( 40, 2 \right) = \frac{28!}{25! 3!} \frac{40!}{38! 2!}$\\
+
+How many ways could I make a 5 character alphanumeric access code, without repetition, with either two or three letters, and the order of the characters does not matter. (These Air Force password requirements are getting more bizarre all the time!)\\
+
+$C \left( 26, 2 \right) C \left( 10, 3 \right) + C \left( 26, 3 \right) C \left( 10, 2 \right) = \frac{26!}{24! 2!} \frac{10!}{7! 3!} + \frac{26!}{23! 3!} \frac{10!}{8! 2!}$\\
+
+This last example is less obvious, but it still is tied to the same ideas:\\
+
+What is the coefficient of $x^3$ in $\left( 1 + x \right)^5$? How does this relate to the problem we started the section with?\\
+
+The coefficient is $10$, because there are $C \left( 5, 3 \right) = 10$ ways to select $3$ $x$s to multiply.\\
+
+What is the coefficient of $x^r$ in $\left( 1 + x \right)^n$? Why?\\
+
+The coefficient is $C \left( n, r \right)$ because that is how many ways we can select $r$ of the $n$ $x$s to multiply together.\\
+
+This will launch me on a brief excursion that will help us review induction:\\
+
+Pascal's Triangle is related to the Binomial Theorem, as you see the coefficient values, that is the values of $C \left( n, r \right)$ showing up in the triangle.\\
+
+\begin{centering}
+
+\begin{tabular}{rccccccccccc}
+$n=0$:& &    &    &    &    &  1\\\noalign{\smallskip\smallskip}
+$n=1$:& &    &    &    &  1 &    &  1\\\noalign{\smallskip\smallskip}
+$n=2$:& &    &    &  1 &    &  2 &    &  1\\\noalign{\smallskip\smallskip}
+$n=3$:& &    &  1 &    &  3 &    &  3 &    &  1\\\noalign{\smallskip\smallskip}
+$n=4$:& &  1 &    &  4 &    &  6 &    &  4 &    &  1\\\noalign{\smallskip\smallskip}
+$\dots$\\\noalign{\smallskip\smallskip}
+$n = n$:& $C \left( n, 0 \right)$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $C \left( n, n \right)$\\\noalign{\smallskip\smallskip} 
+\end{tabular}\\
+
+\end{centering}
+
+Notice that $C \left( n, k \right) + C \left( n, k + 1 \right) = C \left( n + 1 , k + 1 \right)$. We can prove this with more time than I want to spend here right now.\\
+
+With this fact, we can prove that for all $n \geq 2$, $C \left( 2, 2 \right) + C \left( 3, 2 \right) + \cdots + C \left( n, 2 \right) = C \left( n + 1, 3 \right)$.\\
+
+I know what you are thinking! This is obviously an induction proof and you are obviously reminding us of critical course material that will be on the final! Yes! Yes it is and yes I am!\\
+
+Proof: For all $n \geq 2$, $C \left( 2, 2 \right) + C \left( 3, 2 \right) + \cdots + C \left( n, 2 \right) = C \left( n + 1, 3 \right)$. We will prove this by induction.\\
+
+First the base case. When $n = 2$, $C \left( 2, 2 \right) = 1$ and $C \left( 3, 3 \right) = 1$. Therefore, $C \left( 2, 2 \right) + \cdots + C \left( n, 2 \right) = C \left( 2 + 1, 3 \right)$ for $n = 2$ and the base case holds.\\
+
+Now the induction. We assume that $C \left( 2, 2 \right) + \cdots + C \left( n - 1, 2 \right) = C \left( n, 3 \right)$ for some $n \geq 3$. Substituting, we can see that $C \left( 2, 2 \right) + \cdots + C \left( n - 1, 2 \right) + C \left( n, 2 \right) = C \left( n, 3 \right) + C \left( n, 2 \right)$. Therefore, by our observation above, we see that $C \left( 2, 2 \right) + \cdots + C \left( n, 2 \right) = C \left( n + 1, 3 \right)$. Therefore, the inductive case holds.\\
+
+The statement holds true for the base case and the inductive case. Therefore, by the principle of mathematical induction, for all $n \geq 2$, $C \left( 2, 2 \right) + C \left( 3, 2 \right) + \cdots + C \left( n, 2 \right) = C \left( n + 1, 3 \right)$. $\blacksquare$
+
+\section{5.4 - Binary Sequences}
+
+In this section, we will cover the last remaining of our four original categories, unordered lists.\\
+
+In order to explore this, we will again consider combinatorial equivalence.\\
+
+How are the following three questions similar?\\
+
+How many ways can I purchase $10$ fruit from an unlimited selection of apples, bananas, and clementines?\\
+
+How many natural number solutions are there to the equation $x + y + z = 10$?\\
+
+How many binary numbers consist of $10$ $0$s and $2$ $1$s?\\
+
+They all talk about creating $3$ groups out of $10$ objects. Either three groups of fruit, three groups of $1$s or three groups of $0$s.\\
+
+This third question will help us understand how to answer the first. The third question can be restated as: How many $12$ digit binary numbers have exactly $2$ zeros?\\
+
+In this case, we need to choose two digits out of the $12$ digits to be $1$s. How can we do this?\\
+
+$C \left( 12, 2 \right) = \frac{12!}{10! 2!}$\\
+
+More broadly, how many binary numbers of length $n + \left( r - 1 \right)$ with $r$ $0$s are there? How many unordered lists of length $r$ with $n$ selections to choose from are there?\\
+
+$C \left( n + r - 1, r \right) = \frac{\left( n + r - 1 \right) !}{\left( n - 1 \right)! r!}$\\
+
+Two quick examples will help us cement these ideas before we summarize what we've covered in this chapter so far:\\
+
+How many possible ways can I select a committee of $9$ cadets from the $40$ squadrons if I only care about which squadrons are represented and by how many cadets?\\
+
+$C \left( 10 + 9 - 1, 9 \right) = \frac{\left( 10 + 9 - 1 \right) !}{\left( 40 - 1 \right)! 9!}$\\
+
+How many possible ways can we purchase $10$ pieces of fruit from apples, bananas, and clementines when we must purchase at least $2$ clementines?\\
+
+$C \left( 3 + \left( 10 - 2 \right) - 1, \left( 10 - 2 \right) \right) = \frac{\left( 3 + \left( 10 - 2 \right) - 1 \right) !}{\left( 3 - 1 \right)! \left( 10 - 2 \right)!}$\\
+
+These are the four types of counting in this chapter:\\
+
+\begin{tabular}{c|c|c|c|}
+
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{Order matter?}\\
+
+\cline{3-4}
+
+\multicolumn{2}{c|}{} & Yes & No\\
+
+\cline{2-4}
+
+\multicolumn{1}{c|}{ } & Yes & Ordered list & Unordered list\\
+
+\multicolumn{1}{c|}{Repetitions} & & $ $ & $ $ \\
+
+\cline{2-4}
+
+\multicolumn{1}{c|}{allowed?} & No & Permutation & Set\\
+
+\multicolumn{1}{c|}{ } & & $ $ & $ $\\
+
+\cline{2-4}
+
+\end{tabular}
+
+~\\
+
+How many different outcomes are possible from rolling a six sided die four times? How many of those rolls sum to $14$?\\
+
+There are $6^4$ possible results from rolling a six sided die four times. For the second part, realize that $w + x + y + z = 14$, where each roll is at least $1$ is equivalent to $w + x + y + z = 10$, where each roll is at least $0$. There are $C \left( 10 + 4 - 1, 4 - 1 \right)$ different ways to solve this equation. However, note that $w, x, y, z$ cannot be greater than $6$ in the first case. There can be at most one variable at a time that has more than $6$, so we need to count all of the combinations that have to large of a result from an individual dice roll. There are $C \left( \left( 10 - 6 \right) + 4 - 1, 4 - 1 \right)$ different ways to have a single die with more than $6$ as a result. Thus, there are $4 \cdot C \left( \left( 10 - 6 \right) + 4 - 1, 4 - 1 \right)$ different ways that we counted invalid results. Thus, there are $C \left( 10 + 4 - 1, 4 - 1 \right) - 4 \cdot C \left( \left( 10 - 6 \right) + 4 - 1, 4 - 1 \right)$ different ways to get rolls that sum to $14$.\\
+
+The next two sections will focus upon applications.
+
+\section{5.5 - Recursive Counting}
+
+In these two sections we will focus upon counting and recursion.\\
+
+Let's start out on the bunny slopes by looking at recursively defining our counting formulas from the previous sections.\\
+
+Recursively define the number of ways to select an ordered list of length $r$ from $n$ possible items.\\
+
+$a_r = n \cdot a_{n - 1}, a_0 = 1$\\
+
+Recursively define the number of ways to select a permutation of length $r$ from $n$ possible items. How can we relate to a previous case?\\
+
+$a_{n, r} = n \cdot a_{n - 1, r - 1}, a_{x, 0} = 1$\\
+
+Recursively define the number of ways to select a combination of length $r$ from $n$ possible items. What happens if we do or do not include the last item in the set?\\
+
+$a_{n, r} = a_{n - 1, r} + a_{n - 1, r - 1}, a_{0, x} = 0, a_{x, 0} = 1$\\
+
+Finally, recursively define the number of ways to select an unordered list of $r$ items from $n$ types of possible items. Think of your previous result!\\
+
+$a_{n, r} = a_{n - 1, r} + a_{n, r - 1}, a_{0, x} = 1, a_{x, 0} = 1$\\
+
+Now let's consider a couple of practical exercises.\\
+
+First, consider the Towers of Hanoi problem. You have $n$ disks of different sizes on three pegs. Originally the disks all start on a single peg, in order from largest to smallest. How many moves are required to move the disks from one peg to another peg and keep them in largest to smallest order, while never placing a larger disk on top of a smaller disk?\\
+
+How can this problem be solved recursively?\\
+
+First the top $n - 1$ disks need to be moved to the center peg. This takes $a_{n - 1}$ moves. Then the bottom disk needs to be moved to the right peg, $1$ move. Finally, the top $n - 1$ disks need to be moved to the right peg, $a_{n - 1}$ moves. This means that $a_n = 2 \cdot a_{n - 1} + 1, a_0 = 0$.
+
+\section{5.6 - Solving Recurrence Relations}
+
+In this section we will fill in how to find the closed formulas for sequences, the formulas that we proved via induction in Chapter 2.\\
+
+The first method that we will consider is sequences that can be analyzed by considering the differences between terms in the sequence (or the differences between the differences between the terms in the sequence [or the differences between the differences between the differences between the terms in the sequence \{or... you get the idea\}]).\\
+
+Consider the following sequences. Use the differences between terms and what you know about the closed form of the sum from $1$ to $n$ to generate closed formulas for these sequences.\\
+
+Sequence 1: $3, 6, 9, 12, 15, \dots$
+
+Sequence 2: $1, 2, 5, 10, 17, \dots$
+
+Sequence 3: $1, 5, 14, 30, 55, 91, \dots$\\
+
+Sequence 1: $a_0 = 3, a_n = 3 n$
+
+Sequence 2: $a_0 = 1, a_n = 1 + n + 2 \cdot C \left( n, 2 \right) = 1 + n + 2 \frac{n \left( n - 1 \right)}{2} = 1 + n^2$
+
+Sequence 3: $a_0 = 1, a_n = 1 + 4 \cdot n + 5 \cdot C \left( n, 2 \right) + 2 \cdot C \left( n, 3 \right) = 1 + \frac{13}{6} n + \frac{3}{2} n^2 + \frac{1}{3}n^3$\\
+
+Fortunately, we have a theorem to simplify this for us:\\
+
+Theorem 2: For a sequence $s_n$ whose $k$th differences are constant, for all $n \geq 0$, $s_n = s_0 + \sum\limits_{i = 1}^{k} \Delta_0^i C \left( n, i \right)$.\\
+
+We can prove this through another observation from Pascal's Triangle, the Hockey Stick Identity: $C \left( m, m \right) + C \left( m + 1, m \right) + \cdots + C \left( m + n, m \right) = C \left( m + n + 1, m + 1 \right)$.\\
+
+Proof: For a sequence $s_n$ whose $k$th differences are constant, for all $n \geq 0$, $s_n = s_0 + \sum\limits_{i = 1}^{k} \Delta_0^i C \left( n, i \right)$. We will prove this by induction.\\
+
+First the base case. We consider when a sequence's first differences are constant. We know from our work above that $s_n = s_0 + \Delta_0^1 n$, but $n = C \left( n, 1 \right)$ so we can say that $s_n = s_0 + \Delta_0^1 C \left( n, 1 \right)$ for all $n \geq 0$. Thus the base case holds.\\
+
+Now the induction. We assume that when a sequences $(k-1)$th differences are constant then $d_n = d_0 + \sum\limits_{i = 1}^{k - 1} \Delta_0^i C \left( n, i \right)$ for all $n \geq 0$. We will use these values as the differences for a new sequence, that is to say that we will let $\Delta_n = \Delta_0 + \sum\limits_{i = 1}{k - 1} \Delta_0^{i + 1} C \left( n, i \right)$ for a new sequence $s_n = s_0 + \sum\limits_{j = 0}^{n - 1} \Delta_j$. Substituting these differences, we see that $s_n = s_0 + \sum\limits_{j = 0}^{n - 1} \left( \Delta_0 + \sum\limits_{i = 1}^{k - 1} \Delta_0^{i + 1} C \left( j, i \right) \right)$. Simplifying, we see that $s_n = s_0 + \Delta_0 n + \sum\limits_{i = 1}^{k - 1} \left( \sum\limits_{j = 0}^{n - 1} C \left( j, i \right) \right) \Delta_0^{i + 1}$. Applying the Hockey Stick Identity, we see that $s_n = s_0 + \Delta_0 C \left( n, 1 \right) + \sum\limits_{i = 0}^{k - 1} C \left( n, i + 1 \right) \Delta_0^{i + 1}$. Simplifying and re-indexing yields $s_n = s_0 + \sum\limits_{i = 0}^k C \left( n, i \right) \Delta_0^{i}$. Therefore, the inductive case holds.\\
+
+The base case and inductive case hold, so by the principle of mathematical induction, for a sequence $s_n$ whose $k$th differences are constant, for all $n \geq 0$, $s_n = s_0 + \sum\limits_{i = 1}^{k} \Delta_0^i C \left( n, i \right)$. $\blacksquare$\\
+
+Now we will consider some more complex sequences, linear first-order recurrences, or sequences of the form $a_n = b a_{n - 1} + c$, where $b \neq 1$. Fortunately, we have a formula to help us know what to do: $a_n = L b^n + \frac{c}{1 - b}$. Let's try out this formula:\\
+
+Find the closed form of the sequence defined recursively as $a_n = 9 a_{n - 1} + 28$ where $a_1 = 1$. Make sure to find the value of $L$ that makes the formula true.\\
+
+$a_n = L \cdot 9^n + \frac{28}{1 - 9}$
+
+$a_1 = L \cdot 9 - \frac{7}{2}$
+
+$L = \frac{1}{2}$
+
+$a_n = \frac{1}{2} 9^n - \frac{7}{2}$\\
+
+Similarly, we can solve second order recurrence relations, or sequences of the form $a_n = c a_{n - 1} + d a_{n - 2}$. We have the formula $a_n = C r^n + K s^n$, where $r$ and $s$ are solutions to the quadratic equation $x^2 = c x + d$.\\
+
+The reasons for these equations are beyond the scope of this course.
+
+\end{document}

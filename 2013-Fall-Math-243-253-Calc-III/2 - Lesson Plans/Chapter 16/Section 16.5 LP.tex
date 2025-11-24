@@ -1,0 +1,186 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 16.5 Curl and Divergence \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Calculate the curl to determine if a $2$D or $3$D vector field is conservative.
+
+\item Explain the physical meaning of the curl of a vector field.
+
+\item Calculate the divergence of a vector field and explain why it is a vector or scalar quantity.
+
+\item Explain why divergence and curl are pointwise properties of a vector field.
+
+\item Describe the physical differences between positive, zero, and negative divergence at a point.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Compute $\oint \vec{F} \cdot \hat{T} ds$ for the vector field $\vec{F} = \langle 2 x e ^ y, e ^ x \rangle$ along the closed path given by the functions $f _ 1 \left( x \right) = x ^ 2$ and $f _ 2 \left( x \right) = 1 - x ^ 2$.\\
+
+Given:  $\vec{F} = \langle 2 x e ^ y, e ^ x \rangle$, $f _ 1 \left( x \right) = x ^ 2$, and $f _ 2 \left( x \right) = 1 - x ^ 2$
+
+Want: $\oint \vec{F} \cdot \hat{T} ds$\\
+
+Solve: I can use Green's Theorem.
+
+$\oint \vec{F} \cdot \hat{T} ds = \int \int \left( e ^ x - 2 x e ^ y \right) d A = \int ^ {\sqrt{2} / 2} _ {- \sqrt{2} / 2} \int ^ {1 - x ^ 2} _ {x ^ 2} \left( e ^ x - 2 x e ^ y \right) dy dx = 4 \sqrt{2} cosh \left( \frac{1}{\sqrt{2}} \right) - 8 sinh \left( \frac{1}{\sqrt{2}} \right)$
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Curl and Divergence}
+
+Now we will add two new descriptions of vector fields, Curl and Divergence.
+
+\subsection{Curl}
+
+Curl is a measure of rotation in a vector field, with the direction of $curl \vec{F}$ giving an axis about which the vector field flows at a point $\left( x, y, z \right)$ and the magnitude of $curl \vec{F}$ determining how quickly particles move about that axis.\\
+
+$curl \vec{F} = \langle \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}, \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}, \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \rangle = \nabla \times \vec{F}$\\
+
+Note: If $P$, $Q$, and $R$ have continuous partial derivatives and $curl \vec{F} = \vec{0}$, then $\vec{F}$ is conservative.\\
+
+Compute $curl \vec{F}$ for the vector field $\vec{F} = \langle y sin \left( x y \right), 2 y + x sin \left( x y \right), e ^ z \rangle$. Determine if the fundamental theorem of line integrals can be used in this vector field.\\
+
+Given: $\vec{F} = \langle y sin \left( x y \right), 2 y + x sin \left( x y \right), e ^ z \rangle$
+
+Want: $curl \vec{F}$\\
+
+Solve: $curl \vec{F} = \langle 0 - 0, 0 - 0, sin \left( x y \right) + x y cos \left( x y \right) - sin \left( x y \right) - x y cos \left( x y \right) \rangle = \vec{0}$
+
+$curl \vec{F} = \vec{0}$ and $P$, $Q$, and $R$ have continuous partial derivatives, so $\vec{F}$ is a conservative vector field and the fundamental theorem of line integrals may be used in this vector field.
+
+\subsection{Divergence}
+
+Divergence is a measure of the net rate of change of the mass of fluid/gas flowing from the point $\left( x, y, z \right)$ per unit volume.\\
+
+$div \vec{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} = \nabla \cdot \vec{F}$\\
+
+Note: If $div \vec{F} = 0$, then $\vec{F}$ is incompressible.\\
+
+Compute $div \vec{F}$ for the vector field $\vec{F} = \langle y sin \left( x y \right), 2 y + x sin \left( x y \right), e ^ z \rangle$. Determine if $\vec{F}$ is incompressible.\\
+
+Given: $\vec{F} = \langle y sin \left( x y \right), 2 y + x sin \left( x y \right), e ^ z \rangle$
+
+Want: $div \vec{F}$\\
+
+Solve: $div \vec{F} = y ^ 2 cos \left( x y \right) + 2 + x ^ 2 cos \left( x y \right) + e ^ z$
+
+$\vec{F}$ is not incompressible.
+
+\subsection{Green's Theorem}
+
+We can rewrite Green's Theorem as $\int _ C \vec{F} \cdot d \vec{r} = \int \int _ D \left( curl \vec{F} \right) \cdot \hat{k} d A$
+
+or $\int _ C \vec{F} \dot \hat{n} ds = \int \int _ D div \vec{F} d A$.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 33 Problems 1 - 4
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 16.7
+
+Webwork: Lesson 33 Problems 5 - 7
+
+Stewart: Section 16.5 Problems 12, 28
+
+Mathematica: Stewart Section 16.5 Problem 7
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 16.5
+
+\end{document}

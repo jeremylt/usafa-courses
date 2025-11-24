@@ -1,0 +1,181 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 12.5 - Equations of Lines \& Planes \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Appropriately model lines in $3$D-space using parametric equations.
+
+\item Explain why lines in $3$D-space need to be expressed parametrically rather than with just one equation.
+
+\item Prove that two lines are parallel, skew, or intersecting.
+
+\item Graph and calculate the equation for a plane given a point in the plane and normal vector, two vectors in the plane, or three points in the plane.
+
+\item Compute the angle between two planes.
+
+\item Graph and give the equation of the line of intersection of two non-parallel planes.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Given: $\vec{a} = \langle 5 t, t, 6 - 2 t \rangle$, $\vec{b} = \langle 0, 3, 11 \rangle$, and $\vec{c} = \langle 8, 1, 0 \rangle$
+
+Compute:
+
+\begin{enumerate}
+
+\item $\vec{a} \times \vec{b}$\\
+
+$ $\\
+
+\item $\vec{a} \cdot \left( \vec{b} \times \vec{c} \right)$
+
+$ $\\
+
+\end{enumerate}
+
+What is $\vec{a}$?\\
+
+What is $\vec{a} \times \vec{b}$?\\
+
+For what value of $t$ are the vectors $\vec{a}$, $\vec{b}$, and $\vec{c}$ coplanar?
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{$3$D Lines and Planes}
+
+Today's focus is $3$D objects. Let's begin with describing $1$-space, $2$-space, $3$-space, and the basic objects in those spaces.\\
+
+$1$D -\\
+
+$2$D -\\
+
+$3$D -\\
+
+\subsection{Lines}
+
+Lines in $3$-space aren't too tricky. We need $2$ points, or $1$ point and a vector to define a $3$D line. Let's build the vector and parametric equations for a line in $3$ space.\\
+
+$ $\\
+
+$ $\\
+
+Parallel, skew, or intersecting:
+
+\begin{enumerate}
+
+\item $L_1 : x = 3 + 2 t, y = 9 + t, z = - t$ and $L_2 : x = 4 s, y = 2 + 2 s, z = 19 - 2 s$
+
+$ $\\
+
+\item $L_1 : \vec{r} \left( t \right) = \langle 1, -2, 4 \rangle + t \langle 1, 3, -1 \rangle$ and $L_2 : \vec{r} \left( t \right) = \langle 0, 3, -3 \rangle + t \langle 2, 1, 4 \rangle$
+
+$ $\\
+
+\item $L_1 : \langle 5 + 2 t, 5 - 2 t, 5 \rangle$, and $L_2 : \langle 11 + 2 s, -7 + s, 5 \rangle$
+
+$ $\\
+
+\end{enumerate}
+
+If particles travel along $L_1$ and $L_2$ from part $3$, do they collide?
+
+\subsection{Planes}
+
+In order to uniquely identify a plane in $3$-space, we need $3$ points (think of a tripod) or $1$ point and an normal vector. Let's build the vector, scalar, and linear equations of a plane.\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+If you have $3$ points or $2$ vectors, how do you build a normal vector to a plane?\\
+
+Note: All of the examples in the book cover objectives, so make sure you read them carefully and can replicate the processes on the homework.
+
+\section{Mathematica}
+
+\end{document}

@@ -1,0 +1,151 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 14.5 - Chain Rule \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Understand how the Chain Rule is applied to function of $2$ or more variables.
+
+\item Use the Chain Rule to find various partial derivatives of functions of several variables.
+
+\item Implicit differentiation is not an objective.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Calculate the tangent plane to the function $f \left( x, y \right) = cos \left( x \right) y ^ 2$ at the point $\left( 0, 1, 1 \right)$. Use this tangent plane to help calculate the deltas and differentials from $\left( 0, 1, 1 \right)$ to $\left( \pi, 2, -4 \right)$. Is this tangent plane a good approximation for the function at the point $\left( \pi, 2, -4 \right)$?\\
+
+Given:
+
+Want:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Chain Rule}
+
+The chain rule works the same way that the $2$D chain rule works, with some extra accommodations for the multivariate nature of all functions involved.\\
+
+Think about the function $f \left( x, y, z \right)$. In this case, each variable, $x$, $y$, and $z$, are actually functions that depend upon different variables, $u$ and $v$. (I.E. $x \left( u, v \right)$, $y \left( u, v \right)$, and $z \left( u, v \right)$) If we want to know how $f$ varies based upon changes in $u$, we need to capture all of the ways that the direct inputs into $f$ change with respect to $u$ and then capture how those changes affect $f$.\\
+
+Put in terms of partial derivatives, $\frac{\partial f}{\partial u} = \frac{\partial f}{\partial x} \frac{\partial x}{\partial u} + \frac{\partial f}{\partial y} \frac{\partial y}{\partial u} +\frac{\partial f}{\partial z} \frac{\partial z}{\partial u}$. A tree diagram can be helpful in keeping track of these relationships.\\
+
+Calculate $f_u \left( u, v \right)$ if $f \left( x, y, z, u \right) = x ^ 2 y + sin \left( y \right) z + u$, $x \left( u, v \right) = u v$, $y \left( u \right) = ln \left( u \right)$, and $z \left( v \right) = sin \left( v \right)$.\\
+
+Given:
+
+Want:\\
+
+Picture:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+$ $\\
+
+Calculate $f_t \left( s, t \right)$ if $f \left( x, y \right) = x ^ 2 + y$, $x \left( u, v \right) = sin \left( u \right) v$, $y \left( u, v \right) = \frac{u ^ 2}{v ^ 2}$, $u \left( s, t \right) = ln \left( s \right) t$, and $v \left( s, t \right) = s t$.\\
+
+Given:
+
+Want:\\
+
+Picture:\\
+
+Solve:\\
+
+$ $\\
+
+$ $\\
+
+\end{document}

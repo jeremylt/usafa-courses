@@ -1,0 +1,964 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{color} % Colors!
+\usepackage{tikz}
+\usetikzlibrary{arrows,positioning,shapes,fit,calc}
+
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 4 - Functions and Relations \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+In this chapter we will focus on functions and relations, which operate upon sets. 
+
+%----------------------------------------------------------------------------------------
+%	Section 4.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 4.1 - Definitions, Diagrams, and Inverses}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Domain - `input' set for a relation
+
+\item Codomain - `output' set for a relation
+
+\item Binary relation - A domain $A$, a codomain $B$, and a subset of $A \times B$ called the `rule' for the relation
+
+\item Function - a binary relation from $A$ to $B$ with the property that for every $x \in A$, there is exactly one element $y \in B$ such that $\left( x, y \right) \in F$
+
+\item $f: A \rightarrow B$ - $f$ is a function from $A$ to $B$
+
+\item Inverse - a relation $R^{-1}$ such that $\left( x, y \right) \in R$ if and only if $\left( y, x \right) \in R^{-1}$
+
+\end{enumerate}
+
+There are two ways we will consider relations, visually and and as a subset of $Domain \times Codomain$.\\
+
+Consider the binary relation given below:
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$a$] (a) {};
+\node [setA,below = of a,label=left:$b$] (b) {};
+\node [setA,below = of b,label=left:$c$] (c) {};
+\node[above=of a,anchor=south] {$A$ - Domain};
+
+% set B
+\node[inner sep=0pt,right=3cm of a] (x) {$x$};
+\node[below = of x] (y) {$y$};
+\node[inner sep=0pt,below = of y] (z) {$z$};
+\node[above=of x,anchor=south] {$B$ - Codomain};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (x);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (x);
+\draw[->] (c) -- node[] {} (y);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (c) ] {};
+\node[fit= (x) (z) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+Domain: $A = \lbrace a, b, c \rbrace$
+
+Codomain: $B = \lbrace x, y, z \rbrace$
+
+Relation: $R = \lbrace \left( a, x \right), \left( b, x \right), \left( c, y \right) \rbrace \subseteq A \times B$\\
+
+Is this relation a function? Does this relation have an inverse? Is the inverse of this relation a function?\\
+
+This relation is a function, and it has an inverse, but its inverse is not a function.\\
+
+Consider the following relation:
+
+Domain: $A = \lbrace 0, 1, 2 \rbrace$
+
+Codomain: $\mathcal{P} \left( A \right)$
+
+Relation: For $a \in A$ and $S \in \mathcal{P} \left( A \right)$, $\left( a, S \right)$ is in $R$ if $a \in S$\\
+
+Draw an arrow diagram for this relation. Describe this relation in set-builder notation. Determine if this relation is a function. Describe the inverse relation in set-builder notation. Draw an arrow diagram for the inverse of this relation. Determine if the inverse of this relation is a function.
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=30pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$0$] (0) {};
+\node [setA,below = of a,label=left:$1$] (1) {};
+\node [setA,below = of b,label=left:$2$] (2) {};
+\node[above=of 0,anchor=south] {$A$};
+
+% set B
+\node[inner sep=0pt,right=3cm of 0] (n) {$\lbrace \rbrace$};
+\node[below = of n] (just0) {$\lbrace 0 \rbrace$};
+\node[inner sep=0pt,below = of just0] (just1) {$\lbrace 1 \rbrace$};
+\node[inner sep=0pt,below = of just1] (just2) {$\lbrace 2 \rbrace$};
+\node[inner sep=0pt,below = of just2] (01) {$\lbrace 0, 1 \rbrace$};
+\node[inner sep=0pt,below = of 01] (02) {$\lbrace 0, 2 \rbrace$};
+\node[inner sep=0pt,below = of 02] (12) {$\lbrace 1, 2 \rbrace$};
+\node[inner sep=0pt,below = of 12] (012) {$\lbrace 0, 1, 2 \rbrace$};
+\node[above=of n,anchor=south] {$\mathcal{P} \left( A \right)$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (0) -- node[] {} (just0);
+\draw[->,shorten >= 3pt] (0) -- node[] {} (01);
+\draw[->,shorten >= 3pt] (0) -- node[] {} (02);
+\draw[->,shorten >= 3pt] (0) -- node[] {} (012);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (just1);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (01);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (12);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (012);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (just2);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (02);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (12);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (012);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (0)  (2)] {};
+\node[fit= (n) (012), inner ysep=-20pt, text width=45pt] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setB/.style={fill=blue,circle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=30pt},
+  >=latex
+]
+
+% set B
+\node[setB,label=left:$\lbrace \rbrace$] (n) {};
+\node[setB,below = of n,label=left:$\lbrace 0 \rbrace$] (just0) {};
+\node[setB,inner sep=0pt,below = of just0,label=left:$\lbrace 1 \rbrace$] (just1) {};
+\node[setB,inner sep=0pt,below = of just1,label=left:$\lbrace 2 \rbrace$] (just2) {};
+\node[setB,inner sep=0pt,below = of just2,label=left:$\lbrace 0\, 1 \rbrace$] (01) {};
+\node[setB,inner sep=0pt,below = of 01,label=left:$\lbrace 0\, 2 \rbrace$] (02) {};
+\node[setB,inner sep=0pt,below = of 02,label=left:$\lbrace 1\, 2 \rbrace$] (12) {};
+\node[setB,inner sep=0pt,below = of 12,label=left:$\lbrace 0\, 1\, 2 \rbrace$] (012) {};
+\node[above=of n,anchor=south] {$\mathcal{P} \left( A \right)$};
+
+% set A
+\node[inner sep=0pt,right=4cm of n] (0) {$0$};
+\node [below = of 0] (1) {$1$};
+\node [below = of 1] (2) {$2$};
+\node[above=of 0,anchor=south] {$A$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (just0) -- node[] {} (0);
+\draw[->,shorten >= 3pt] (01) -- node[] {} (0);
+\draw[->,shorten >= 3pt] (02) -- node[] {} (0);
+\draw[->,shorten >= 3pt] (012) -- node[] {} (0);
+\draw[->,shorten >= 3pt] (just1) -- node[] {} (1);
+\draw[->,shorten >= 3pt] (01) -- node[] {} (1);
+\draw[->,shorten >= 3pt] (12) -- node[] {} (1);
+\draw[->,shorten >= 3pt] (012) -- node[] {} (1);
+\draw[->,shorten >= 3pt] (just2) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (02) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (12) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (012) -- node[] {} (2);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (0)  (2)] {};
+\node[fit= (n) (012), inner ysep=-20pt, text width=85pt] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+$R = \lbrace \left( a, S \right) \in A \times \mathcal{P} \left( A \right) \vert a \in S \rbrace$
+
+$R^{-1} = \lbrace \left( S, a \right) \in \mathcal{P} \left( A \right) \times A \vert a \in S \rbrace$
+
+This relation is not a function, and its inverse is not a function.\\
+
+Also consider the following relation:
+
+Domain: $A = \lbrace 0, 1, 2, 3, 4 \rbrace$
+
+Codomain: $B = \lbrace 5, 11, 17, 23, 29 \rbrace$
+
+Relation: For $a \in A$ and $b \in B$, $\left( a, b \right)$ is in $R$ if $a \equiv_5 b$\\
+
+Draw an arrow diagram for this relation. Describe this relation in set-builder notation. Determine if this relation is a function. Describe the inverse relation in set-builder notation. Draw an arrow diagram for the inverse of this relation. Determine if the inverse of this relation is a function.
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt, inner ysep=-8pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$0$] (0) {};
+\node [setA,below = of 0,label=left:$1$] (1) {};
+\node [setA,below = of 1,label=left:$2$] (2) {};
+\node [setA,below = of 2,label=left:$3$] (3) {};
+\node [setA,below = of 3,label=left:$4$] (4) {};
+\node[above=of a,anchor=south] {$A$};
+
+% set B
+\node[inner sep=0pt,right=3cm of 0] (5) {$5$};
+\node[below = of 5] (11) {$11$};
+\node[below = of 11] (17) {$17$};
+\node[below = of 17] (23) {$23$};
+\node[below = of 23] (29) {$29$};
+\node[above=of x,anchor=south] {$B$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (0) -- node[] {} (5);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (11);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (17);
+\draw[->,shorten >= 3pt] (3) -- node[] {} (23);
+\draw[->,shorten >= 3pt] (4) -- node[] {} (29);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (0)  (4) ] {};
+\node[fit= (5) (29) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=35pt, inner ysep=-8pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$5$] (5) {};
+\node [setA,below = of 5,label=left:$11$] (11) {};
+\node [setA,below = of 11,label=left:$17$] (17) {};
+\node [setA,below = of 17,label=left:$23$] (23) {};
+\node [setA,below = of 23,label=left:$29$] (29) {};
+\node[above=of a,anchor=south] {$B$};
+
+% set B
+\node[inner sep=0pt,right=3cm of 5] (0) {$0$};
+\node[below = of 0] (1) {$1$};
+\node[below = of 1] (2) {$2$};
+\node[below = of 2] (3) {$3$};
+\node[below = of 3] (4) {$4$};
+\node[above=of x,anchor=south] {$A$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (5) -- node[] {} (0);
+\draw[->,shorten >= 3pt] (11) -- node[] {} (1);
+\draw[->,shorten >= 3pt] (17) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (23) -- node[] {} (3);
+\draw[->,shorten >= 3pt] (29) -- node[] {} (4);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (0)  (4) ] {};
+\node[fit= (5) (29) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+$R = \lbrace \left( a, b \right) \in A \times B \vert a \equiv_5 b \rbrace$
+
+$R^{-1} = \lbrace \left( b, a \right) \in B \times A \vert a \equiv_5 b \rbrace$
+
+This relation is a function, and its inverse is a function.
+
+\section{4.2 - The Composition Operation}
+
+Definitions:
+
+\begin{enumerate}
+
+\item $\left( R_2 \circ R_1 \right)$ - the composition of $R_2$ with $R_1$
+
+\item $\left( g \circ f \right) \left( x \right)$ - the composition of $g$ with $f$, where both are functions
+
+\item Identity function - $i \left( x \right) = x$
+
+\end{enumerate}
+
+Composition is as straightforward as linking two relations: $a$ relates to $b$ and $b$ relates to $c$, so now $a$ relates to $c$.\\
+
+Consider the pair of binary relations given below:
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$a$] (a) {};
+\node [setA,below = of a,label=left:$b$] (b) {};
+\node [setA,below = of b,label=left:$c$] (c) {};
+\node[above=of a,anchor=south] {$A$};
+
+% set B
+\node[inner sep=0pt,right=3cm of a] (x) {$x$};
+\node[below = of x] (y) {$y$};
+\node[inner sep=0pt,below = of y] (z) {$z$};
+\node[above=of x,anchor=south] {$B$};
+
+% set C
+\node[inner sep=0pt,right=3cm of x] (0) {$0$};
+\node[below = of 0] (1) {$1$};
+\node[inner sep=0pt,below = of 1] (2) {$2$};
+\node[above=of 0,anchor=south] {$C$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (x);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (x);
+\draw[->] (c) -- node[] {} (y);
+\draw[->,shorten >= 3pt] (x) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (y) -- node[] {} (2);
+\draw[->] (z) -- node[] {} (0);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (c) ] {};
+\node[fit= (x) (z) ] {};
+\node[fit= (0) (2) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+Relation 1:
+
+Domain: $A = \lbrace a, b, c \rbrace$
+
+Codomain: $B = \lbrace x, y, z \rbrace$
+
+Relation: $R_1 = \lbrace \left( a, x \right), \left( b, x \right), \left( c , y \right) \rbrace$\\
+
+Relation 2:
+
+Domain: $B = \lbrace x, y, z \rbrace$
+
+Codomain: $C = \lbrace 0, 1, 2 \rbrace$
+
+Relation: $R_2 = \lbrace \left( x, 2 \right), \left( y, 2 \right), \left( z, 0 \right) \rbrace$\\
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$a$] (a) {};
+\node [setA,below = of a,label=left:$b$] (b) {};
+\node [setA,below = of b,label=left:$c$] (c) {};
+\node[above=of a,anchor=south] {$A$};
+
+% set C
+\node[inner sep=0pt,right=3cm of a] (0) {$0$};
+\node[below = of 0] (1) {$1$};
+\node[inner sep=0pt,below = of 1] (2) {$2$};
+\node[above=of 0,anchor=south] {$C$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (a) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (b) -- node[] {} (2);
+\draw[->,shorten >= 3pt] (c) -- node[] {} (2);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (a)  (c) ] {};
+\node[fit= (0) (2) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+Composition:
+
+Relation: $\left( R_2 \circ R_1 \right) = \lbrace \left( a, 2 \right), \left( b, 2 \right), \left( c, 2 \right) \rbrace$\\
+
+Which of these relations are functions? Do these relations have inverses? Are the inverse of these relations functions? Why can't I find $\left( R_1 \circ R_2 \right)$?\\
+
+All of these functions are relations, but their inverses are not functions. You cannot find $\left( R_1 \circ R_2 \right)$ because the domains don't match up.\\
+
+Consider the following relations:
+
+Relation 1:
+
+Domain: $A = \lbrace 0, 1, 2, 4 \rbrace$
+
+Codomain: $A = \lbrace 0, 1, 2, 4 \rbrace$
+
+Relation: For $a_1, a_2 \in A$, $\left( a_1, a_2 \right)$ is in $R_1$ if $a_2 \equiv_8 2^{a_1}$\\
+
+Relation 2:
+
+Domain: $A = \lbrace 0, 1, 2, 4 \rbrace$
+
+Codomain: $A = \lbrace 0, 1, 2, 4 \rbrace$
+
+Relation: For $a_1, a_2 \in A$, $\left( a_1, a_2 \right)$ is in $R_2$ if $a_2 \equiv_4 log \left( a_1 \right)$ (Note: $log \left( 0 \right) \equiv_4 a$ means $2^a \equiv_8 0$)\\
+
+Draw an arrow diagram for these relations. Enumerate all ordered pairs in $\left( R_2 \circ R_1 \right)$. Is $\left( R_2 \circ R_1 \right)$ a function? Is it the identity function? Enumerate all ordered pairs in $\left( R_1 \circ R_2 \right)$. Is $\left( R_1 \circ R_2 \right)$ a function? Is it the identity function?
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$0$] (0) {};
+\node [setA,below = of 0,label=left:$1$] (1) {};
+\node [setA,below = of 1,label=left:$2$] (2) {};
+\node [setA,below = of 2,label=left:$4$] (4) {};
+\node[above=of 0,anchor=south] {$A$};
+
+% set B
+\node[inner sep=0pt,right=3cm of 0] (01) {$0$};
+\node[below = of 01] (11) {$1$};
+\node[inner sep=0pt,below = of 11] (21) {$2$};
+\node[inner sep=0pt,below = of 21] (41) {$4$};
+\node[above=of 01,anchor=south] {$A$};
+
+% set C
+\node[inner sep=0pt,right=3cm of 01] (02) {$0$};
+\node[below = of 02] (12) {$1$};
+\node[inner sep=0pt,below = of 12] (22) {$2$};
+\node[inner sep=0pt,below = of 22] (42) {$4$};
+\node[above=of 02,anchor=south] {$A$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (0) -- node[] {} (11);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (21);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (41);
+\draw[->,shorten >= 3pt] (4) -- node[] {} (01);
+\draw[->,shorten >= 3pt] (01) -- node[] {} (42);
+\draw[->,shorten >= 3pt] (01) -- node[] {} (22);
+\draw[->,shorten >= 3pt] (11) -- node[] {} (02);
+\draw[->,shorten >= 3pt] (21) -- node[] {} (12);
+\draw[->,shorten >= 3pt] (41) -- node[] {} (42);
+\draw[->,shorten >= 3pt] (41) -- node[] {} (22);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (0)  (4) ] {};
+\node[fit= (01) (41) ] {};
+\node[fit= (02) (42) ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+$\left( R_2 \circ R_1 \right) = \lbrace \left( 0, 0 \right), \left( 1, 1 \right), \left( 2, 2 \right), \left( 2, 4 \right), \left( 4, 4 \right), \left( 4, 2 \right) \rbrace$
+
+$\left( R_1 \circ R_2 \right) = \lbrace \left( 1, 1 \right), \left( 2, 2 \right), \left( 4, 0 \right), \left( 4, 4 \right), \left( 0, 0 \right), \left( 0, 4 \right) \rbrace$
+
+Neither composition is a function, so neither can be the identity function.\\
+
+Also consider the following relations:
+
+Relation 1:
+
+Domain: $A = \lbrace 0, 1, 2, 3, 4 \rbrace$
+
+Codomain: $B = \lbrace 5, 6, 7, 8, 9 \rbrace$
+
+Relation: For $a \in A$ and $b \in B$, $\left( a, b \right)$ is in $R_1$ if $a \cdot 3 \equiv_5 b$\\
+
+Relation 2:
+
+Domain: $B = \lbrace 5, 6, 7, 8, 9 \rbrace$
+
+Codomain: $A = \lbrace 0, 1, 2, 3, 4 \rbrace$
+
+Relation: For $a \in A$ and $b \in B$, $\left( b, a \right)$ is in $R_2$ if $b \cdot 7 \equiv_5 a$\\
+
+Draw an arrow diagram for these relations. Enumerate all ordered pairs in $\left( R_2 \circ R_1 \right)$. Is $\left( R_2 \circ R_1 \right)$ a function? Is it the identity function? Enumerate all ordered pairs in $\left( R_1 \circ R_2 \right)$. Is $\left( R_1 \circ R_2 \right)$ a function? Is it the identity function?
+
+\begin{tikzpicture}[
+  every node/.style={on grid},
+  setA/.style={fill=blue,circle,inner sep=2pt},
+  setC/.style={fill=red,rectangle,inner sep=2pt},
+  every fit/.style={draw,fill=blue!15,ellipse,text width=25pt},
+  >=latex
+]
+
+% set A
+\node[setA,label=left:$0$] (0) {};
+\node [setA,below = of 0,label=left:$1$] (1) {};
+\node [setA,below = of 1,label=left:$2$] (2) {};
+\node [setA,below = of 2,label=left:$3$] (3) {};
+\node [setA,below = of 3,label=left:$4$] (4) {};
+\node[above=of 0,anchor=south] {$A$};
+
+% set B
+\node[inner sep=0pt,right=3cm of 0] (5) {$5$};
+\node[below = of 5] (6) {$6$};
+\node[inner sep=0pt,below = of 6] (7) {$7$};
+\node[inner sep=0pt,below = of 7] (8) {$8$};
+\node[inner sep=0pt,below = of 8] (9) {$9$};
+\node[above=of 01,anchor=south] {$B$};
+
+% set C
+\node[inner sep=0pt,right=3cm of 5] (01) {$0$};
+\node[below = of 01] (11) {$1$};
+\node[inner sep=0pt,below = of 11] (21) {$2$};
+\node[inner sep=0pt,below = of 21] (31) {$3$};
+\node[inner sep=0pt,below = of 31] (41) {$4$};
+\node[above=of 02,anchor=south] {$A$};
+
+% the arrows
+\draw[->,shorten >= 3pt] (0) -- node[] {} (5);
+\draw[->,shorten >= 3pt] (1) -- node[] {} (8);
+\draw[->,shorten >= 3pt] (2) -- node[] {} (6);
+\draw[->,shorten >= 3pt] (3) -- node[] {} (9);
+\draw[->,shorten >= 3pt] (4) -- node[] {} (7);
+\draw[->,shorten >= 3pt] (5) -- node[] {} (01);
+\draw[->,shorten >= 3pt] (6) -- node[] {} (21);
+\draw[->,shorten >= 3pt] (7) -- node[] {} (41);
+\draw[->,shorten >= 3pt] (8) -- node[] {} (11);
+\draw[->,shorten >= 3pt] (9) -- node[] {} (31);
+
+% the boxes around the sets
+\begin{pgfonlayer}{background}
+\node[fit= (0)  (4), inner ysep=-10pt ] {};
+\node[fit= (5) (9), inner ysep=-10pt ] {};
+\node[fit= (01) (41), inner ysep=-10pt ] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+
+$\left( R_2 \circ R_1 \right) = \lbrace \left( 0, 0 \right), \left( 1, 1 \right), \left( 2, 2 \right), \left( 3, 3 \right), \left( 4, 4 \right) \rbrace$
+
+$\left( R_1 \circ R_2 \right) = \lbrace \left( 5, 5 \right), \left( 6, 6 \right), \left( 7, 7 \right), \left( 8, 8 \right), \left( 9, 9 \right) \rbrace$
+
+Both compositions are the identity function.
+
+\section{4.4 - Properties of Relations}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Reflexive - $R$ is reflexive if $\left( a, a \right) \in R$ for all $a \in A$
+
+\item Irreflexive - $R$ is irreflexive if $\left( a, a \right) \not\in R$ for all $a \in A$
+
+\item Antisymmetric - $R$ is antisymmetric if for all $a, b \in A$, if $a \neq b$ and $\left( a, b \right) \in R$, then $\left( b, a \right) \not\in R$
+
+\item Transitive - $R$ is transitive if for all $a, b, c \in A$, if $\left( a, b \right) \in R$ and $\left( b, c \right) \in R$, then $\left( a, c \right) \in R$
+
+\item Partial Order - A relation that is antisymmetric, transitive, and reflexive
+
+\item Strict Partial Order - A relation that is transitive, antisymmetric, and irreflexive
+
+\item Total Order - A relation that is antisymmetric, transitive, and reflexive that also satisfies the property: for all $a, b \in A$, if $a \neq b$ then $\left( a, b \right) \in R$ or $\left( b, a \right) \in R$
+
+\item Strict Total Order - A relation that is antisymmetric, transitive, and irreflexive that also satisfies the property: for all $a, b \in A$, if $a \neq b$ then $\left( a, b \right) \in R$ or $\left( b, a \right) \in R$
+
+\end{enumerate}
+
+In this section we will focus upon relations from a set to itself. These relations will demonstrate an `ordering' between the members of the sets.\\
+
+Let's draw an arrow diagram for the following relation:
+
+$A = \lbrace 0, 1, 2 \rbrace$
+
+Domain/Codomain: $\mathcal{P} \left( A \right)$
+
+Relation: $R_1 = \lbrace \left( S_1, S_2 \right) \vert S_1, S_2 \in \mathcal{P} \left( A \right), S_1 \subseteq S_2 \rbrace$\\
+
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {$\lbrace 0, 1, 2 \rbrace$};
+  \node[main node] (2) [below left of=1] {$\lbrace 0, 1 \rbrace$};
+  \node[main node] (3) [below right of=1] {$\lbrace 0, 2 \rbrace$};
+  \node[main node] (4) [below left of=2] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (5) [below right of=3] {$\lbrace 0 \rbrace$};
+  \node[main node] (6) [below right of=4] {$\lbrace 1 \rbrace$};
+  \node[main node] (7) [below left of=5] {$\lbrace 2 \rbrace$};
+  \node[main node] (8) [below left of=7] {$\lbrace \rbrace$};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge [loop right] node {} (1)
+    (2) edge [loop right] node {} (2)
+        edge node {} (1)
+    (3) edge [loop right] node {} (3)
+        edge node {} (1)
+    (4) edge [loop right] node {} (4)
+        edge [bend left] node {} (1)
+    (5) edge [loop right] node {} (5)
+        edge node {} (3)
+        edge node {} (2)
+        edge [bend right] node {} (1)
+    (6) edge [loop right] node {} (6)
+        edge node {} (4)
+        edge node {} (2)
+        edge node {} (1)
+    (7) edge [loop right] node {} (7)
+        edge node {} (4)
+        edge node {} (3)
+        edge node {} (1)
+    (8) edge [loop right] node {} (8)
+        edge node {} (7)
+        edge node {} (6)
+        edge [bend right] node {} (5)
+        edge [bend left] node {} (4)
+        edge node {} (3)
+        edge node {} (2)
+        edge node {} (1);
+\end{tikzpicture}\\
+
+Is this relation reflexive, antisymmetric, and transitive?\\
+
+Notice that this diagram is messy. Because our relation is reflexive, antisymmetric, and transitive, it is a partial order. We can simplify this diagram to a Hasse diagram.\\
+
+In a Hasse diagram, arrows are removed, as direction is given by orientation. Also, the loops are removed, as every element relates to itself because the relation is reflexive. Finally, because the relation is transitive, if $\left( a, b \right)$ and $\left( b, c \right)$ are in $R$, then $\left( a, c \right)$ is omitted from the diagram, as it can be assumed from the transitivity.\\
+
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {$\lbrace 0, 1, 2 \rbrace$};
+  \node[main node] (2) [below of=1] {$\lbrace 1, 2 \rbrace$};
+  \node[main node] (3) [below left of=2] {$\lbrace 0, 1 \rbrace$};
+  \node[main node] (4) [below right of=2] {$\lbrace 0, 2 \rbrace$};
+  \node[main node] (5) [below left of=4] {$\lbrace 0 \rbrace$};
+  \node[main node] (6) [below left of=5] {$\lbrace 1 \rbrace$};
+  \node[main node] (7) [below right of=5] {$\lbrace 2 \rbrace$};
+  \node[main node] (8) [below left of=7] {$\lbrace \rbrace$};
+
+  \path[-]
+    (2) edge node {} (1)
+    (3) edge node {} (1)
+    (4) edge node {} (1)
+    (5) edge node {} (4)
+        edge node {} (3)
+    (6) edge node {} (3)
+        edge node {} (2)
+    (7) edge node {} (4)
+        edge node {} (2)
+    (8) edge node {} (7)
+        edge node {} (6)
+        edge node {} (5);
+\end{tikzpicture}\\
+
+Consider the following relation:
+
+Domain/Codomain: $A = \lbrace New York, Denver, Los Angeles, New Orleans \rbrace$
+
+Relation: For $a_1, a_2 \in A$, $\left( a_1, a_2 \right)$ is in $R$ if $a_1$ is north of $a_2$\\
+
+Determine what properties this relation has. What type of an ordering does this relation form? Prove it. Draw an arrow diagram and a Hasse Diagram.\\
+
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\small\bfseries}]
+
+  \node[main node] (1) {New Orleans};
+  \node[main node] (2) [below of=1] {Los Angeles};
+  \node[main node] (3) [below of=2] {Denver};
+  \node[main node] (4) [below of=3] {New York};
+
+  \path[-]
+    (4) edge node {} (3)
+        edge [bend right] node {} (2)
+        edge [bend right] node {} (1)
+    (3) edge node {} (2)
+        edge [bend left] node {} (1)
+    (2) edge node {} (1);
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\small\bfseries}]
+
+  \node[main node] (1) {New Orleans};
+  \node[main node] (2) [below of=1] {Los Angeles};
+  \node[main node] (3) [below of=2] {Denver};
+  \node[main node] (4) [below of=3] {New York};
+
+  \path[-]
+    (4) edge node {} (3)
+    (3) edge node {} (2)
+    (2) edge node {} (1);
+\end{tikzpicture}
+
+This relation is antisymmetric, transitive, and irreflexive. Also, it relates every two elements of the domain. Therefore, this relation is a strict total order.\\
+
+For the set $A = \lbrace New York, Denver, Los Angeles, New Orleans \rbrace$, the relation R: for $a_1, a_2 \in A$, $\left( a_1, a_2 \right)$ is in $R$ if $a_1$ is north of $a_2$, is a strict total order on $A$. We will prove this directly.\\
+
+First antisymmetry. Let $x, y \in A$ such that $x \neq y$ and $\left( x, y \right) \in R$. This means that $x$ is north of $y$. Thus, $y$ is not north of $x$ and $\left( y, x \right) \not\in R$. This relation is antisymmetric.\\
+
+Next transitivity. Let $x, y, z \in A$ such that $\left( x, y \right) \in R$ and $\left( y, z \right) \in R$. This means that $x$ is north of $y$ and $y$ is north of $z$. Therefore, $x$ is north of $z$ and $\left( x, z \right) \in R$. This relation is transitive.\\
+
+Now irreflexivity. Let $x \in A$. There is no city that is north of itself. Thus $\left( x, x \right) \not\in R$. This relation is irreflexive.\\
+
+Finally, every pair of elements is related. Let $x, y \in A$. For these cities, either $x$ is north of $y$ or $y$ is north of $x$. Both cannot happen. Thus $\left( x, y \right) \in R$ or $ \left( y, x \right) \in R$ but not both. This relation relates all elements.\\
+
+This relation is antisymmetric, transitive, and irreflexive. Furthermore, this relation relates every pair of elements in $A$. Therefore, for the set $A = \lbrace New York, Denver, Los Angeles, New Orleans \rbrace$, the relation R: for $a_1, a_2 \in A$, $\left( a_1, a_2 \right)$ is in $R$ if $a_1$ is north of $a_2$, is a strict total order on $A$. $\blacksquare$
+
+\section{4.5 - Equivalence Relations}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Symmetric - $R$ is symmetric if for all $a, b \in A$, if $a \neq b$ and $\left( a, b \right) \in R$, then $\left( b, a \right) \in R$
+
+\item Equivalence Relation - A relation that is symmetric, transitive, and reflexive
+
+\item Partition - A set of subsets of $A$ such that
+
+\begin{enumerate}
+
+\item each part is nonempty,
+
+\item no two parts overlap, and
+
+\item every element of $A$ is in some part.
+
+\end{enumerate}
+
+\end{enumerate}
+
+Last time we looked at how relations can impose an `ordering' upon a set. This time we will look at how relations can impose a `grouping' on a set.\\
+
+Consider the relation:
+
+Domain/Codomain: $A = \lbrace 0, 1, 2, 3, 4, 5, 6, 8 \rbrace$
+
+Relation: $R = \lbrace \left( a_1, a_2 \right) \in A \times A \vert \left( a_1 - a_2 \right) \equiv_2 0 \rbrace$\\
+
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (0) {0};
+  \node[main node] (1) [below left of=0] {1};
+  \node[main node] (2) [below right of=0] {2};
+  \node[main node] (3) [below left of=1] {3};
+  \node[main node] (4) [below right of=2] {4};
+  \node[main node] (5) [below right of=3] {5};
+  \node[main node] (6) [below left of=4] {6};
+  \node[main node] (8) [below right of=5] {8};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (0) edge [loop right] node {} (0)
+        edge node {} (2)
+        edge [bend left] node {} (4)
+        edge node {} (6)
+        edge node {} (8)
+    (1) edge [loop right] node {} (1)
+        edge node {} (3)
+        edge node {} (5)
+    (2) edge [loop right] node {} (2)
+        edge node {} (0)
+        edge node {} (4)
+        edge node {} (6)
+        edge node {} (8)
+    (3) edge [loop right] node {} (3)
+        edge node {} (1)
+        edge node {} (5)
+    (4) edge [loop right] node {} (4)
+        edge [bend right] node {} (0)
+        edge node {} (2)
+        edge node {} (6)
+        edge [bend left]  node {} (8)
+    (5) edge [loop right] node {} (5)
+        edge node {} (1)
+        edge node {} (3)
+    (6) edge [loop right] node {} (6)
+        edge node {} (0)
+        edge node {} (2)
+        edge node {} (4)
+        edge node {} (8)
+    (8) edge [loop right] node {} (8)
+        edge node {} (0)
+        edge node {} (2)
+        edge [bend right] node {} (4)
+        edge node {} (6);
+\end{tikzpicture}\\
+
+You will notice that this relation has broken the set into two part. You could even say the set was part-itioned. What properties does this relation have? Could we prove it? (Hint: Yes!)\\
+
+Claim: $R$ is an equivalence relation $A$.\\
+
+Proof: $R$ is an equivalence relation on $A$. We will prove this directly.\\
+
+First, we will show that $R$ is reflexive. Let $a \in A$. We can see that $a - a = 0$, so $a - a \equiv_2 = 0$. Therefore $\left( a, a \right) \in R$ and the relation is reflexive.\\
+
+Next we will show that $R$ is symmetric. Let $a_1, a_2 \in A$ such that $a_1 \neq a_2$ and $\left( a_1, a_2 \right) \in R$. This means that $a_1 - a_2 \equiv_2 0$. Multiplying each side by $-1$, we see that $a_2 - a_1 \equiv_2 0$. Therefore $\left( a_2, a_1 \right) \in R$ and the relation is symmetric.\\
+
+Finally, we will show that $R$ is transitive. Let $a_1, a_2, a_3 \in A$ such that $\left( a_1, a_2 \right) \in R$ and $\left( a_2, a_3 \right) \in R$. This means that $a_1 - a_2 \equiv_2 0$ and $a_2 - a_3 \equiv_2 0$. Simplifying, we see that $a_1 \equiv_2 a_2$. Substituting, $a_1 - a_3 \equiv_2 0$. Therefore $\left( a_1, a_3 \right) \in R$ and the relation is transitive.\\
+
+This relation is reflexive, symmetric, and transitive. Thus, $R$ is an equivalence relation on $A$. $\blacksquare$\\
+
+Consider this relation:
+
+Domain/Codomain: $\mathcal{P} \left( A \right)$
+
+Relation: $R = \lbrace \left( S_1, S_2 \right) \in \mathcal{P} \left( A \right) \times \mathcal{P} \left( A \right) \vert n \left( S_1 \right) = n \left( S_2 \right) \rbrace$\\
+
+Claim: $R$ is an equivalence relation on $\mathcal{P} \left( A \right)$.\\
+
+Scratch:\\
+
+Proof: $R$ is an equivalence relation on $\mathcal{P} \left( A \right)$. We will prove this directly.\\
+
+First, we will show that $R$ is reflexive. Let $S \in \mathcal{P} \left( A \right)$. We can see that $n \left( S \right) = n \left( S \right)$, so $\left( S, S \right) \in R$ and the relation is reflexive.\\
+
+Next we will show that $R$ is symmetric. Let $S_1, S_2 \in \mathcal{P} \left( A \right)$ such that $S_1 \neq S_2$ and $\left( S_1, S_2 \right) \in R$. This means that $n \left( S_1 \right) = n \left( S_2 \right)$ or $n \left( S_2 \right) = n \left( S_1 \right)$. Therefore, $\left( S_2, S_1 \right) \in R$ and the relation is symmetric.\\
+
+Finally, we will show that $R$ is transitive. Let $S_1, S_2, S_3 \in \mathcal{P} \left( A \right)$ such that $\left( S_1, S_2 \right) \in R$ and $\left( S_2, S_3 \right) \in R$. This means that $n \left( S_1 \right) = n \left( S_2 \right)$ and $n \left( S_2 \right) = n \left( S_3 \right)$. Substituting, we see that $n \left( S_1 \right) = n \left( S_3 \right)$. Therefore, $\left( S_1, S_3 \right) \in R$ and the relation is transitive.\\
+
+This relation is reflexive, symmetric, and transitive. Thus, $R$ is an equivalence relation on $\mathcal{P} \left( A \right)$. $\blacksquare$
+
+\section{4.6 - Numerical Functions in Discrete Math}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Floor - $\lfloor x \rfloor$ the greatest integer less than or equal to $x$
+
+\item Ceiling - $\lceil x \rceil$ the smallest integer greater than or equal to $x$
+
+\item $\log_b r = p$ - $p$ is the base $b$ logarithm of $r$
+
+\end{enumerate}
+
+In this section we will cover three functions that are useful in discrete math. As everyone here is somewhat familiar with floor, ceiling, and log, I present the following puzzles:
+
+\begin{enumerate}
+
+\item How many multiples of $3$ are between $1$ and $300$?
+
+$\lfloor \frac{300}{3} \rfloor = 100$
+
+\item How many multiples of $2$ or $3$ are there between $2009$ and $20018$?
+
+$\left( \lfloor \frac{20018}{2} \rfloor - \lfloor \frac{2008}{2} \rfloor \right) + \left( \lfloor \frac{20018}{3} \rfloor - \lfloor \frac{2008}{3} \rfloor \right) - \left( \lfloor \frac{20018}{6} \rfloor - \lfloor \frac{2008}{6} \rfloor \right) = 13344$
+
+\item How many digits does $90!$ have?
+
+$\lfloor \log_{10} \left( 90! \right) \rfloor + 1 = 139$
+
+\item How many zeros are on the end of $90!$?
+
+$\lfloor \frac{90}{5} \rfloor + \lfloor \frac{90}{25} \rfloor = 21$
+
+\item How many digits does $90!$ have in binary?
+
+$\lfloor \log_2 \left( 90! \right) \rfloor + 1 = 458$
+
+\end{enumerate}
+
+\section{4.8 - Growth of Functions}
+
+Definitions:
+
+\begin{enumerate}
+
+\item $O \left( g \left( n \right) \right)$ - The set of all functions $f : \mathbb{N} \rightarrow \mathbb{R}^+$ such that for all $n \geq N$, $f \left( n \right) \leq K \cdot g \left( n \right)$ for some real number $K$ and some natural number $N$. ``$f \left( n \right)$ grows no faster than $g \left( n \right)$''
+
+\item $\Omega \left( g \left( n \right) \right)$ - The set of all functions $f : \mathbb{N} \rightarrow \mathbb{R}^+$ such that for all $n \geq N$, $f \left( n \right) \geq L \cdot g \left( n \right)$ for some real number $L$ and some natural number $N$. ``$f \left( n \right)$ grows at least as fast as $g \left( n \right)$''
+
+\item $\Theta \left( g \left( n \right) \right)$ - $O \left( g \left( n \right) \right) \cap \Omega \left( g \left( n \right) \right)$. ``$f \left( n \right)$ and $g \left( n \right)$ grow at the same rate''
+
+\end{enumerate}
+
+$O$ is used in analysis of algorithms (the book has some examples).\\
+
+The important parts of these definitions are the witnesses, $K, L,$ and $N$.\\
+
+Find a $K$ and $N$ that demonstrates that $f \left( n \right) = 3 n^3 + 2 n + 1 \in O \left( n^4 \right)$.\\
+
+$K = 6$, $N = 0$\\
+
+Find a $K, L,$ and $N$ that demonstrates that $f \left( n \right) = n^5 + 2 n^2 + 9 n^{-2} \in \Theta \left( n^5 \right)$.\\
+
+$K = 12$, $L = 1$, $N = 0$\\
+
+Find a $K, L,$ and $N$ that demonstrates that $f \left( n \right) = \log_2 \left( n^2 \right) \in \Theta \left( \ln \left( n \right) \right)$.\\
+
+$K = 2 \log_2 \left( e \right)$, $L = 2 \log_2 \left( e \right)$, $N = 0$
+
+\end{document}

@@ -1,0 +1,145 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 2.8 - Nonlinear Models \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Write an IVP as a model for a problem described in words to include descriptions of variables and a list of assumptions
+
+\item Solve your IVP and make conclusions about the original problem
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Linear Models}
+
+We will use this lesson and next lesson to review all of the material we have covered in the block so far. For each of the scenarios below
+
+\begin{enumerate}
+
+\item Write the problem as a DE and IVP
+
+\item List all assumptions and variables, with units
+
+\item Describe the DE in terms of order, type, linearity, homogeneity, and autonomony
+
+\item Identify intervals upon which unique solutions exist
+
+\item Identify the interval upon which your IVP has a unique solution
+
+\item Plot a derivative field for your DE
+
+\item Sketch an estimated solution curve on the derivative field
+
+\item Plot a phase portrait for your DE, if applicable
+
+\item Use your phase portrait to describe the long term behavior of the IVP
+
+\item Numerically solve the IVP (Euler's Method)
+
+\item Analytically solve the IVP (if possible)
+
+\item Plot the solution curve on the derivative field
+
+\item Interpret your solution in the context of the original scenario
+
+\end{enumerate}
+
+\pagebreak
+
+The local bear population grows at a rate of $28$ individuals per individual per year, but the population has a carrying capacity of $2009$ individuals. Local permits allow for the hunting of $9$ bears each year. The current population is $209$ bears. Determine the long term behavior of the population. What would happen if new permits allowed for hunting $34$ bears per year? What if $12$ rehabilitated bears were released into the wild each year? What about both?\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+~\\
+
+An outdoor decorative pond in the shape of a hemispherical tank is to be filled with water pumped into the tank through an inlet at the bottom at a rate of $\pi$ cubic feet per minute. Suppose that the radius of the tank is $10$ ft and the tank is initially empty. As the tank fills, it loses water through evaporation. Assume that the rate of evaporation is proportional to the area of the surface of the water with a constant of proportionality of $0.01$. Determine the long term behavior of the tank.
+
+\end{document}

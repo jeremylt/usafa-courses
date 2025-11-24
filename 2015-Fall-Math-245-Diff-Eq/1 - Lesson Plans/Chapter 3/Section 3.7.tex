@@ -1,0 +1,189 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 3.7 - Nonlinear Equations \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Solve a nonlinear IVP using reduction of order by the substitution $u = y'$ when either the dependent or independent variable to not explicitly appear in the DE
+
+\item Approximate the solution to a nonlinear IVP using a Taylor Series
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problem}
+
+Given: $x^2 y'' + xy' - y = \frac{1}{x + 1}$\\
+
+Want: Determine the interval over which unique solutions are guaranteed to exist. Solve the ODE.\\
+
+Solve:
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Nonlinear Models}
+
+There are several important differences when dealing with nonlinear ODEs. (How can we tell of an ODE is nonlinear again?) Superposition no longer works, and solutions are much more difficult to find. We will look at a couple of techniques for finding solutions.
+
+\subsection{Reduction of Order}
+
+We can cleverly use the substitution $u = y'$ to reduce the order of the ODE.\\
+
+Dependent variable missing:\\
+
+Given: $y'' + \left( y' \right) ^2 + 1 = 0$\\
+
+Want: Solve the ODE\\
+
+Solve: Let $u = y'$
+
+Thus, $u' + u^2 + 1 = 0$
+
+$\int \frac{1}{u^2 + 1} du = \int dx$
+
+Let $u = tan \left( v \right)$ and $du = sec^2 \left( v \right) dv$
+
+$\int \frac{sec^2 \left( v \right)}{sec^2 \left( v \right)} dv = \int dx$
+
+$v = x + c_1$ or $arctan \left( u \right) = x + c_1$
+
+$u = tan \left( x + c_1 \right)$
+
+$y' = tan \left( x + c_1 \right)$
+
+$\int dy = \int tan \left( x + c_1 \right) dx$
+
+$y = - ln \lvert x + c_1 \rvert + c_2$\\
+
+Independent variable missing:\\
+
+Given: $y'' + 2y \left( y' \right)^3 = 0$\\
+
+Want: Solve the ODE\\
+
+Solve: Let $u = y'$ and $y'' = \frac{du}{dx} = \frac{du}{dy} \frac{dy}{dx} = u \frac{du}{dy}$
+
+$u \frac{du}{dy} + 2y u^3 = 0$
+
+$\int \frac{1}{u^2} du = \int -2y dy$
+
+$- u^{-1} = -y^2 + c_1$
+
+$u = \frac{1}{y^2 + c_2}$
+
+$y' = \frac{1}{y^2 + c_2}$
+
+$\int \left( y^2 + c_2 \right) dy = \int dx$
+
+$\frac{1}{3} y^3 + c_2 y = x + c_3$
+
+\subsection{Taylor Series}
+
+This works as we would hope. We assume the solution can be written as a Taylor series centered at $x = 0$ and determine the coefficients.\\
+
+Given: $y'' = x + y^2, y \left( 0 \right) = 1, y' \left( 0 \right) = 1$\\
+
+Want: Solve the ODE via a Taylor series\\
+
+Solve: Lets assume that the solution is analytic and has a Taylor series expansion centered at $x = 0$
+
+$y \left( x \right) = y \left( 0 \right) + \frac{y' \left( 0 \right)}{1!} x + \frac{y'' \left( 0 \right)}{2!} x^2 + \frac{y''' \left( 0 \right)}{3!} x^3 + \frac{y^{\left( 4 \right)} \left( 0 \right)}{4!} x^4 + \frac{y^{\left( 5 \right)} \left( 0 \right)}{5!} x^5 + \cdots$\\
+
+$y \left( 0 \right) = 1$
+
+$y' \left( 0 \right) = 1$
+
+$y'' \left( 0 \right) = 0 + 1^2 = 1$
+
+$y''' \left( x \right) = 1 + 2 y y'$
+
+$y''' \left( 0 \right) = 1 + 2 \left( 1 \right) \left( 1 \right) = 3$
+
+$y^{\left( 4 \right)} \left( x \right) = 2 y'^2 + 2 y y''$
+
+$y^{\left( 4 \right)} \left( 0 \right) = 2 \left( 1 \right)^2 + 2 \left( 1 \right) \left( 1 \right) = 4$
+
+$y^{\left( 5 \right)} \left( x \right) = 6 y' y'' + 2 y y'''$
+
+$y^{\left( 5 \right)} \left( 0 \right) = 6 \left( 1 \right) \left( 1 \right) + 2 \left( 1 \right) \left( 3 \right) = 12$
+
+$y \left( x \right) = 1 + x + \frac{1}{2} x^2 + \frac{1}{2} x^3 + \frac{1}{6} x^4 + \frac{1}{10} x^5 + \cdots$
+
+\end{document}

@@ -1,0 +1,89 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 (5/5/12)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker (http://www.howtotex.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Block III Review \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+\begin{enumerate}
+
+\item Find the mass and center of mass of the solid bounded by the parabolic cylinder $z = 1 - y ^ 2$ and the planes $x + z = 1$, $x = 0$, and $z = 0$, with the density function $\rho \left(x, y, z \right) = 4$.
+
+\item Reverse the order of integration and evaluate the integral $\int ^ 8 _ 0 \int ^ 2 _ {\sqrt[3]{y}} e ^ {x ^ 4} dx dy$.
+
+\item Find the volume and centroid of the solid $E$ that lies above the cone $z = \sqrt{x ^ 2 + y ^ 2}$ and below the sphere $x ^ 2 + y ^ 2 + z ^ 2 = 1$.
+
+\item A lamina occupies the region inside the circle $x ^ 2 + y ^ 2 = 2 y$ but outside the circle $x ^ 2 + y ^ 2 = 1$ with density inversely proportional to the distance from the origin. Find its moments about the $x$ and $y$ axes.
+
+\item Find the area of the region inside the cardioid $r = 1 + cos \left( \theta \right)$ and outside the circle $r = 3 cos \left( \theta \right)$.
+
+\item Challenge Problem for Motivated Students (Above GR Level): If $\vec{a}$, $\vec{b}$, and $\vec{c}$ are constant vectors and $\vec{r}$ is the position vector, $\vec{r} = \langle x, y, z \rangle$, and $E$ is given by the inequalities $0 \leq \vec{a} \cdot \vec{r} \leq \alpha$, $0 \leq \vec{b} \cdot \vec{r} \leq \beta$, and $0 \leq \vec{c} \cdot \vec{r} \leq \gamma$, show that $\int \int \int _ E \left( \vec{a} \cdot \vec{r} \right) \left( \vec{b} \cdot \vec{r} \right) \left( \vec{c} \cdot \vec{r} \right) dV = \frac{\left( \alpha \beta \gamma \right) ^ 2}{8 \lvert \vec{a} \cdot \left( \vec{b} \times \vec{c} \right) \rvert}$
+
+\item Challenge Problem for Motivated Students (Above GR Level): If $\lceil x \rceil$ is the value of $x$ rounded up to the nearest integer, calculate the integral $\int ^ 3 _ 1 \int ^ 5 _ 2 \lceil x + y \rceil dy dx$.
+
+\end{enumerate}
+
+\end{document}

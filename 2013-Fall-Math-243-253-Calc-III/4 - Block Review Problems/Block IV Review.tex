@@ -1,0 +1,89 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 (5/5/12)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker (http://www.howtotex.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Block IV Review \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+\begin{enumerate}
+
+\item Evaluate $\oint _ C \vec{F} \cdot d \vec{r}$, where $\vec{F} = \langle e ^ {- x} + y ^ 2, e ^ {- y} + x ^ 2 \rangle$ and $C$ consists of the arc of the curve $y = cos \left( x \right)$ from $\left( - \frac{\pi}{2},0 \right)$ to $\left( \frac{\pi}{2}, 0 \right)$ and the line segment from $\left( \frac{\pi}{2}, 0 \right)$ to $\left( - \frac{\pi}{2},0 \right)$.
+
+\item Calculate the flux of the vector field $\vec{F} = \langle x y e ^ z, x y ^ 2 z ^ 3, - y e ^ z \rangle$ across the surface of the box bounded by the coordinate planes and the three planes $x = 3$, $y = 2$, and $z = 1$.
+
+\item Calculate the mass of a wire stretched along the path $\vec{r} \left( t \right) = \langle t, t ^ 2, t ^ 2 \rangle$, $0 \leq t \leq 1$, with density given by the function $\rho \left( x, y, z \right) = x y z$.
+
+\item Find the surface area of the portion of the paraboloid $f \left( x, y \right) = 9 - x ^ 2 - y ^ 2$ in the first octant.
+
+\item Find the work done to move a particle in the vector field $\vec{F} = \langle y z e ^ {x z}, e ^ {x z}, x y e ^ {x z} \rangle$ along the straight line from $\left( 4, 4, 8 \right)$ to $\left( 9, 0, 1 \right)$.
+
+\item Challenge Problem for Motivated Students (Above GR Level): Find the positively oriented simple closed curve $C$ for which the value of the line integral $\oint _ C \left( y ^ 3 - y \right) dx - 2 x ^ 3 dy$ is a maximum.
+
+\item Challenge Problem for Motivated Students (Above GR Level): Calculate the flux of the curl of the vector field $\vec{F} = \langle x ^ 2 y, x y ^ 2, z \rangle$ across the surface of the portion of the hyperbolic paraboloid $f \left( x, y \right) = \frac{x ^ 2}{9} - \frac{y ^ 2}{16}$ inside the cylinder $x ^ 2 + y ^ 2 = 9$.
+
+\end{enumerate}
+
+\end{document}

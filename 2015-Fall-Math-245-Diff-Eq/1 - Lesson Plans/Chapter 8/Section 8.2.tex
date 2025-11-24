@@ -1,0 +1,155 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+\usepackage{mathrsfs}
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 8.2 - Systems of Linear Algebraic Equations \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Use Gaussian and Gauss-Jordan elimination to solve a system of linear systems
+
+\item Use Gaussian and/or Gauss-Jordan elimination to determine if a system of linear equations has zero, one, or infinite solutions
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up}
+
+Given: Given: $\mathbf{A} = \left[ \begin{array}{lll}
+            2 & 0 & 9 \\
+            0 & 2 & 8
+        \end{array} \right]
+        \mathbf{B} = \left[ \begin{array}{ll}
+            1 & 2  \\
+            2 & 0  \\
+            0 & 9 
+        \end{array} \right]$\\
+        
+Want: $\mathbf{A} \mathbf{B}$ and $\mathbf{B} \mathbf{A}$\\
+
+Solve:\\
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Gauss-Jordan Elimination}
+
+We need a few definitions, and then we can easily solve systems by using linear algebra. Here we go:\\
+
+Augmented matrix: Make a single matrix by appending the column vector representing the right hand side of the system of equations to the matrix of coefficients.\\
+
+Once a system is represented by an augmented matrix, we can interchange rows, multiply rows by constants, or replaces rows with linear combinations of rows in order to achieve row-echelon form or reduced row-echelon form.\\
+
+Row-Echelon Form: First nonzero entry in each row is 1, each consecutive nonzero row has its first nonzero entry 1 column to the right of the previous row, and all zero rows are at the bottom of the matrix\\
+
+Reduced Row-Echelon Form: Row-Echelon Form were all entries other than the first nonzero entry in a row are zero\\
+
+Gaussian Elimination: The process of putting a matrix into row-echelon form via the aforementioned operations\\
+
+Gauss-Jordan elimination: The process of putting a matrix into reduced row-echelon form via the aforementioned operations\\
+
+Given: $2 x_1 + 3 x_2 + x_3 = 6, x_1 + 2 x_2 + 2 x_3 = 3, 3 x_3 + 5 x_2 + 3 x_3 = 4$\\
+
+Want: Find all solutions to this system of equations or explain why no solution exists\\
+
+Solve: \\
+
+~\\
+
+~\\
+
+~\\
+
+Given: $2 x_1 + 3 x_2 + x_3 = 0, x_1 + 2 x_2 + 2 x_3 = 0$\\
+
+Want: Find all solutions to this system of equations or explain why no solution exists\\
+
+Solve: \\
+
+~\\
+
+~\\
+
+~\\
+
+Given: $2 x_1 + 3 x_2 + x_3 = 6, x_1 + 2 x_2 + 2 x_3 = 3$\\
+
+Want: Find all solutions to this system of equations or explain why no solution exists\\
+
+Solve:
+
+\end{document}

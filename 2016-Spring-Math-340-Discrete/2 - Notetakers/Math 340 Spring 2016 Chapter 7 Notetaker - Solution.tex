@@ -1,0 +1,410 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb,forest} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{multirow}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 7 - Graphs and Trees \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+In this chapter we will focus on Graph Theory.
+
+%----------------------------------------------------------------------------------------
+%	Section 7.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 7.1 - Graph Theory}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Graph - a set of edges and vertices
+
+\item Vertices - nodes or endpoints
+
+\item Edges - line segments or arcs ending at one or two vertices
+
+\item Loop - an edge with only one endpoint
+
+\item Multiple Edges - two edges with the same endpoints
+
+\item Adjacent Nodes - two nodes that are joined by an edge
+
+\item Walk - a sequence of alternating vertices and edges, which begins and ends with a vertex and each edge in the list lies between its endpoints
+
+\begin{enumerate}
+
+\item Closed - a walk that starts and stops at the same vertex
+
+\item Length - the number of edges in the walk
+
+\item Trivial Walk - a walk of length $0$
+
+\end{enumerate}
+
+\item Trail - a walk with no repeated edges
+
+\item Path - a walk with no repeated vertices
+
+\item Circuit - a closed trail
+
+\item Trivial Circuit - a circuit with one vertex and no edges
+
+\item Eulerian - a trail or circuit that uses every edge in the graph
+
+\item Cycle - nontrivial circuit where the only repeated node is the first/last
+
+\item Simple Graph - undirected, unweighted graph with no loops or multiple edges
+
+\item Directed Graph - a graph where each edge as an associated direction
+
+\item Incident - an edge is incident with a node if the node is the endpoint of the edge
+
+\item Degree - number of times a node is an endpoint for an edge; loops are counted twice
+
+\item Connected - there is a walk between any pair of distinct nodes
+
+\item Subgraph - a subset of nodes and associated edges in the graph
+
+\item Connected Component - a connected subgraph such that no other connected subgraph that contains this subgraph exists
+
+\item Eulerian Graph - a graph with an Eulerian circuit
+
+\end{enumerate}
+
+This is a very large number of definitions. Today we will focus on fleshing out all of these definitions. Grab a friend, a portion of board-space, and a few definitions. Write the definitions of these terms and draw a graph to illuminate your definition.
+
+\section{Section 7.2 - Proofs About Graphs and Trees}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Tree - connected simple graph that has no cycles
+
+\item Leaves - vertices of degree $1$ in a tree
+
+\item Spanning Tree - Let $G$ be a simple, connected graph. The subgraph $T$ is a spanning tree of $G$ if $T$ is a tree and every node in $G$ is a node in $T$
+
+\item Weighted Graph - a graph with numerical weights assigned to each edge
+
+\item Minimal Spanning Tree - a spanning tree with the smallest total weight
+
+\end{enumerate}
+
+Today we will focus on graph theory proofs. I encourage you to look at the proofs in the book. I will do an example proof by contrapositive (remember those?) and then you will do a proof by induction.\\
+
+Proof: For every connected graph $G$ with at least one edge, if $G$ has no cycles, then $G$ has at least one vertex of degree $1$. We will prove this by contrapositive. The contrapositive of this statement is: If every vertex of $G$ has degree at least $2$, then $G$ has a cycle.\\
+
+Let $n$ be the number of vertices in $G$, and choose $v_0$ to be any vertex in $G$. We will choose vertices to build a walk. Since $v_0$ has degree of at least $2$, we can choose vertex $v_1$ to be the other endpoint of an edge incident with $v_0$. Since $v_1$ has degree of at least $2$ and we have already used the edge $\left[ v_0, v_1 \right]$, we can choose vertex $v_2$ to be the second endpoint of a different edge incident with $v_1$. We can continue in this fashion until vertex $v_n$ is chosen. The is walk uses $n + 1$ vertices, but $G$ only has $n$ vertices, so by the pigeonhole principle there must be a value $j$ such that $v_i = v_j$ for some $i < j$. This means that there is a cycle in $G$.\
+
+Therefore, the contrapositive and the original statement is true. For every connected graph $G$ with at least one edge, if $G$ has no cycles, then $G$ has at least one vertex of degree $1$. $\blacksquare$\\
+
+Now try these proofs by induction:\\
+
+Claim: For every tree $G$ with at least one edge, $G$ has at least two leaves.\\
+
+Proof: For every tree $G$ with at least one edge, $G$ has at least two leaves. We will prove this by induction.\\
+
+First the base case. Consider a tree with at one edge. The only tree with one edge has two vertices, both of which have degree $1$, so the base case holds.\\
+
+Now the induction. We assume that a tree with $n - 1$ edges has at least two leaves for some $n \geq 2$. Consider any tree $T$ with $n$ edges. From our previous proof, we know that if $T$ has no cycles, then $T$ has at least one vertex of degree $1$. Let's call that vertex $v$ and the adjacent node $w$. We form the graph $T'$ by removing $v$ and the edge $\lbrace v, w \rbrace$. The result is a tree with $n - 1$ edges, so $T'$ must have at least two leaves. The vertex $w$ is the only vertex that has different degree in graph $T'$ and graph $T$. Thus, there must exist a vertex that isn't $w$ that has degree $1$, vertex $u$. Both $v$ and $u$ are leaves in $T$.\\
+
+The base case and the inductive case hold. Thus, by the principle of mathematical induction, for every tree $G$ with at least one edge, $G$ has at least two leaves. $\blacksquare$\\
+
+Claim: If $T$ is a tree with $n$ edges, then $T$ has $n + 1$ vertices.\\
+
+Proof: If $T$ is a tree with $n$ edges, then $T$ has $n + 1$ vertices. We will prove this by induction.\\
+
+First the base case. A tree with $0$ edges does have $1$ vertex.\\
+
+Now the induction. We assume that a tree with $0, 1, \dots$ or, $n - 1$ edges has $1, 2, \dots$ or, $n$ vertices, respectively, for some $n \geq 2$. Consider a tree $T$ with $n$ edges. We choose and remove any edge $\lbrace v, w \rbrace$, creating the graph $T'$. The graph $T'$ has two connected components $H_1$ and $H_2$, which are both trees. Let $k_1$ be the number of edges in $H_1$ and $k_2$ be the number of edges in $H_2$. Additionally, we know that $k_1 + k_2 = n - 1$. From our hypothesis, we know that $H_1$ has $k_1 + 1$ vertices, and we know that $H_2$ has $k_2 + 1$ vertices. Thus, our original tree $T$ has $k_1 + 1 + k_2 + 2 = n + 1$ vertices. The inductive case holds.\\
+
+The base case and the inductive case hold. Thus, by the principle of mathematical induction, if $T$ is a tree with $n$ edges, then $T$ has $n + 1$ vertices. $\blacksquare$
+
+\section{Section 7.3 - Isomorphism and Planarity}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Isomorphic - There is a one to one and onto function from the nodes of $G$ to the nodes of $H$ such that $\lbrace v, w \rbrace$ is an edge of $G$ if and only if $\lbrace f \left( v \right), f \left( w \right) \rbrace$ is an edge of $H$
+
+\item Planar - There is a way to draw the graph on a plane so that no edges cross
+
+\item Embedding - The drawing of the graph on a plane
+
+\item Bipartite - The graph's nodes can be partitioned into two disjoint sets $S_1$ and $S_2$ so that every edge in the graph has one endpoint in $S_1$ and one in $S_2$
+
+\item Complete Graph - Simple graph with an edge between every pair of distinct nodes
+
+\item Complete Bipartite Graph - Simple bipartite graph with edges connecting each nodes in $S_1$ to every node in $S_2$
+
+\end{enumerate}
+
+How can we verify that two graphs are the same?  Consider the following three graphs:\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {1};
+  \node[main node] (2) [right of=1] {2};
+  \node[main node] (3) [above of=2] {3};
+  \node[main node] (4) [right of=3] {4};
+  \node[main node] (5) [right of=2] {5};
+  \node[main node] (6) [right of=5] {6};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    (2) edge (3)
+        edge (5)
+    (3) edge (4)
+    (4) edge (5)
+    (5) edge (6);
+\end{tikzpicture}\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {a};
+  \node[main node] (2) [right of=1] {b};
+  \node[main node] (3) [above of=2] {e};
+  \node[main node] (4) [right of=3] {d};
+  \node[main node] (5) [right of=2] {c};
+  \node[main node] (6) [right of=4] {f};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    (2) edge (3)
+        edge (5)
+    (3) edge (4)
+    (4) edge (5)
+    (4) edge (6);
+\end{tikzpicture}\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {u};
+  \node[main node] (2) [right of=1] {v};
+  \node[main node] (3) [above of=2] {y};
+  \node[main node] (4) [right of=3] {x};
+  \node[main node] (5) [right of=2] {w};
+  \node[main node] (6) [left of=3] {z};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    (2) edge (3)
+        edge (5)
+    (3) edge (4)
+    (3) edge (6)
+    (4) edge (5);
+\end{tikzpicture}\\
+
+Which two of these graphs are the same? Which are different? How can we tell?\\
+
+We need to construct an isomorphism from one set of nodes to the other, or demonstrate that no such isomorphism can be made.\\
+
+Given three houses, can you connect water, electricity, and gas to all three houses without one service's utilities crossing over or under the others? In other words, is the graph $K_{3, 3}$ planar?\\
+
+The graph $K_{3, 3}$ is not planar.\\
+
+What about $K_4$? $K_5$?\\
+
+$K_4$ is planar, but $K_5$ is not.
+
+\section{Section 7.6 - Binary Trees}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Binary Tree - a structure that is either empty or consists of one or more does. In this case, one  of the nodes is designated as the root node, and the remaining nodes are separated into two disjoint sets that are in turn binary trees.
+
+\item Level - If $v$ is the root, then the level is $1$. Otherwise the level of $v$ is $1$ more than the level of $v$ in the left or right subtree of $T$.
+
+\item Height - An empty binary tree has height $0$. A nonempty binary tree has height $1$ more than the larger of the heights of the left and right subtrees.
+
+\item Binary Search Tree - a binary tree where every nonleaf a) a label that is greater than all the labels on the nodes of the left subtree and b) a label that is less than all the labels on the nodes of the right subtree
+
+\end{enumerate}
+
+Consider the list $8, 9, 4, 5, 7, 2, 1, 3, 0, 10, 6$. Put these entries in a binary search tree in the order that they are presented here.\\
+
+\begin{forest}
+	[8
+		[4
+			[2
+				[1
+					[0]
+					[,phantom]
+				]
+				[3]
+			]
+			[5
+				[,phantom]
+				[7
+					[6]
+					[,phantom]
+				]
+			]
+		]
+		[9
+			[,phantom]
+			[10]
+		]
+	]
+\end{forest}
+
+List the elements of the binary search tree from a preorder, postorder, and inorder traversal.\\
+
+Preorder - $8, 4, 2, 1, 0, 3, 5, 7, 6, 9, 10$
+
+Postorder - $0, 1, 3, 2, 6, 7, 5, 4, 10, 9, 8$
+
+Inorder - $0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10$\\
+
+Create binary trees representing the following expressions:\\
+
+$4 + \left( 2 \cdot 3 \right)$
+
+$\left( 4 + 2 \right) \cdot 3$\\
+
+\begin{forest}
+	[$+$
+		[4]
+		[$\cdot$
+			[2]
+			[3]
+		]
+	]
+\end{forest}
+
+Preorder - $\left( +, 4, \left( \cdot, 2, 3 \right) \right)$
+
+Postorder - $\left( 4, \left( 2, 3, \cdot \right), + \right)$
+
+Inorder - $4 + \left( 2 \cdot 3 \right)$\\
+
+\begin{forest}
+	[$\cdot$
+		[$+$
+			[4]
+			[2]
+		]
+		[3]
+	]
+\end{forest}
+
+Preorder - $\left( \cdot, \left( +, 4, 2 \right), 3 \right)$
+
+Postorder - $\left( \left( 4, 2, + \right), 3, \cdot \right)$
+
+Inorder - $\left( 4 + 2 \right) \cdot 3$\\
+
+List the elements of the binary tree from a preorder, postorder, and inorder traversal.\\
+
+And now it's time for some tree proofs:\\
+
+Claim: For all $n \geq 1$, any nonempty binary tree of height $n$ has no more than $2^{n - 1}$ leaves.\\
+
+Proof: For all $n \geq 1$, any nonempty binary tree of height $n$ has no more than $2^{n - 1}$ leaves. We will prove this by induction.\\
+
+First the base case. A binary tree of height $1$ has exactly $1 = 2^{1 1}$ leaf, so the formula holds.\\
+
+Now the induction. We assume that for some $n \geq 2$ any nonempty binary tree of height $n - 1$ has no more than $2^{n - 2}$ leaves. When we add a level, we can at most double the number of leaves in our binary tree. This means that a binary tree of height $n$ can have no more than $2 \cdot 2^{n - 2} = 2^{n -1}$ leaves. Thus, the inductive case holds.\\
+
+The property holds for the base case and the inductive case. Therefore, by the principle of mathematical induction, for all $n \geq 1$, any nonempty binary tree of height $n$ has no more than $2^{n - 1}$ leaves. $\blacksquare$\\
+
+Claim: If a list of $n$ distinct numbers is stored in a binary search tree $T$, then the height of $T$ is at least $\lfloor \log_2 n \rfloor + 1$.\\
+
+Proof: If a list of $n$ distinct numbers is stored in a binary search tree $T$, then the height of $T$ is at least $\lfloor \log_2 n \rfloor + 1$. We will prove this directly. Let $n$ be the number of nodes in the binary search tree generated from our list, and let $h$ be the height of this binary tree. As shown in the homework, a binary tree of height $h$ has at most $2^h - 1$ nodes. If we have used the fewest number of levels possible, then $n \leq 2^h - 1$. Simplifying, we see that $\log_2 \left( n + 1 \right) \leq h$. The value of $h$ must be an integer, so we see that $\lfloor \log_2 n + 1 \rfloor \leq h$ or $h \geq \lfloor \log_2 n \rfloor + 1$. If a list of $n$ distinct numbers is stored in a binary search tree $T$, then the height of $T$ is at least $\lfloor \log_2 n \rfloor + 1$. $\blacksquare$
+
+\section{Section 7.7 - Hamiltonian Cycles and the TSP}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Path - a list of vertices in which every consecutive pair of vertices is connected by an edge and no vertex appears more than once
+
+\item Cycle - a path where the first and last nodes are identical
+
+\item Hamiltonian Cycle - a cycle that uses every node of G
+
+\item Hamiltonian Graph - A graph that contains a Hamiltonian cycle
+
+\end{enumerate}
+
+Interestingly, there is no simple result that tells us if a graph is Hamiltonian, unlike with Eulerian graphs.\\
+
+With these definitions, we will investigate a Traveling Salesperson Problem with some live data.
+
+\end{document}

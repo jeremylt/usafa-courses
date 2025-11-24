@@ -1,0 +1,833 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     27773,        824]
+NotebookOptionsPosition[     26533,        779]
+NotebookOutlinePosition[     26907,        795]
+CellTagsIndexPosition[     26864,        792]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Section 15.2", "Title",
+ CellChangeTimes->{{3.6320694407982893`*^9, 3.6320694534890957`*^9}, 
+   3.635246972522993*^9}],
+
+Cell[CellGroupData[{
+
+Cell["Example Problem", "Chapter",
+ CellChangeTimes->{{3.6320694855245976`*^9, 3.632069495383569*^9}}],
+
+Cell[TextData[{
+ "Given : ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["u", "xx"], "=", 
+     SubscriptBox["u", "t"]}], ",", " ", 
+    RowBox[{"x", ">", "0"}], ",", " ", 
+    RowBox[{"t", ">", "0"}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"u", "(", 
+     RowBox[{"0", ",", "t"}], ")"}], "=", 
+    RowBox[{"60", "-", 
+     RowBox[{"40", 
+      RowBox[{"\[ScriptCapitalU]", "(", 
+       RowBox[{"t", "-", "2"}], ")"}]}]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["lim", 
+      RowBox[{"x", "\[Rule]", " ", "\[Infinity]"}]], 
+     RowBox[{"u", "(", 
+      RowBox[{"x", ",", "t"}], ")"}]}], "=", "60"}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"u", "(", 
+     RowBox[{"x", ",", "0"}], ")"}], "=", "60"}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\nWant : Solve the PDE\n\nSolve :"
+}], "Text",
+ CellChangeTimes->{{3.619959856676915*^9, 3.619960053049551*^9}, {
+  3.635246986315993*^9, 3.6352470396629925`*^9}, {3.6352475251679926`*^9, 
+  3.6352476208369927`*^9}, {3.635247661552993*^9, 3.635247712180993*^9}, {
+  3.635251245119981*^9, 3.6352512452399807`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Set", " ", "Up"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Clear", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"u0t", "=", 
+     RowBox[{"60", "-", 
+      RowBox[{"40", 
+       RowBox[{"HeavisideTheta", "[", 
+        RowBox[{"t", "-", "2"}], "]"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"uinft", "=", "60"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ux0", "=", "60"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{3.6199591699782524`*^9, 3.619959209776232*^9}, {
+  3.6199593199442472`*^9, 3.6199593205133047`*^9}, {3.6199600662398696`*^9, 
+  3.61996015185643*^9}, {3.619960282112455*^9, 3.6199602941646595`*^9}, {
+  3.6199603652317657`*^9, 3.6199603935445967`*^9}, {3.619960423795622*^9, 
+  3.619960436455888*^9}, {3.6199608939116287`*^9, 3.6199610642836637`*^9}, {
+  3.6320695168918695`*^9, 3.632069533501191*^9}, {3.6322280889584036`*^9, 
+  3.6322280937364035`*^9}, {3.6352470488899927`*^9, 3.635247050017993*^9}, {
+  3.635247108512993*^9, 3.6352471266559925`*^9}, {3.635247169100993*^9, 
+  3.6352471751959925`*^9}, {3.635247321842993*^9, 3.6352473385169926`*^9}, {
+  3.6352474167319927`*^9, 3.6352474928369927`*^9}, {3.6352477200759926`*^9, 
+  3.635247721682993*^9}, {3.6352484780168576`*^9, 3.6352484840074563`*^9}, {
+  3.635251246301981*^9, 3.635251246372981*^9}}],
+
+Cell[TextData[{
+ "\nTranform the PDE and boundary conditions.\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["U", "xx"], "=", 
+    RowBox[{
+     RowBox[{"s", " ", "U"}], "-", 
+     RowBox[{"u", "(", 
+      RowBox[{"x", ",", "0"}], ")"}]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["U", "xx"], "=", 
+    RowBox[{
+     RowBox[{"s", " ", "U"}], "-", "60"}]}], TraditionalForm]]]
+}], "Text",
+ CellChangeTimes->{{3.6352475110939927`*^9, 3.6352475215429926`*^9}, {
+  3.635247724906993*^9, 3.6352478883919926`*^9}, {3.635247945758953*^9, 
+  3.6352481637693367`*^9}, {3.6352482200962296`*^9, 3.6352482856296206`*^9}, {
+  3.6352483779768543`*^9, 3.635248410106067*^9}, {3.6352484418032365`*^9, 
+  3.6352484497550316`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Transform", " ", "Boundary", " ", "Condition"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"LaplaceTransform", "[", 
+    RowBox[{"uinft", ",", "t", ",", "s"}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"LaplaceTransform", "[", 
+    RowBox[{"u0t", ",", "t", ",", "s"}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.635248308577915*^9, 3.6352483296830254`*^9}, {
+  3.6352484440374603`*^9, 3.6352484444354997`*^9}, {3.6352484863946953`*^9, 
+  3.635248492304286*^9}, {3.635248627567811*^9, 3.6352486355956135`*^9}}],
+
+Cell[BoxData[
+ FractionBox["60", "s"]], "Output",
+ CellChangeTimes->{{3.6352483323302903`*^9, 3.6352483396410213`*^9}, 
+   3.635248451850241*^9, {3.635248493518408*^9, 3.6352484984328985`*^9}, 
+   3.6352486387429285`*^9, 3.6352512574589806`*^9}],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["60", "s"], "-", 
+  FractionBox[
+   RowBox[{"40", " ", 
+    SuperscriptBox["\[ExponentialE]", 
+     RowBox[{
+      RowBox[{"-", "2"}], " ", "s"}]]}], "s"]}]], "Output",
+ CellChangeTimes->{{3.6352483323302903`*^9, 3.6352483396410213`*^9}, 
+   3.635248451850241*^9, {3.635248493518408*^9, 3.6352484984328985`*^9}, 
+   3.6352486387429285`*^9, 3.635251257461981*^9}]
+}, Open  ]],
+
+Cell[TextData[{
+ "This is a nonhomogeneous ODE.\n\nComplementary Solution:\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["U", "xx"], "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{"s", " ", 
+     RowBox[{"U", "(", 
+      RowBox[{"x", ",", "s"}], ")"}]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["U", "c"], "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "1"], "(", "s", ")"}], 
+      SuperscriptBox["e", 
+       RowBox[{
+        SqrtBox["s"], "x"}]]}], "+", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "2"], "(", "s", ")"}], 
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", 
+         SqrtBox["s"]}], "x"}]]}]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\nParticular Solution:\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["U", "p"], "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{"a", "(", "s", ")"}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox[
+      SubscriptBox["U", "p"], "xx"], "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{"s", " ", 
+      RowBox[{"U", "(", 
+       RowBox[{"x", ",", "s"}], ")"}]}], "-", "60"}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"0", "=", 
+    RowBox[{
+     RowBox[{"s", " ", 
+      RowBox[{"a", "(", "s", ")"}]}], "-", "60"}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"a", "(", "s", ")"}], "=", 
+    FractionBox["60", "s"]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["U", "p"], "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    FractionBox["60", "s"]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\nGeneral Solution:\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"U", "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       SubscriptBox["U", "c"], "(", 
+       RowBox[{"x", ",", "s"}], ")"}], "+", 
+      RowBox[{
+       SubscriptBox["U", "p"], "(", 
+       RowBox[{"x", ",", "s"}], ")"}]}], "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        SubscriptBox["c", "1"], "(", "s", ")"}], 
+       SuperscriptBox["e", 
+        RowBox[{
+         SqrtBox["s"], "x"}]]}], "+", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["c", "2"], "(", "s", ")"}], 
+       SuperscriptBox["e", 
+        RowBox[{
+         RowBox[{"-", 
+          SqrtBox["s"]}], "x"}]]}], "+", 
+      FractionBox["60", "s"]}]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\nResolve Constants:\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"U", "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "1"], "(", "s", ")"}], 
+      SuperscriptBox["e", 
+       RowBox[{
+        SqrtBox["s"], "x"}]]}], "+", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "2"], "(", "s", ")"}], 
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", 
+         SqrtBox["s"]}], "x"}]]}], "+", 
+     FractionBox["60", "s"]}]}], TraditionalForm]]],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["lim", 
+      RowBox[{"x", "\[Rule]", " ", "\[Infinity]"}]], 
+     RowBox[{"U", "(", 
+      RowBox[{"x", ",", "s"}], ")"}]}], "=", 
+    FractionBox["60", "s"]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      SubscriptBox["lim", 
+       RowBox[{"x", "\[Rule]", " ", "\[Infinity]"}]], 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["c", "1"], "(", "s", ")"}], 
+       SuperscriptBox["e", 
+        RowBox[{
+         SqrtBox["s"], "x"}]]}]}], "+", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "2"], "(", "s", ")"}], 
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", 
+         SqrtBox["s"]}], "x"}]]}], "+", 
+     FractionBox["60", "s"]}], "=", 
+    FractionBox["60", "s"]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["c", "1"], "(", "s", ")"}], "=", "0"}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"U", "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "2"], "(", "s", ")"}], 
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", 
+         SqrtBox["s"]}], "x"}]]}], "+", 
+     FractionBox["60", "s"]}]}], TraditionalForm]]],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"U", "(", 
+     RowBox[{"0", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        SubscriptBox["c", "2"], "(", "s", ")"}], 
+       SuperscriptBox["e", "0"]}], "+", 
+      FractionBox["60", "s"]}], "=", 
+     RowBox[{
+      FractionBox["60", "s"], "-", 
+      RowBox[{"40", 
+       FractionBox[
+        SuperscriptBox["e", 
+         RowBox[{
+          RowBox[{"-", "2"}], "s"}]], "s"]}]}]}]}], TraditionalForm]]],
+ "\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["c", "1"], "(", "s", ")"}], "=", 
+    RowBox[{
+     RowBox[{"-", "40"}], 
+     FractionBox[
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", "2"}], "s"}]], "s"]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"U", "(", 
+     RowBox[{"x", ",", "s"}], ")"}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "40"}], 
+      FractionBox[
+       SuperscriptBox["e", 
+        RowBox[{
+         RowBox[{"-", "2"}], "s"}]], "s"], 
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", 
+         SqrtBox["s"]}], "x"}]]}], "+", 
+     FractionBox["60", "s"]}]}], TraditionalForm]]]
+}], "Text",
+ CellChangeTimes->{{3.635248359058963*^9, 3.635248373552412*^9}, 
+   3.6352484337434306`*^9, {3.635248503363392*^9, 3.635248524172473*^9}, {
+   3.6352485661056657`*^9, 3.635248671533207*^9}, {3.635251266438981*^9, 
+   3.635251274372981*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"U", "[", 
+    RowBox[{"x_", ",", "s_"}], "]"}], "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "40"}], 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{
+       RowBox[{"-", "2"}], " ", "s"}]], 
+     FractionBox[
+      RowBox[{
+       SuperscriptBox["\[ExponentialE]", 
+        RowBox[{
+         RowBox[{"-", 
+          SqrtBox["s"]}], " ", "x"}]], " "}], "s"]}], "+", 
+    FractionBox["60", "s"]}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"Transform", " ", "Back"}], " ", "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"u", "[", 
+   RowBox[{"x_", ",", "t_"}], "]"}], "=", 
+  RowBox[{"InverseLaplaceTransform", "[", 
+   RowBox[{
+    RowBox[{"U", "[", 
+     RowBox[{"x", ",", "s"}], "]"}], ",", "s", ",", "t"}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.635248682024256*^9, 3.635248773844437*^9}, {
+   3.6352489302020693`*^9, 3.635248970647114*^9}, {3.6352490083698854`*^9, 
+   3.6352490636504135`*^9}, {3.6352491168397317`*^9, 3.635249120795127*^9}, 
+   3.635249207657981*^9, 3.6352492424699807`*^9, {3.6352512768579807`*^9, 
+   3.6352512769169807`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["60", "s"], "-", 
+  FractionBox[
+   RowBox[{"40", " ", 
+    SuperscriptBox["\[ExponentialE]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "2"}], " ", "s"}], "-", 
+      RowBox[{
+       SqrtBox["s"], " ", "x"}]}]]}], "s"]}]], "Output",
+ CellChangeTimes->{3.635249789269981*^9, 3.6352512781969805`*^9}],
+
+Cell[BoxData[
+ RowBox[{"InverseLaplaceTransform", "[", 
+  RowBox[{
+   RowBox[{
+    FractionBox["60", "s"], "-", 
+    FractionBox[
+     RowBox[{"40", " ", 
+      SuperscriptBox["\[ExponentialE]", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "2"}], " ", "s"}], "-", 
+        RowBox[{
+         SqrtBox["s"], " ", "x"}]}]]}], "s"]}], ",", "s", ",", "t"}], 
+  "]"}]], "Output",
+ CellChangeTimes->{3.635249789269981*^9, 3.635251281886981*^9}]
+}, Open  ]],
+
+Cell[TextData[{
+ "As you can see, the technology has spectacularly failed us.\n\nWe can see \
+from the equation sheet and our text that\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     RowBox[{"f", "(", 
+      RowBox[{"t", "-", "a"}], ")"}], 
+     RowBox[{"\[ScriptCapitalU]", "(", 
+      RowBox[{"t", "-", "a"}], ")"}]}], "=", 
+    RowBox[{
+     SuperscriptBox["e", 
+      RowBox[{"-", "as"}]], 
+     RowBox[{"F", "(", "s", ")"}]}]}], TraditionalForm]],
+  FormatType->"TraditionalForm"],
+ "\nand\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"erfc", "(", 
+     FractionBox["x", 
+      RowBox[{"2", 
+       SqrtBox["t"]}]], ")"}], "=", 
+    FractionBox[
+     SuperscriptBox["e", 
+      RowBox[{
+       RowBox[{"-", "x"}], 
+       SqrtBox["s"]}]], "s"]}], TraditionalForm]]],
+ "\nso,\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     RowBox[{"erfc", "(", 
+      FractionBox["x", 
+       RowBox[{"2", 
+        SqrtBox[
+         RowBox[{"t", "-", "2"}]]}]], ")"}], 
+     RowBox[{"\[ScriptCapitalU]", "(", 
+      RowBox[{"t", "-", "2"}], ")"}]}], "=", 
+    RowBox[{
+     SuperscriptBox["e", 
+      RowBox[{
+       RowBox[{"-", "2"}], "s"}]], 
+     FractionBox[
+      SuperscriptBox["e", 
+       RowBox[{
+        RowBox[{"-", "x"}], 
+        SqrtBox["s"]}]], "s"]}]}], TraditionalForm]]],
+ "\nThus"
+}], "Text",
+ CellChangeTimes->{{3.6352500153249807`*^9, 3.635250032361981*^9}, {
+  3.6352505359539804`*^9, 3.635250629570981*^9}, {3.635250696585981*^9, 
+  3.6352507578119807`*^9}, {3.635250997990981*^9, 3.6352510322199807`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"u", "[", 
+   RowBox[{"x_", ",", "t_"}], "]"}], "=", 
+  RowBox[{"60", "-", 
+   RowBox[{"40", 
+    RowBox[{"Erfc", "[", 
+     FractionBox["x", 
+      RowBox[{"2", " ", 
+       SqrtBox[
+        RowBox[{"t", "-", "2"}]]}]], "]"}], " ", 
+    RowBox[{"HeavisideTheta", "[", 
+     RowBox[{"t", "-", "2"}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{3.635250761487981*^9, 3.635250805644981*^9}, {
+  3.635251289329981*^9, 3.6352512893449807`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"60", "-", 
+  RowBox[{"40", " ", 
+   RowBox[{"Erfc", "[", 
+    FractionBox["x", 
+     RowBox[{"2", " ", 
+      SqrtBox[
+       RowBox[{
+        RowBox[{"-", "2"}], "+", "t"}]]}]], "]"}], " ", 
+   RowBox[{"HeavisideTheta", "[", 
+    RowBox[{
+     RowBox[{"-", "2"}], "+", "t"}], "]"}]}]}]], "Output",
+ CellChangeTimes->{3.6352508088189807`*^9, 3.635251291586981*^9}]
+}, Open  ]],
+
+Cell["Plots:", "Text",
+ CellChangeTimes->{{3.6199610729135265`*^9, 3.6199610826384993`*^9}, {
+  3.6199614468259144`*^9, 3.6199614491551476`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "Animation", " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Animate", "[", 
+    RowBox[{
+     RowBox[{"Plot", "[", 
+      RowBox[{
+       RowBox[{"u", "[", 
+        RowBox[{"x", ",", "t"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", "0", ",", "20"}], "}"}], ",", 
+       RowBox[{"PlotRange", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "60"}], "}"}]}], ",", 
+       RowBox[{"PlotLabel", "\[Rule]", "\"\<Animated Heat\>\""}]}], "]"}], 
+     ",", 
+     RowBox[{"{", 
+      RowBox[{"t", ",", "0", ",", "1000"}], "}"}], ",", 
+     RowBox[{"AnimationRate", "\[Rule]", "100"}], ",", 
+     RowBox[{"AnimationRunning", "\[Rule]", "False"}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", "Initial", " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"u", "[", 
+      RowBox[{"x", ",", "0"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "0", ",", "20"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", "60"}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "\[Rule]", "\"\<Initial Heat\>\""}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Steady", " ", "State"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"u", "[", 
+      RowBox[{"x", ",", "1000000"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "0", ",", "20"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", "60"}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "\[Rule]", "\"\<Steady State Heat\>\""}]}], 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.6199594084050927`*^9, 3.6199594291531672`*^9}, {
+   3.6199594898712387`*^9, 3.619959567251976*^9}, {3.619959659594209*^9, 
+   3.6199596601012597`*^9}, {3.619961458564088*^9, 3.6199615518126507`*^9}, 
+   3.619961796210209*^9, {3.632228294053895*^9, 3.632228299439972*^9}, {
+   3.635250815993981*^9, 3.635250959200981*^9}, {3.6352512935389805`*^9, 
+   3.635251507302981*^9}}],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`t$$ = 0, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{
+      Hold[$CellContext`t$$], 0, 1000}}, Typeset`size$$ = {
+    540., {184., 195.}}, Typeset`update$$ = 0, Typeset`initDone$$, 
+    Typeset`skipInitDone$$ = True, $CellContext`t$234835$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`t$$ = 0}, 
+      "ControllerVariables" :> {
+        Hold[$CellContext`t$$, $CellContext`t$234835$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> Plot[
+        $CellContext`u[$CellContext`x, $CellContext`t$$], {$CellContext`x, 0, 
+         20}, PlotRange -> {0, 60}, PlotLabel -> "Animated Heat"], 
+      "Specifications" :> {{$CellContext`t$$, 0, 1000, AnimationRate -> 100, 
+         AnimationRunning -> False, 
+         AppearanceElements -> {
+          "ProgressSlider", "PlayPauseButton", "FasterSlowerButtons", 
+           "DirectionButton"}}}, 
+      "Options" :> {
+       ControlType -> Animator, AppearanceElements -> None, DefaultBaseStyle -> 
+        "Animate", DefaultLabelStyle -> "AnimateLabel", SynchronousUpdating -> 
+        True, ShrinkingDelay -> 10.}, "DefaultOptions" :> {}],
+     ImageSizeCache->{612., {242., 251.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Animate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{{3.619959420113263*^9, 3.6199594297232246`*^9}, {
+   3.6199595115354047`*^9, 3.6199595391881695`*^9}, 3.6199595816264133`*^9, 
+   3.6199596649597454`*^9, 3.6199614703192635`*^9, {3.619961530632769*^9, 
+   3.61996155342249*^9}, 3.6199617975040793`*^9, {3.6322282953201485`*^9, 
+   3.6322283011473136`*^9}, 3.635250850251981*^9, {3.635250882139981*^9, 
+   3.635250959855981*^9}, 3.635251078174981*^9, {3.635251295542981*^9, 
+   3.635251400223981*^9}, {3.6352514498979807`*^9, 3.6352515075949807`*^9}}],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, 
+   {RGBColor[0.368417, 0.506779, 0.709798], AbsoluteThickness[1.6], Opacity[
+    1.], LineBox[CompressedData["
+1:eJxTTMoPSmViYGAwAWIQPbcuic0wZbYdAxj4OTxMXCf2Vv6kPYxfHZid8Fr+
+JpzP+XP2yRy9V3B+4aH6njdFn+F8vSWTL25Z9xPOf+qXIXPfgsEBxp8u1Sa7
+MIEZzrcs2rGe+QwbnH/4+uyAfHUuON+w55+dhCcvnO/+zOq+QbgAnP9cd5vr
+lzeCcH71n07jPVXCcD674IvMEC1ROJ/1LKs7914xOP/3ubU5kwol4Pyn4esk
+5eSk4HzHjrzcE2ul4fyp/3ZwOsfLwvnRMod97nyWg/N5Dmi/UQpVgPNTTRd9
+jdRRhPPL6yqCFL4i+K2vJl8+d04JzvfR4l/BM0sZzu9da3bAJ1EFzj8VvPhP
+iaUqnH/gbH6PDrManL8pq9HhzF0EX87b3iJvizqc7/w/pnl+jQacn3Jt/6cd
+oZpwvl1j09ZEBS04f1L+x908zxH8Rw1Ln83fpw3nv07dmXKoXQfO/5ArxH42
+URfOX+d5+k+arh6c/yzDwIz5K4IvtfrW5Paz+nB+c0LRorPeBnD+9z+Svd47
+EXyN3dNnnlIxhPNNk4/6C3Yi+AfmiEqc+YrgaxwQ7fKLNoLzfVnfyF7ah+B/
+uP3k8EktYzg/f06vcGc/gi/mEdV25DiCv++z2s///xF8AAea1S8=
+     "]]}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{False, False}, {False, False}},
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  Method->{"DefaultBoundaryStyle" -> Automatic, "ScalingFunctions" -> None},
+  PlotLabel->FormBox["\"Initial Heat\"", TraditionalForm],
+  PlotRange->{{0., 19.999999591836733`}, {0, 60}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {0, 0}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.619959420113263*^9, 3.6199594297232246`*^9}, {
+   3.6199595115354047`*^9, 3.6199595391881695`*^9}, 3.6199595816264133`*^9, 
+   3.6199596649597454`*^9, 3.6199614703192635`*^9, {3.619961530632769*^9, 
+   3.61996155342249*^9}, 3.6199617975040793`*^9, {3.6322282953201485`*^9, 
+   3.6322283011473136`*^9}, 3.635250850251981*^9, {3.635250882139981*^9, 
+   3.635250959855981*^9}, 3.635251078174981*^9, {3.635251295542981*^9, 
+   3.635251400223981*^9}, {3.6352514498979807`*^9, 3.635251507677981*^9}}],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, 
+   {RGBColor[0.368417, 0.506779, 0.709798], AbsoluteThickness[1.6], Opacity[
+    1.], LineBox[CompressedData["
+1:eJwV0X0w1HkcB/BF6rAqmnURa/O02pZ2/b6Zbe+y757I0+acRtKD9VByG4Me
+KNMlc4oQtuwJ5eR6mOImp9q4uj22B1quy6Xp7qQkhO42m6KT7nt/fOczr5nP
+5zPv+XwXxqaEJ5iyWKxQ+v6vVQdiZ4rjK/wGjvGpCE5tHJVG8jJlc5vKbS2o
+H4fmp/F4eTJpv5W7LfXegKjZ5rxyWb7EEOhG7a/DpnfOF2SsZxrVWuq6QyTH
+4HxdViMK4pdQP1PU271ybpOdvaWUu5gQ7P/iq5gR58ey4qrLlatNCSwmK9qU
+3sOy6gbNnKYZBKktXxeMphllQ/IwvfksAu9a1W+N9ZOyXEWyib8FwQt5omOv
+hIW0vg/sa1YEaodcp+9izKArsYudtiZYlqb5wUw/EzordeGeuQStjyrCUviW
+2KA+Jn5uSyAumPabH2gNqRvb2YNDEDAg7RVFzoXpjad95Z8SDHpdXfNm1AYn
++b6G5/Y071Qe89O+eTj+2YfdLo4Es2yGdkQIOKgdsnxQwiUw7zAPsLphB+2A
+eu8jHsG/nXXK0tT5CLfcbAx1pXkj6+25XAe0N+QMatwJVhxJ3nm3bgFYGQL3
+93yCE9Mai1VbnaCrM0qUAoJox9aQv4xc6Ho+L2sUErC1i0dd1vNwoLuszWsJ
+QcLSmvEo4UJE7F+zu0JM/+NARjhvfCE6j2Yk9TIE3wyrujo7XbDpQs3SCF+C
+EMGc8+yTrpgYCg86LSEorPPVhijcsFIS/eiJlKD9yzNTu5a5gxsrk65bTqDt
+SCkQmnlAVHR54ISMoCEpG/oeDxzhvky0XknADZZJkhv56M9KiMtcTbDq46ac
+01mesPXfd67ZnyC+++cxzfpFON9KfvEOJPDLPnRFwRPgfHKBW0YwQWnK62b2
+oADVcT6sq6EEfQe/Hzh9czH2zdl82S2MYCThenzLYSG0pT6XdoQTGHbazupQ
+eKGyNDWrN4KgPvDe1DYvb4yZxpYtjiQYSBT5mo17wzOmwlMZReBw8Q/V4Y4l
+8JDbF/dEE+TEpNV0BItwcjBqhfsWgndT9oXB10WQnNLeqYoh8GxWl7e7ifF3
+f9RtyziCpXG31tnkiUG622bLE+g9Kjnz9eNiHIevsGU77ddy8uXRPjBMHlKx
+kwhCzUedHtz0wSc5nPRgJc37Z39rm4DBtvuZ/OZkgpTKwnl5xxgMpTx0N0kl
+0Ju4/RNUwsBDVBhiRS3Y3tTOVjF42786nUPdLx7MLi5jAGGjdhH1hjswqKvo
+PnFpdDj1yjGj/uxFBnackJIz1HZrN+bq7jBol16bWpNGkF5nUOS2MbA8utM1
+jPq+7eHla+8x0PzqGrSR+mjPj2/udTKI8S1WJ1Oz0q3juh4yaMxI9FFTD1dp
+ZX3PGXx73y5xiDrALHJB7QsG8u36ojHq2sRXbxMG6fxY9pUp6q2MQ/3LYQbV
+L0ZNbdIJfr+b7vj6NYN4tFQtoxZ7W040GBmMZe7VraIuUlV37Rpn0H1OOBJK
+HbilI39igsGpp2WSWOqzrXHbmt4zODgSvFVJPWPR+xVZUzTfMCt3D7WiqNjJ
+b5qB5MmVSwepbxo9Jj9+ZDD7dlJXPvV/lCwHHw==
+     "]]}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{False, False}, {False, False}},
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  Method->{"DefaultBoundaryStyle" -> Automatic, "ScalingFunctions" -> None},
+  PlotLabel->FormBox["\"Steady State Heat\"", TraditionalForm],
+  PlotRange->{{0., 19.999999591836733`}, {0, 60}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {0, 0}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.619959420113263*^9, 3.6199594297232246`*^9}, {
+   3.6199595115354047`*^9, 3.6199595391881695`*^9}, 3.6199595816264133`*^9, 
+   3.6199596649597454`*^9, 3.6199614703192635`*^9, {3.619961530632769*^9, 
+   3.61996155342249*^9}, 3.6199617975040793`*^9, {3.6322282953201485`*^9, 
+   3.6322283011473136`*^9}, 3.635250850251981*^9, {3.635250882139981*^9, 
+   3.635250959855981*^9}, 3.635251078174981*^9, {3.635251295542981*^9, 
+   3.635251400223981*^9}, {3.6352514498979807`*^9, 3.635251507702981*^9}}]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{784, 1142},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+Magnification:>1.5 Inherited,
+FrontEndVersion->"10.0 for Microsoft Windows (64-bit) (December 4, 2014)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 125, 2, 150, "Title"],
+Cell[CellGroupData[{
+Cell[730, 28, 102, 1, 108, "Chapter"],
+Cell[835, 31, 1338, 44, 245, "Text"],
+Cell[2176, 77, 1417, 27, 162, "Input"],
+Cell[3596, 106, 803, 23, 150, "Text"],
+Cell[CellGroupData[{
+Cell[4424, 133, 587, 12, 104, "Input"],
+Cell[5014, 147, 245, 4, 65, "Output"],
+Cell[5262, 153, 400, 10, 69, "Output"]
+}, Open  ]],
+Cell[5677, 166, 6383, 243, 1005, "Text"],
+Cell[CellGroupData[{
+Cell[12085, 413, 1158, 31, 167, "Input"],
+Cell[13246, 446, 344, 11, 75, "Output"],
+Cell[13593, 459, 447, 14, 75, "Output"]
+}, Open  ]],
+Cell[14055, 476, 1558, 54, 327, "Text"],
+Cell[CellGroupData[{
+Cell[15638, 534, 473, 14, 69, "Input"],
+Cell[16114, 550, 388, 12, 67, "Output"]
+}, Open  ]],
+Cell[16517, 565, 145, 2, 45, "Text"],
+Cell[CellGroupData[{
+Cell[16687, 571, 2145, 52, 365, "Input"],
+Cell[18835, 625, 2551, 47, 517, "Output"],
+Cell[21389, 674, 2066, 41, 401, "Output"],
+Cell[23458, 717, 3035, 57, 401, "Output"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

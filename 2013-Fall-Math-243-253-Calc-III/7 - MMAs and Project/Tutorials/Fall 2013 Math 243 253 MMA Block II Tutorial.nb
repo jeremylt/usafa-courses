@@ -1,0 +1,2058 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     76618,       2049]
+NotebookOptionsPosition[     73103,       1945]
+NotebookOutlinePosition[     73551,       1962]
+CellTagsIndexPosition[     73508,       1959]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[TextData[StyleBox["Mathematica (MMA) Block II Tutorial File",
+ FontSlant->"Italic"]], "Title",
+ CellChangeTimes->{{3.5650063278860655`*^9, 3.5650063297580776`*^9}, {
+  3.5650063610206776`*^9, 3.5650063744055634`*^9}, {3.565015410067137*^9, 
+  3.5650154175868673`*^9}, {3.565015473766428*^9, 3.5650154828462687`*^9}, {
+  3.567248253739196*^9, 3.5672482616016097`*^9}, {3.5687412999975915`*^9, 
+  3.5687413075322466`*^9}, {3.570883600410514*^9, 3.570883602617514*^9}}],
+
+Cell[TextData[{
+ "\nMost of the information provided within this ",
+ StyleBox["Mathematica",
+  FontSlant->"Italic"],
+ " notebook will be viewed as comments.  In order to make the comments easier \
+to see and read, go to  ",
+ StyleBox["Edit / Preferences... / Appearance / Syntax Coloring / Other",
+  FontFamily->"Verdana"],
+ "  and select the gray square to the right of \
+\[OpenCurlyDoubleQuote]Comments.\[CloseCurlyDoubleQuote]  Change the color \
+from gray to something better such as orange."
+}], "Text",
+ CellChangeTimes->{{3.5650063796315975`*^9, 3.565006386495641*^9}, {
+   3.5650064194742527`*^9, 3.565006531607771*^9}, {3.5650066014806194`*^9, 
+   3.5650066578593807`*^9}, {3.56500704307265*^9, 3.5650071311352143`*^9}, {
+   3.565007169698662*^9, 3.565007233581071*^9}, 3.5650073730943713`*^9, {
+   3.565007427647921*^9, 3.5650075001415854`*^9}, {3.565007658201799*^9, 
+   3.5650076640986366`*^9}, {3.5650111473045654`*^9, 
+   3.5650111778515186`*^9}, {3.5650116134030285`*^9, 3.5650116234657383`*^9}, 
+   3.5661406945820513`*^9}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Functions with several independent variables\
+\>", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650182204821625`*^9}, {
+  3.5672483134717007`*^9, 3.567248345187356*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "First", " ", "we", " ", "enter", " ", "some", " ", "functions", " ", "in",
+     " ", "MMA", " ", "and", " ", "plot", " ", "them"}], " ", 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", " ", 
+  RowBox[{"\"\<f(x,y) = \>\"", ",", 
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{
+     SuperscriptBox["x", "2"], "+", 
+     SuperscriptBox["y", "2"]}]}]}], "]"}]}], "Input",
+ CellChangeTimes->CompressedData["
+1:eJxTTMoPSmViYGAQBWIQ/bX5wv6t/a8cS0q+gek8jhOyO4B06eYFciD61cHb
+KiDawyNCHURn7ZyuA6I1CjYZg+iEmpmOILo275obiJZbxKq7C0gL7WPRA9FH
+DpZYgugFdxlsQbTYqcaD9ye+ctx13OkoiK5LecjyEEh3aehygmiX2T8FQfRt
+yb9gOuCv65pHQPrQiwowbaao0vRn8itHcV6xRSD6h5HMahD9rObGGhDN8Tf7
+OojOyi2+A6K1Tjk/BdH7Zm5+DaKjlnPM/Aek722ZMAdEiwW4Hv0PpI3nmJwA
+0TInr21imvLK8WTprS0geqPEszVvZr1yZFwWuBFE3/D02gqiXQz7wPT7WeLe
+6/e+clRbYg+mAYtqvyg=
+  "]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Rembmer", ",", " ", 
+    RowBox[{
+    "entering", " ", "a", " ", "function", " ", "in", " ", "MMA", " ", 
+     "requires", " ", "an", " ", "underscore", " ", "for", " ", "each", " ", 
+     "independent", " ", "variable"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"g", "[", 
+     RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", 
+    RowBox[{
+     RowBox[{"y", "*", 
+      RowBox[{"Sin", "[", "x", "]"}]}], "+", 
+     SuperscriptBox["z", "2"]}]}], ";"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"The", " ", "semi"}], "-", 
+    RowBox[{
+    "colon", " ", "suppresses", " ", "output", " ", "to", " ", "the", " ", 
+     RowBox[{"screen", "."}]}]}], " ", "*)"}]}]], "Input",
+ CellChangeTimes->{{3.5891103712987185`*^9, 3.5891103728528743`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{"Plot3D", "[", 
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"x", ",", "y"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Plot3D", "[", "]"}], " ", "graphs", " ", "a", " ", "function", 
+    " ", "of", " ", "2", " ", "independent", " ", 
+    RowBox[{"variable", "."}]}], " ", "*)"}]}]], "Input",
+ CellChangeTimes->{{3.589110380426632*^9, 3.589110381397729*^9}}],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{"ContourPlot", "[", 
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"x", ",", "y"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"ContourPlot", "[", "]"}], " ", "of", " ", "a", " ", "function", 
+    " ", "shows", " ", 
+    StyleBox["level",
+     FontVariations->{"Underline"->True}], 
+    StyleBox[" ",
+     FontVariations->{"Underline"->True}], 
+    RowBox[{
+     StyleBox["curves",
+      FontVariations->{"Underline"->True}], "."}]}], " ", "*)"}]}]], "Input",
+ CellChangeTimes->{{3.5891103872563143`*^9, 3.5891103881494036`*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ContourPlot3D", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"g", "[", 
+      RowBox[{"x", ",", "y", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "\[Pi]"}], ",", "\[Pi]"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"z", ",", 
+      RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], 
+  " "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"ContourPlot3D", "[", "]"}], " ", "is", " ", "ideal", " ", "for", 
+    " ", "plotting", " ", "functions", " ", "with", " ", "3", " ", 
+    "independent", " ", 
+    RowBox[{"variables", ".", " ", "Note"}], " ", "that", " ", "these", " ", 
+    "plots", " ", "are", " ", 
+    StyleBox["level",
+     FontVariations->{"Underline"->True}], 
+    StyleBox[" ",
+     FontVariations->{"Underline"->True}], 
+    RowBox[{
+     StyleBox["surfaces",
+      FontVariations->{"Underline"->True}], "."}]}], " ", "*)"}]}]}], "Input"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["More plotting", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650182170031843`*^9}, 
+   3.567248334297737*^9}],
+
+Cell[BoxData[
+ RowBox[{"(*", " ", 
+  RowBox[{
+  "Plot", " ", "options", " ", "can", " ", "really", " ", "help", " ", "make",
+    " ", "your", " ", "graphs", " ", "easier", " ", "to", " ", 
+   RowBox[{"interpret", ".", " ", "Use"}], " ", "MMA", " ", 
+   StyleBox["Help",
+    FontFamily->"Verdana",
+    FontWeight->"Plain"], " ", "to", " ", "explore", " ", "the", " ", "plot", 
+   " ", "options", " ", "for", " ", "each", " ", "plot", " ", 
+   RowBox[{"type", "."}]}], " ", "*)"}]], "Input",
+ CellChangeTimes->{{3.5650115181115103`*^9, 3.565011618426583*^9}, {
+   3.565011668802535*^9, 3.565011793814149*^9}, {3.565015139684473*^9, 
+   3.5650151423210583`*^9}, {3.5650155400086985`*^9, 
+   3.5650155889805517`*^9}, {3.5661410967785416`*^9, 3.5661412192419386`*^9}, 
+   3.5661437020020037`*^9, {3.5661469367297497`*^9, 3.5661469489136624`*^9}, {
+   3.567248690302354*^9, 3.5672487233120117`*^9}, {3.5672487904757285`*^9, 
+   3.56724881449977*^9}, {3.5672488543110404`*^9, 3.567248881815888*^9}, {
+   3.5672489171527486`*^9, 3.567249039578163*^9}, {3.567249147050346*^9, 
+   3.567249176225197*^9}, {3.5672492644573507`*^9, 3.5672495139573836`*^9}, {
+   3.5672525497761993`*^9, 3.567252602098691*^9}, {3.5672611228601274`*^9, 
+   3.5672611616261954`*^9}, {3.567879432340047*^9, 3.567879443619353*^9}, {
+   3.5678794796881714`*^9, 3.567879501341943*^9}, {3.570886042606514*^9, 
+   3.570886051705514*^9}, {3.589111025144097*^9, 3.589111026585241*^9}}],
+
+Cell[BoxData[{
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"Mesh", "\[Rule]", "None"}], ",", 
+   RowBox[{"RegionFunction", "\[Rule]", 
+    RowBox[{"Function", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"x", ",", "y"}], "}"}], ",", 
+      RowBox[{
+       RowBox[{
+        SuperscriptBox["x", "2"], "+", 
+        SuperscriptBox["y", "2"]}], "\[LessEqual]", "2"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"RegionFunction", "\[Rule]", " ", 
+     RowBox[{"restricts", " ", "the", " ", "domain", " ", "of", " ", "a", " ", 
+      RowBox[{"plot", ".", "  ", "In"}], " ", "this", " ", "case"}]}], ",", 
+    " ", 
+    RowBox[{
+    "the", " ", "domain", " ", "has", " ", "been", " ", "restricted", " ", 
+     "to", " ", "the", " ", "area", " ", "inside", " ", "a", " ", "circle", 
+     " ", "of", " ", "radius", " ", "2"}], ",", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"i", ".", "e", ".", " ", 
+       SuperscriptBox["x", "2"]}], "+", 
+      SuperscriptBox["y", "2"]}], "\[LessEqual]", "2"}]}], " ", 
+   "*)"}]}]}], "Input",
+ CellChangeTimes->{{3.5891110318417664`*^9, 3.5891110330068827`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"BaseStyle", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Verdana\>\"", ",", "14"}], "}"}]}], ",", 
+   RowBox[{"ColorFunction", "\[Rule]", "\"\<Rainbow\>\""}], ",", 
+   RowBox[{"Contours", "\[Rule]", "19"}]}], "]"}]], "Input"],
+
+Cell[BoxData[{
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"BaseStyle", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Verdana\>\"", ",", "14"}], "}"}]}], ",", 
+   RowBox[{"ColorFunction", "\[Rule]", "\"\<SolarColors\>\""}], ",", 
+   RowBox[{"Contours", "\[Rule]", "19"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"ColorFunction", "\[Rule]", " ", 
+    RowBox[{
+    "allows", " ", "you", " ", "to", " ", "choose", " ", "a", " ", "useful", 
+     " ", "color", " ", 
+     RowBox[{"scheme", ".", " ", "Check"}], " ", "\"\<Color Schemes\>\"", " ",
+      "under", " ", 
+     StyleBox["Help",
+      FontFamily->"Verdana",
+      FontWeight->"Plain"]}]}], " ", "*)"}]}]}], "Input",
+ CellChangeTimes->{{3.589111040590641*^9, 3.589111050711653*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ContourPlot3D", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"g", "[", 
+      RowBox[{"x", ",", "y", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "\[Pi]"}], ",", "\[Pi]"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"z", ",", 
+      RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+    RowBox[{"Mesh", "\[Rule]", "None"}], ",", 
+    RowBox[{"BoxRatios", "\[Rule]", "Automatic"}]}], "]"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{"BoxRatios", "\[Rule]", 
+    RowBox[{
+     RowBox[{
+     "Automatic", " ", "will", " ", "force", " ", "the", " ", "plot", " ", 
+      "to", " ", "scale", " ", "the", " ", "axes", " ", 
+      RowBox[{"equally", ".", "  ", "\[IndentingNewLine]", "Use"}], " ", 
+      "the", " ", "AspectRatio"}], "\[Rule]", 
+     RowBox[{
+     "Automatic", " ", "option", " ", "for", " ", "2", "D", " ", "plots", " ",
+       "such", " ", "as", " ", 
+      RowBox[{"Plot", "[", "]"}], " ", "and", " ", 
+      RowBox[{"ContourPlot", "[", "]"}]}]}]}], " ", "*)"}]}]], "Input"]
+}, Open  ]],
+
+Cell["", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+   3.565020111652259*^9}, 3.5661471674908667`*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[1, 1, 0]],
+
+Cell[CellGroupData[{
+
+Cell["D[ ] and gradients", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.5650182565512123`*^9}, {3.5661473297662277`*^9, 
+  3.566147334337145*^9}, {3.567256850380663*^9, 3.567256850989064*^9}, {
+  3.567258047897131*^9, 3.567258080984789*^9}, {3.567258560168026*^9, 
+  3.567258565222435*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{
+    SqrtBox["x"], "*", 
+    RowBox[{"Sin", "[", 
+     RowBox[{"\[Pi]", "*", 
+      RowBox[{"y", "/", "3"}]}], "]"}]}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.5650156093243856`*^9, 3.565015767675551*^9}, {
+   3.565017719943696*^9, 3.565017893634096*^9}, {3.565018032401097*^9, 
+   3.565018037346487*^9}, {3.5650180865507793`*^9, 3.565018119031229*^9}, {
+   3.565018319344432*^9, 3.5650183253351393`*^9}, {3.565019087687584*^9, 
+   3.5650191151919703`*^9}, {3.566141061287404*^9, 3.5661410634558735`*^9}, 
+   3.5661410940796547`*^9, 3.566141382550132*^9, {3.56614172803659*^9, 
+   3.56614172919102*^9}, {3.5661422216488466`*^9, 3.5661422217268486`*^9}, {
+   3.5661473461310472`*^9, 3.566147509482836*^9}, {3.567256867306693*^9, 
+   3.567256933657609*^9}, {3.56725699270251*^9, 3.567257271773796*^9}, {
+   3.567258219291827*^9, 3.5672585246155634`*^9}, {3.567258577559657*^9, 
+   3.567258629975749*^9}, {3.567260909623353*^9, 3.567260983161882*^9}, {
+   3.567880282443798*^9, 3.567880298340912*^9}, {3.570886063985514*^9, 
+   3.5708860868255143`*^9}, {3.5891111369302745`*^9, 3.5891111380413857`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"D", "[", "]"}], " ", "can", " ", "be", " ", "used", " ", "to", 
+    " ", "find", " ", "partial", " ", 
+    RowBox[{"derivatives", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"fx", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"f", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}]}], " ", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fy", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"f", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{3.5891111459531765`*^9, 3.589111187538335*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "This", " ", "can", " ", "be", " ", "paired", " ", "with", " ", "a", " ", 
+    "Print", " ", "command", " ", "for", " ", "readability"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(x\)]\)(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"fx", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}]}]}], " ", "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(y\)]\)(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"fy", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}]}], " ", 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589111191944775*^9, 3.5891112095365343`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "The", " ", "gradient", " ", "function", " ", "can", " ", "be", " ", 
+    "defined", " ", "as", " ", "a", " ", "vector", " ", "of", " ", "partial", 
+    " ", 
+    RowBox[{"derivatives", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"gradF", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"D", "[", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+     RowBox[{"D", "[", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}], 
+   " "}]}]], "Input",
+ CellChangeTimes->{{3.58911115159274*^9, 3.5891111520667877`*^9}, {
+  3.589111222228803*^9, 3.589111234580038*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "This", " ", "can", " ", "also", " ", "be", " ", "paired", " ", "with", 
+    " ", "a", " ", "Print", " ", "command", " ", "for", " ", "readability"}], 
+   " ", "*)"}], 
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<\[Del]f(x,y) = \>\"", ",", 
+    RowBox[{
+     RowBox[{"gradF", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], " ", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}]}], " ",
+    "]"}]}]], "Input",
+ CellChangeTimes->{{3.5891112414297233`*^9, 3.5891112445500355`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"//", 
+    RowBox[{
+    "N", " ", "can", " ", "be", " ", "used", " ", "after", " ", "any", " ", 
+     "expression", " ", "in", " ", "order", " ", "to", " ", "obtain", " ", 
+     "decimal", " ", 
+     RowBox[{"output", "."}]}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<\[Del]f(1,2) = \>\"", ",", 
+    RowBox[{"gradF", "[", 
+     RowBox[{"1", ",", "2"}], "]"}], ",", " ", "\"\< or \>\"", ",", 
+    RowBox[{
+     RowBox[{"gradF", "[", 
+      RowBox[{"1", ",", "2"}], "]"}], "//", "N"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{3.589111156522233*^9, 3.589111224387019*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Directional derivatives", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.5650182565512123`*^9}, {3.5661473297662277`*^9, 
+   3.566147334337145*^9}, {3.567256850380663*^9, 3.567256850989064*^9}, {
+   3.567258047897131*^9, 3.567258080984789*^9}, {3.5672585415259933`*^9, 
+   3.567258547298003*^9}, 3.5672590523620906`*^9}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{
+    SqrtBox["x"], "*", 
+    RowBox[{"Sin", "[", 
+     RowBox[{"\[Pi]", "*", 
+      RowBox[{"y", "/", "3"}]}], "]"}]}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.5650156093243856`*^9, 3.565015767675551*^9}, {
+   3.565017719943696*^9, 3.565017893634096*^9}, {3.565018032401097*^9, 
+   3.565018037346487*^9}, {3.5650180865507793`*^9, 3.565018119031229*^9}, {
+   3.565018319344432*^9, 3.5650183253351393`*^9}, {3.565019087687584*^9, 
+   3.5650191151919703`*^9}, {3.566141061287404*^9, 3.5661410634558735`*^9}, 
+   3.5661410940796547`*^9, 3.566141382550132*^9, {3.56614172803659*^9, 
+   3.56614172919102*^9}, {3.5661422216488466`*^9, 3.5661422217268486`*^9}, {
+   3.5661473461310472`*^9, 3.566147509482836*^9}, {3.567256867306693*^9, 
+   3.567256933657609*^9}, {3.56725699270251*^9, 3.567257271773796*^9}, {
+   3.567258219291827*^9, 3.5672585246155634`*^9}, {3.567258655762594*^9, 
+   3.5672590376200647`*^9}, {3.5672595998918524`*^9, 
+   3.5672597377024946`*^9}, {3.567260779331924*^9, 3.567260865444075*^9}, {
+   3.567260988107091*^9, 3.567260988278691*^9}, {3.56726103905678*^9, 
+   3.567261046856794*^9}, {3.5678803268277903`*^9, 3.5678803469370923`*^9}, {
+   3.570886090767514*^9, 3.570886098597514*^9}, {3.589111406371216*^9, 
+   3.589111407498328*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "First", " ", "we", " ", "need", " ", "to", " ", "define", " ", "the", " ",
+     "gradient", " ", "function", " ", "for", " ", "f", 
+    RowBox[{"(", 
+     RowBox[{"x", ",", "y"}], ")"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"gradF", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], " ", "=", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}], " ", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Which", " ", "we", " ", "can", " ", "combine", " ", "with", " ", "the", 
+     " ", "Print", " ", "command", " ", "for", " ", "readability"}], " ", 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<\[Del]f(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"gradF", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], " ", "=", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}]}], 
+    " ", "]"}], " "}]}]], "Input",
+ CellChangeTimes->{{3.5891114142009983`*^9, 3.5891114238649645`*^9}, {
+  3.589111477283306*^9, 3.589111491333711*^9}, {3.589111526770254*^9, 
+  3.5891115702336006`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "We", " ", "can", " ", "declare", " ", "a", " ", "function", " ", "that", 
+     " ", "outputs", " ", "a", " ", "unit", " ", "vector", " ", "for", " ", 
+     "any", " ", "vector", " ", "input"}], ",", " ", 
+    RowBox[{"v", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"vhat", "[", "v_", "]"}], "=", 
+    RowBox[{"v", "/", 
+     SqrtBox[
+      RowBox[{"Dot", "[", 
+       RowBox[{"v", ",", "v"}], "]"}]]}]}], ";"}], " "}]], "Input",
+ CellChangeTimes->{{3.5891115743090076`*^9, 3.589111590785655*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "With", " ", "this", " ", "function", " ", "and", " ", "the", " ", 
+     "gradient"}], ",", " ", 
+    RowBox[{
+    "we", " ", "can", " ", "calculate", " ", "the", " ", "directional", " ", 
+     "derivative", " ", "at", " ", "a", " ", "point"}]}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{
+    "\"\<\!\(\*SubscriptBox[\(D\), \(\(\(<\)\(1\)\), \
+\(\(-1\)\(>\)\)\)]\)f(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"ddF", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"Dot", "[", 
+       RowBox[{
+        RowBox[{"gradF", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", 
+        RowBox[{"vhat", "[", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", 
+           RowBox[{"-", "1"}]}], "}"}], "]"}]}], "]"}]}]}], " ", "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{
+    "\"\<\!\(\*SubscriptBox[\(D\), \(\(\(<\)\(1\)\), \
+\(\(-1\)\(>\)\)\)]\)f(2,-2) = \>\"", ",", 
+     RowBox[{"ddF", "[", 
+      RowBox[{"2", ",", 
+       RowBox[{"-", "2"}]}], "]"}], ",", " ", "\"\< or \>\"", ",", 
+     RowBox[{
+      RowBox[{"ddF", "[", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "2"}]}], "]"}], "//", "N"}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589111594192996*^9, 3.5891116145810347`*^9}}]
+}, Open  ]],
+
+Cell["", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+   3.565020111652259*^9}, 3.5661471674908667`*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[1, 1, 0]],
+
+Cell[CellGroupData[{
+
+Cell["D[ ] review and vectors too", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.5650182565512123`*^9}, {3.566141389539111*^9, 
+  3.566141403766676*^9}, {3.566145652972427*^9, 3.5661456594309926`*^9}, {
+  3.566145954403763*^9, 3.566145955511391*^9}, {3.566146223432661*^9, 
+  3.566146230078431*^9}, {3.5679415965459313`*^9, 3.5679416107107563`*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", 
+  RowBox[{
+   RowBox[{
+    SuperscriptBox["x", "3"], 
+    RowBox[{"Sin", "[", 
+     RowBox[{"y", "*", "z"}], "]"}]}], "+", 
+   RowBox[{
+    SuperscriptBox["z", "2"], 
+    SuperscriptBox["\[ExponentialE]", 
+     SuperscriptBox["y", "2"]]}], "+", 
+   RowBox[{"Log", "[", "z", "]"}]}]}]}], "Input",
+ CellChangeTimes->{{3.5650156093243856`*^9, 3.565015767675551*^9}, {
+   3.565017719943696*^9, 3.565017893634096*^9}, {3.565018032401097*^9, 
+   3.565018037346487*^9}, {3.5650180865507793`*^9, 3.565018119031229*^9}, {
+   3.565018319344432*^9, 3.5650183253351393`*^9}, {3.565019087687584*^9, 
+   3.5650191151919703`*^9}, {3.566141061287404*^9, 3.5661410634558735`*^9}, 
+   3.5661410940796547`*^9, 3.566141377651606*^9, {3.566141408634001*^9, 
+   3.5661416575539827`*^9}, 3.566141719409569*^9, 3.566142408042426*^9, {
+   3.5661456653591447`*^9, 3.5661458804418592`*^9}, {3.5661459282886934`*^9, 
+   3.566145934825261*^9}, {3.566146237863031*^9, 3.566146509013583*^9}, {
+   3.5661465756740923`*^9, 3.56614659428537*^9}, {3.5661466280446353`*^9, 
+   3.5661468622534404`*^9}, {3.5679416220987763`*^9, 3.56794166414085*^9}, {
+   3.5679417526866055`*^9, 3.5679420783215775`*^9}, {3.56794215396611*^9, 
+   3.5679421543561115`*^9}, {3.570886102275514*^9, 3.5708861121545143`*^9}, {
+   3.5891116416977463`*^9, 3.58911164283486*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Use", " ", "the", " ", 
+    RowBox[{"D", "[", "]"}], " ", "command", " ", "to", " ", "find", " ", 
+    "partial", " ", 
+    RowBox[{"derivatives", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Print", "[", " ", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(x\)]\)(x,y,z) = \>\"", ",", " ", 
+     RowBox[{
+      RowBox[{"fx", "[", 
+       RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", "x"}], "]"}]}]}], " ",
+     "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", " ", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(y\)]\)(x,y,z) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"fy", "[", 
+       RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", " ", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", "y"}], "]"}]}]}], 
+    "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", " ", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(z\)]\)(x,y,z) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"fz", "[", 
+       RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], "=", " ", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", "z"}], "]"}]}]}], 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.5891116455691333`*^9, 3.5891116534369197`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Define", " ", "a", " ", "vector", " ", 
+    RowBox[{"function", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"r", "[", "t_", "]"}], "=", 
+   RowBox[{"{", 
+    RowBox[{
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{
+       RowBox[{"-", "3"}], "t"}]], ",", 
+     SuperscriptBox["t", "2"], ",", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"2", "t"}], "]"}]}], "}"}]}]}]], "Input",
+ CellChangeTimes->{{3.5891116589664726`*^9, 3.58911166053863*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Use", " ", "the", " ", 
+    RowBox[{"D", "[", "]"}], " ", "command", " ", "to", " ", "differentiate", 
+    " ", "a", " ", 
+    RowBox[{"function", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"rt", "[", "t_", "]"}], "=", 
+   RowBox[{"D", "[", 
+    RowBox[{
+     RowBox[{"r", "[", "t", "]"}], ",", "t"}], "]"}]}]}]], "Input"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Linearization, tangent planes, and normal vectors\
+\>", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.565018282011718*^9}, {3.5672615850109386`*^9, 
+  3.5672616137929897`*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{
+    RowBox[{"Cos", "[", 
+     RowBox[{"x", "+", "y"}], "]"}], "+", 
+    RowBox[{
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"-", 
+       SuperscriptBox["x", "2"]}]], "*", 
+     SuperscriptBox["y", "3"]}]}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.565018284507846*^9, 3.5650183455069733`*^9}, {
+   3.5650183755541143`*^9, 3.565018543762205*^9}, 3.5650185852137966`*^9, {
+   3.5650187530950813`*^9, 3.5650188821925287`*^9}, {3.5650189216472054`*^9, 
+   3.565018923066887*^9}, {3.567261617084595*^9, 3.567261635196227*^9}, {
+   3.567261695287533*^9, 3.567261866326233*^9}, 3.5672619131575155`*^9, {
+   3.567261966556409*^9, 3.5672619778040285`*^9}, {3.567262041467741*^9, 
+   3.567262133195902*^9}, 3.567262163725156*^9, {3.5672622008220205`*^9, 
+   3.5672624077875843`*^9}, {3.56726243931524*^9, 3.5672627854018474`*^9}, {
+   3.5672628168047023`*^9, 3.5672629175184793`*^9}, {3.567880027933979*^9, 
+   3.5678800306953025`*^9}, {3.567880075328905*^9, 3.5678802491987066`*^9}, {
+   3.56788183073527*^9, 3.567881848832082*^9}, {3.5708861141855145`*^9, 
+   3.5708861448435144`*^9}, {3.5891116838599615`*^9, 3.5891116850750833`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"D", "[", "]"}], " ", "can", " ", "be", " ", "used", " ", "to", 
+    " ", "find", " ", "partial", " ", 
+    RowBox[{"derivatives", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(x\)]\)(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"fx", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}]}]}], " ", "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<\!\(\*SubscriptBox[\(f\), \(y\)]\)(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"fy", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}]}], " ", 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589111697795355*^9, 3.58911169864544*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "Defining", " ", "the", " ", "vectors", " ", "tangent", " ", "to", " ", 
+     "the", " ", "surface", " ", "at", " ", "the", " ", "point", " ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x", ",", "y"}], ")"}], ".", " ", "Remember"}], " ", "to", " ",
+      "use", " ", "braces", " ", "to", " ", "define", " ", "a", " ", 
+     "vector"}], ",", " ", 
+    RowBox[{"i", ".", "e", ".", " ", 
+     RowBox[{"{", " ", "}"}]}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"fTanX", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0", ",", 
+       RowBox[{"fx", "[", 
+        RowBox[{"x", ",", "y"}], "]"}]}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"fTanY", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1", ",", 
+       RowBox[{"fy", "[", 
+        RowBox[{"x", ",", "y"}], "]"}]}], "}"}]}], " ", ";"}]}]}]], "Input",
+ CellChangeTimes->{{3.5891117029008656`*^9, 3.58911170373895*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Normal", " ", "vector", " ", "is", " ", "the", " ", "cross", " ", 
+    "product", " ", "of", " ", "the", " ", "tangent", " ", 
+    RowBox[{"vectors", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Print", "[", 
+   RowBox[{
+   "\"\<The normal vector to f(x,y) is \!\(\*OverscriptBox[\(n\), \(\
+\[RightVector]\)]\) = \>\"", ",", 
+    RowBox[{
+     RowBox[{"nVec", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{"Cross", "[", 
+      RowBox[{
+       RowBox[{"fTanX", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", 
+       RowBox[{"fTanY", "[", 
+        RowBox[{"x", ",", "y"}], "]"}]}], "]"}]}]}], " ", "]"}]}]], "Input",
+ CellChangeTimes->{{3.589111708394415*^9, 3.5891117092935047`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "The", " ", "given", " ", "point", " ", "for", " ", "the", " ", "tangent", 
+    " ", "plane", " ", "is", " ", 
+    RowBox[{"(", 
+     RowBox[{"xZ", ",", "yZ"}], ")"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\< The normal vector at (1,2 is \>\"", ",", 
+    RowBox[{"nAtPnt", " ", "=", " ", 
+     RowBox[{"nVec", "[", 
+      RowBox[{"1", ",", "2"}], "]"}]}], ",", "\"\< or \>\"", ",", 
+    RowBox[{"nAtPnt", "//", "N"}]}], " ", "]"}]}]], "Input",
+ CellChangeTimes->{{3.589111715565132*^9, 3.58911171644322*^9}, {
+  3.589111766917267*^9, 3.589111775305105*^9}, {3.5891118417887535`*^9, 
+  3.5891118438999643`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "The", " ", "tangent", " ", "plane", " ", "is", " ", "the", " ", "dot", 
+    " ", "product", " ", "of", " ", "the", " ", "normal", " ", "with", " ", 
+    "a", " ", "vector", " ", "in", " ", "the", " ", 
+    RowBox[{"plane", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<The tangent plane is z = \>\"", ",", 
+    RowBox[{
+     RowBox[{"tanP", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{
+      RowBox[{"Dot", "[", 
+       RowBox[{"nAtPnt", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"x", "-", "1"}], ",", 
+          RowBox[{"y", "-", "2"}], ",", 
+          RowBox[{"-", 
+           RowBox[{"f", "[", 
+            RowBox[{"1", ",", "2"}], "]"}]}]}], "}"}]}], "]"}], "//", 
+      "N"}]}]}], " ", "]"}], " "}]], "Input",
+ CellChangeTimes->{{3.5891117476443396`*^9, 3.5891117639769726`*^9}, {
+   3.58911186816339*^9, 3.589111879699544*^9}, 3.5891119240829816`*^9, {
+   3.589112474161984*^9, 3.5891124757381415`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"The", " ", 
+    RowBox[{"Expand", "[", "]"}], " ", "command", " ", "is", " ", "used", " ",
+     "to", " ", "expand", " ", "a", " ", 
+    RowBox[{"function", ".", "  ", "Try"}], " ", 
+    RowBox[{"Simplify", "[", "]"}], " ", "as", " ", 
+    RowBox[{"well", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<The tangent plane is z = \>\"", ",", 
+    RowBox[{
+     RowBox[{"tanP", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{"Expand", "[", 
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"Dot", "[", 
+         RowBox[{"nAtPnt", ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"x", "-", "1"}], ",", 
+            RowBox[{"y", "-", "2"}], ",", 
+            RowBox[{"-", 
+             RowBox[{"f", "[", 
+              RowBox[{"1", ",", "2"}], "]"}]}]}], "}"}]}], "]"}]}], "//", 
+       "N"}], " ", "]"}]}]}], " ", "]"}]}]], "Input",
+ CellChangeTimes->{{3.589112484860054*^9, 3.589112487051273*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "We", " ", "can", " ", "plot", " ", "the", " ", "tangent", " ", "plane", 
+    " ", "and", " ", "the", " ", "surface"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"ContourPlot3D", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "z"}], ",", 
+      RowBox[{
+       RowBox[{"tanP", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "z"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"1", "-", "0.5"}], ",", 
+      RowBox[{"1", "+", "0.5"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"2", "-", "0.5"}], ",", 
+      RowBox[{"2", "+", "0.5"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"z", ",", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"1", ",", "2"}], "]"}], "-", "0.5"}], ",", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"1", ",", "2"}], "]"}], "+", "0.5"}]}], "}"}]}], 
+   "]"}]}]], "Input",
+ CellChangeTimes->{{3.5891124916107287`*^9, 3.589112510261594*^9}, {
+  3.5891125557361407`*^9, 3.589112609475514*^9}, {3.5891127162101865`*^9, 
+  3.589112717873353*^9}, {3.5891127630438695`*^9, 3.5891128140399685`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Alternative", " ", "Plotting"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Plot3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", 
+       RowBox[{"tanP", "[", 
+        RowBox[{"x", ",", "y"}], "]"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"1", "-", "0.5"}], ",", 
+       RowBox[{"1", "+", "0.5"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"2", "-", "0.5"}], ",", 
+       RowBox[{"2", "+", "0.5"}]}], "}"}], ",", 
+     RowBox[{"Mesh", "\[Rule]", "None"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Opacity", "[", ".5", "]"}], ",", "Red"}], "}"}]}], ",", 
+     RowBox[{"BaseStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"\"\<Verdana\>\"", ",", "14"}], "}"}]}], ",", 
+     RowBox[{"AxesLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", "y", ",", "z"}], "}"}]}]}], "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"The", " ", "surface", " ", "has", " ", 
+     RowBox[{"Opacity", "[", ".5", "]"}], " ", "and", " ", "the", " ", 
+     "tangent", " ", "plane", " ", "is", " ", 
+     RowBox[{"Red", ".", " ", 
+      RowBox[{"Opacity", "[", "]"}]}], " ", "allows", " ", "us", " ", "to", 
+     " ", "see", " ", "through", " ", "the", " ", 
+     RowBox[{"surface", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Note", ":", " ", "Mesh"}], "\[Rule]", 
+     RowBox[{
+      RowBox[{
+      "None", " ", "turns", " ", "off", " ", "the", " ", "plotting", " ", 
+       "mesh", " ", "so", " ", "we", " ", 
+       RowBox[{"don", "'"}], "t", " ", "see", " ", 
+       RowBox[{"it", ".", "  ", "AxesLabel"}]}], "\[Rule]", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"x", ",", "y", ",", "z"}], "}"}], " ", "labels", " ", "the", 
+       " ", "axes", " ", "for", " ", 
+       RowBox[{"us", "."}]}]}]}], " ", "*)"}]}]}]], "Input",
+ CellChangeTimes->{{3.5891125788074474`*^9, 3.5891125825628233`*^9}, {
+  3.5891127115007153`*^9, 3.589112713093875*^9}, {3.589112871369701*^9, 
+  3.5891128786974335`*^9}}]
+}, Open  ]],
+
+Cell["", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+   3.565020111652259*^9}, 3.5661471674908667`*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[1, 1, 0]],
+
+Cell[CellGroupData[{
+
+Cell["Solve[ ] and FindRoot[ ]", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.5650182565512123`*^9}, {3.566141389539111*^9, 
+   3.566141403766676*^9}, {3.566145652972427*^9, 3.5661456594309926`*^9}, {
+   3.566145954403763*^9, 3.566145955511391*^9}, {3.5672632954915433`*^9, 
+   3.5672633191723847`*^9}, 3.567265570240739*^9, {3.567880433520977*^9, 
+   3.5678804365943155`*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"The", " ", 
+    RowBox[{"Solve", "[", "]"}], " ", "command", " ", "can", " ", "solve", 
+    " ", "equations", " ", 
+    RowBox[{"simultaneously", ".", " ", "Remember"}], " ", "to", " ", "to", 
+    " ", "put", " ", "your", " ", "equations", " ", "in", " ", "a", " ", 
+    "list", " ", "and", " ", "put", " ", "your", " ", "variables", " ", "in", 
+    " ", "a", " ", 
+    RowBox[{"list", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+     "Following", " ", "is", " ", "the", " ", "command", " ", "to", " ", 
+      "solve", " ", "the", " ", "equations", " ", "x"}], "+", "y"}], 
+    "\[Equal]", 
+    RowBox[{
+     RowBox[{"5", " ", "and", " ", "x"}], "-", "y"}], " ", "\[Equal]", 
+    RowBox[{
+     RowBox[{"-", "1."}], "  ", "Remember", " ", "to", " ", "use", " ", 
+     "double", " ", "equal", " ", 
+     RowBox[{"signs", "!"}], " ", 
+     RowBox[{"i", ".", "e", "."}]}], " ", "\[Equal]"}], " ", "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"x", "+", "y"}], "\[Equal]", "5"}], ",", " ", 
+     RowBox[{
+      RowBox[{"x", "-", "y"}], " ", "\[Equal]", 
+      RowBox[{"-", "1"}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", "x"}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.5650156093243856`*^9, 3.565015767675551*^9}, {
+   3.565017719943696*^9, 3.565017893634096*^9}, {3.565018032401097*^9, 
+   3.565018037346487*^9}, {3.5650180865507793`*^9, 3.565018119031229*^9}, {
+   3.565018319344432*^9, 3.5650183253351393`*^9}, {3.565019087687584*^9, 
+   3.5650191151919703`*^9}, {3.566141061287404*^9, 3.5661410634558735`*^9}, 
+   3.5661410940796547`*^9, 3.566141377651606*^9, {3.566141408634001*^9, 
+   3.5661416575539827`*^9}, 3.566141719409569*^9, 3.566142408042426*^9, {
+   3.5661456653591447`*^9, 3.5661458804418592`*^9}, {3.5661459282886934`*^9, 
+   3.566145934825261*^9}, 3.5672632891579323`*^9, {3.5672633598260565`*^9, 
+   3.567263465625442*^9}, {3.5672635602396083`*^9, 3.5672636714522038`*^9}, {
+   3.5672637401235247`*^9, 3.5672637444915323`*^9}, {3.567263963718717*^9, 
+   3.5672641990295305`*^9}, {3.5672642404632034`*^9, 
+   3.5672642983237047`*^9}, {3.567265242889764*^9, 3.5672653145562897`*^9}, {
+   3.567265351543955*^9, 3.567265558821519*^9}, 3.5672660913624544`*^9, {
+   3.5672661324061265`*^9, 3.567266231809501*^9}, 3.567267437613619*^9, {
+   3.5674370474286375`*^9, 3.5674371023612165`*^9}, {3.5678803925067368`*^9, 
+   3.5678814126053085`*^9}, 3.56848414624189*^9, {3.570886150943514*^9, 
+   3.5708861887045145`*^9}, {3.5708865270295143`*^9, 3.570886643750514*^9}, {
+   3.5891129119757614`*^9, 3.5891129136129246`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Another", " ", 
+    RowBox[{"example", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"x", "+", "y", "+", "z"}], " ", "\[Equal]", "3"}], ",", 
+      RowBox[{
+       RowBox[{"y", "-", 
+        RowBox[{"2", "z"}], "-", "5"}], "\[Equal]", "0"}], ",", 
+      RowBox[{"x", "\[Equal]", 
+       RowBox[{"y", "-", "2"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", "y", ",", "z"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.58911337680824*^9, 3.5891133828268414`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Solve", " ", "can", " ", "find", " ", "a", " ", "solution", " ", "for", 
+    " ", "2", " ", "equations", " ", "with", " ", "3", " ", 
+    RowBox[{"unknowns", ".", " ", "Compare"}], " ", "the", " ", "following", 
+    " ", "two", " ", 
+    RowBox[{"commands", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Solve", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"x", "+", "y", "+", "z"}], " ", "\[Equal]", "3"}], ",", " ", 
+       RowBox[{
+        RowBox[{"y", "-", 
+         RowBox[{"2", "z"}], "-", "5"}], "\[Equal]", "0"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "y"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Solve", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"x", "+", "y", "+", "z"}], " ", "\[Equal]", "3"}], ",", 
+       RowBox[{
+        RowBox[{"y", "-", 
+         RowBox[{"2", "z"}], "-", "5"}], "\[Equal]", "0"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", "z"}], "}"}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.5891133903765965`*^9, 3.5891133910466633`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Next", " ", "is", " ", "the", " ", 
+    RowBox[{"FindRoot", "[", "]"}], " ", 
+    RowBox[{"command", ".", "  ", "This"}], " ", "command", " ", "solves", 
+    " ", "for", " ", "solutions", " ", "numerically", " ", "and", " ", 
+    "requires", " ", "an", " ", "initial", " ", 
+    RowBox[{"estimate", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"FindRoot", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"Cos", "[", 
+       RowBox[{"2", "x"}], "]"}], "-", 
+      RowBox[{"x", "/", "3"}], "+", "3"}], "\[Equal]", "0"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", "2"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.5891133972632847`*^9, 3.589113397942353*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Often", " ", "it", " ", "is", " ", "helpful", " ", "to", " ", "plot", " ",
+     "the", " ", "function", " ", "in", " ", "order", " ", "to", " ", 
+    "obtain", " ", "an", " ", "initial", " ", 
+    RowBox[{"estimate", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"Plot", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Cos", "[", 
+      RowBox[{"2", "x"}], "]"}], "-", 
+     RowBox[{"x", "/", "3"}], "+", "3"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", "0", ",", "20"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.589113402172776*^9, 3.5891134029268513`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Now", " ", "we", " ", "can", " ", "provide", " ", "more", " ", "accurate",
+     " ", "initial", " ", 
+    RowBox[{"estimates", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"FindRoot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Cos", "[", 
+        RowBox[{"2", "x"}], "]"}], "-", 
+       RowBox[{"x", "/", "3"}], "+", "3"}], "\[Equal]", "0"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "7.3"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"FindRoot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Cos", "[", 
+        RowBox[{"2", "x"}], "]"}], "-", 
+       RowBox[{"x", "/", "3"}], "+", "3"}], "\[Equal]", "0"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "8.5"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"FindRoot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Cos", "[", 
+        RowBox[{"2", "x"}], "]"}], "-", 
+       RowBox[{"x", "/", "3"}], "+", "3"}], "\[Equal]", "0"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "10.0"}], "}"}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589113407252284*^9, 3.58911340791035*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Of", " ", "course", " ", "we", " ", "can", " ", "use", " ", 
+    RowBox[{"FindRoot", "[", "]"}], " ", "with", " ", "2", " ", "independent",
+     " ", 
+    RowBox[{"variables", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"FindRoot", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"Cos", "[", 
+         RowBox[{"2", "x"}], "]"}], "-", 
+        RowBox[{"y", "/", "3"}], "+", 
+        RowBox[{"x", "*", "y"}]}], "\[Equal]", "0"}], ",", 
+      RowBox[{
+       RowBox[{"Sin", "[", 
+        RowBox[{"y", "/", "3"}], "]"}], "\[Equal]", 
+       RowBox[{
+        SuperscriptBox["x", "2"], "+", "x"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", "0"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", "0"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.5891134120467634`*^9, 3.5891134126488237`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Again", ",", " ", 
+    RowBox[{
+    "we", " ", "use", " ", "a", " ", "plot", " ", "to", " ", "improve", " ", 
+     "our", " ", "initial", " ", "estimates", " ", "for", " ", "x", " ", 
+     "and", " ", "y"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ContourPlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Cos", "[", 
+          RowBox[{"2", "x"}], "]"}], "-", 
+         RowBox[{"y", "/", "3"}], "+", 
+         RowBox[{"x", "*", "y"}]}], "\[Equal]", "0"}], ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Sin", "[", 
+          RowBox[{"y", "/", "3"}], "]"}], "-", 
+         SuperscriptBox["x", "2"], "-", "x"}], "\[Equal]", "0"}]}], "}"}], 
+     ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"FindRoot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Cos", "[", 
+          RowBox[{"2", "x"}], "]"}], "-", 
+         RowBox[{"y", "/", "3"}], "+", 
+         RowBox[{"x", "*", "y"}]}], "\[Equal]", "0"}], ",", 
+       RowBox[{
+        RowBox[{"Sin", "[", 
+         RowBox[{"y", "/", "3"}], "]"}], "\[Equal]", 
+        RowBox[{
+         SuperscriptBox["x", "2"], "+", "x"}]}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "1"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", "0"}], "}"}]}], "]"}]}]}]], "Input"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Picking elements out of a list with [[ ]]\
+\>", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.5650182565512123`*^9}, {3.566141389539111*^9, 
+   3.566141403766676*^9}, {3.566145652972427*^9, 3.5661456594309926`*^9}, {
+   3.566145954403763*^9, 3.566145955511391*^9}, {3.5672632954915433`*^9, 
+   3.5672633191723847`*^9}, 3.567265570240739*^9, {3.567880433520977*^9, 
+   3.5678804365943155`*^9}, {3.567881445600789*^9, 3.5678814616539097`*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "The", " ", "notation", " ", "for", " ", "picking", " ", "elements", " ", 
+    "out", " ", "of", " ", "a", " ", "list", " ", 
+    RowBox[{"is", " ", "[", 
+     RowBox[{"[", " ", "]"}], "]"}]}], " ", "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"dumNum", " ", "=", " ", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    SuperscriptBox["ii", "2"], ",", 
+    RowBox[{"{", 
+     RowBox[{"ii", ",", "0", ",", "5", ",", ".5"}], "}"}]}], "]"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{"The", " ", 
+    RowBox[{"Table", "[", "]"}], " ", "command", " ", "produces", " ", "a", 
+    " ", 
+    RowBox[{"list", "."}]}], " ", "*)"}]}]}], "Input",
+ CellChangeTimes->{{3.5650156093243856`*^9, 3.565015767675551*^9}, {
+   3.565017719943696*^9, 3.565017893634096*^9}, {3.565018032401097*^9, 
+   3.565018037346487*^9}, {3.5650180865507793`*^9, 3.565018119031229*^9}, {
+   3.565018319344432*^9, 3.5650183253351393`*^9}, {3.565019087687584*^9, 
+   3.5650191151919703`*^9}, {3.566141061287404*^9, 3.5661410634558735`*^9}, 
+   3.5661410940796547`*^9, 3.566141377651606*^9, {3.566141408634001*^9, 
+   3.5661416575539827`*^9}, 3.566141719409569*^9, 3.566142408042426*^9, {
+   3.5661456653591447`*^9, 3.5661458804418592`*^9}, {3.5661459282886934`*^9, 
+   3.566145934825261*^9}, 3.5672632891579323`*^9, {3.5672633598260565`*^9, 
+   3.567263465625442*^9}, {3.5672635602396083`*^9, 3.5672636714522038`*^9}, {
+   3.5672637401235247`*^9, 3.5672637444915323`*^9}, {3.567263963718717*^9, 
+   3.5672641990295305`*^9}, {3.5672642404632034`*^9, 
+   3.5672642983237047`*^9}, {3.567265242889764*^9, 3.5672653145562897`*^9}, {
+   3.567265351543955*^9, 3.567265558821519*^9}, 3.5672660913624544`*^9, {
+   3.5672661324061265`*^9, 3.567266231809501*^9}, 3.567267437613619*^9, {
+   3.5674370474286375`*^9, 3.5674371023612165`*^9}, {3.5678803925067368`*^9, 
+   3.5678814126053085`*^9}, {3.567881468284207*^9, 3.5678817712498007`*^9}, {
+   3.570886194460514*^9, 3.570886206017514*^9}, {3.5891134325938177`*^9, 
+   3.5891134519937572`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "To", " ", "grab", " ", "a", " ", "single", " ", "entry", " ", "out", " ",
+      "of", " ", "a", " ", "list"}], ",", " ", 
+    RowBox[{"use", " ", "[", 
+     RowBox[{"[", " ", "]"}], "]"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<The 4rd entry in dumNum is \>\"", ",", 
+     RowBox[{"dumNum", "[", 
+      RowBox[{"[", "4", "]"}], "]"}]}], " ", "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<The 7rd entry in dumNum is \>\"", ",", 
+     RowBox[{"dumNum", "[", 
+      RowBox[{"[", "7", "]"}], "]"}]}], " ", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.5891134560421624`*^9, 3.5891134569632545`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Now", " ", "think", " ", "about", " ", "using", " ", "this", " ", 
+    "command", " ", "with", " ", 
+    RowBox[{"vectors", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"u", " ", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", 
+       RowBox[{"-", "3"}], ",", "2"}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"v", " ", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "5"}], ",", "7", ",", "8"}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<The dot product: u\[CenterDot]v = \>\"", ",", 
+     RowBox[{"Dot", "[", 
+      RowBox[{"u", ",", "v"}], "]"}]}], " ", "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<The first entry in u is \>\"", ",", 
+     RowBox[{"u", "[", 
+      RowBox[{"[", "1", "]"}], "]"}]}], " ", "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<The thrid entry in v is \>\"", ",", 
+     RowBox[{"v", "[", 
+      RowBox[{"[", "3", "]"}], "]"}]}], " ", "]"}]}]}]], "Input"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Solve[ ] and Lagrange multipliers\
+\>", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.5650182565512123`*^9}, {3.566141389539111*^9, 
+   3.566141403766676*^9}, {3.566145652972427*^9, 3.5661456594309926`*^9}, {
+   3.566145954403763*^9, 3.566145955511391*^9}, {3.5672632954915433`*^9, 
+   3.5672633191723847`*^9}, 3.567265570240739*^9}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"Defining", " ", "a", " ", "function", " ", "and", " ", 
+    RowBox[{"it", "'"}], "s", " ", "gradient", " ", "function", " ", "are", 
+    " ", 
+    RowBox[{"review", ".", " ", "Remember"}], " ", "to", " ", "use", " ", 
+    "the", " ", 
+    RowBox[{"Print", "[", "]"}], " ", "command", " ", "to", " ", "make", " ", 
+    "your", " ", "output", " ", "more", " ", 
+    RowBox[{"readable", "."}]}], " ", "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["x", "3"], "/", "5"}], "+", 
+    RowBox[{"2", "y"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"g", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{
+     RowBox[{"x", "*", "y"}], "-", "2"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", " ", 
+  RowBox[{"\"\<\[Del]f(x,y) = \>\"", ",", 
+   RowBox[{
+    RowBox[{"gradF", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}]}], " ", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", " ", 
+  RowBox[{"\"\<\[Del]g(x,y) = \>\"", ",", 
+   RowBox[{
+    RowBox[{"gradG", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"g", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"g", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}]}], " ", 
+  "]"}]}], "Input",
+ CellChangeTimes->{{3.5650156093243856`*^9, 3.565015767675551*^9}, {
+   3.565017719943696*^9, 3.565017893634096*^9}, {3.565018032401097*^9, 
+   3.565018037346487*^9}, {3.5650180865507793`*^9, 3.565018119031229*^9}, {
+   3.565018319344432*^9, 3.5650183253351393`*^9}, {3.565019087687584*^9, 
+   3.5650191151919703`*^9}, {3.566141061287404*^9, 3.5661410634558735`*^9}, 
+   3.5661410940796547`*^9, 3.566141377651606*^9, {3.566141408634001*^9, 
+   3.5661416575539827`*^9}, 3.566141719409569*^9, 3.566142408042426*^9, {
+   3.5661456653591447`*^9, 3.5661458804418592`*^9}, {3.5661459282886934`*^9, 
+   3.566145934825261*^9}, 3.5672632891579323`*^9, {3.5672633598260565`*^9, 
+   3.567263465625442*^9}, {3.5672635602396083`*^9, 3.5672636714522038`*^9}, {
+   3.5672637401235247`*^9, 3.5672637444915323`*^9}, {3.567263963718717*^9, 
+   3.5672641990295305`*^9}, {3.5672642404632034`*^9, 
+   3.5672642983237047`*^9}, {3.567265242889764*^9, 3.5672653145562897`*^9}, {
+   3.567265351543955*^9, 3.567265558821519*^9}, 3.5672660913624544`*^9, {
+   3.5672661324061265`*^9, 3.567266231809501*^9}, 3.567267437613619*^9, {
+   3.5674370474286375`*^9, 3.5674371023612165`*^9}, {3.5678803925067368`*^9, 
+   3.5678804238953457`*^9}, {3.5708862085415144`*^9, 3.570886242887514*^9}, {
+   3.570886462795514*^9, 3.570886476157514*^9}, {3.570886654785514*^9, 
+   3.5708866594375143`*^9}, {3.589113474087967*^9, 3.589113475074065*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"The", " ", 
+    RowBox[{"Solve", "[", "]"}], " ", "command", " ", "can", " ", "solve", 
+    " ", "equations", " ", 
+    RowBox[{"simultaneously", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"soln", "=", 
+   RowBox[{
+    RowBox[{"Solve", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"gradF", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], "-", 
+          RowBox[{"\[Lambda]", "*", 
+           RowBox[{"gradG", "[", 
+            RowBox[{"x", ",", "y"}], "]"}]}]}], "\[Equal]", "0"}], ",", 
+        RowBox[{
+         RowBox[{"g", "[", 
+          RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "0"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Lambda]", ",", "x", ",", "y"}], "}"}]}], "]"}], "//", 
+    "N"}]}]}]], "Input",
+ CellChangeTimes->{{3.589113479788537*^9, 3.58911349892745*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "A", " ", "plot", " ", "of", " ", "the", " ", "function", " ", "to", " ", 
+    "be", " ", "optimized", " ", "and", " ", "the", " ", 
+    RowBox[{"contraint", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"pltF", "=", 
+     RowBox[{"ContourPlot", "[", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pltG", "=", 
+     RowBox[{"ContourPlot", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"g", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "0"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"Show", "[", 
+    RowBox[{"pltF", ",", "pltG"}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589113545911148*^9, 3.5891135488944464`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "A", " ", "more", " ", "advanced", " ", "plot", " ", "of", " ", "the", " ",
+     "function", " ", "to", " ", "be", " ", "optimized", " ", "and", " ", 
+    "the", " ", 
+    RowBox[{"contraint", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"pltF", "=", 
+     RowBox[{"ContourPlot", "[", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"Contours", "\[Rule]", "45"}], ",", 
+       RowBox[{"ColorFunction", "\[Rule]", "\"\<NeonColors\>\""}], ",", 
+       RowBox[{"BaseStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"\"\<Verdana\>\"", ",", "14"}], "}"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pltG", "=", 
+     RowBox[{"ContourPlot", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"g", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "0"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"ContourStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"Blue", ",", "Thick"}], "}"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"Show", "[", 
+    RowBox[{"pltF", ",", "pltG"}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589113539056463*^9, 3.5891135409516525`*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "FindRoot[ ] and Lagrange multipliers: ",
+ StyleBox["READ THIS COMPLETELY BEFORE YOU PROCEED",
+  FontWeight->"Plain",
+  FontColor->RGBColor[1, 0, 0],
+  Background->RGBColor[0., 1., 0.]]
+}], "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+  3.565018254382701*^9, 3.5650182565512123`*^9}, {3.566141389539111*^9, 
+  3.566141403766676*^9}, {3.566145652972427*^9, 3.5661456594309926`*^9}, {
+  3.566145954403763*^9, 3.566145955511391*^9}, {3.5672632954915433`*^9, 
+  3.5672633191723847`*^9}, {3.567265570240739*^9, 3.5672655860123663`*^9}, {
+  3.56726698274802*^9, 3.5672669834344215`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Attempting", " ", "to", " ", "solve", " ", "for", " ", "roots", " ", 
+    "via", " ", "the", " ", "Solve", " ", "command"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"f", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{
+      RowBox[{"Cos", "[", 
+       RowBox[{"x", "+", "y"}], "]"}], "*", 
+      SuperscriptBox["\[ExponentialE]", 
+       RowBox[{"-", 
+        SuperscriptBox["y", "2"]}]]}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"g", "[", 
+      RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+     RowBox[{
+      SuperscriptBox["x", "3"], "+", 
+      SuperscriptBox["y", "3"], "-", "2"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", " ", 
+    RowBox[{"\"\<\[Del]f(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"gradF", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}]}], 
+    " ", "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", " ", 
+    RowBox[{"\"\<\[Del]g(x,y) = \>\"", ",", 
+     RowBox[{
+      RowBox[{"gradG", "[", 
+       RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"g", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}], ",", 
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"g", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], "}"}]}]}], 
+    " ", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.567265598523588*^9, 3.5672656767109256`*^9}, {
+   3.5672660088383093`*^9, 3.567266034235154*^9}, {3.5672662471599283`*^9, 
+   3.567266355907719*^9}, {3.5672664141894217`*^9, 3.567266483905944*^9}, {
+   3.5672665145599976`*^9, 3.56726656125088*^9}, {3.567266601717351*^9, 
+   3.567266622262587*^9}, {3.5672666670814657`*^9, 3.567267110871045*^9}, {
+   3.5672673181954093`*^9, 3.5672674247279963`*^9}, {3.5678818802206907`*^9, 
+   3.5678818877246275`*^9}, {3.567881920361292*^9, 3.567881960767104*^9}, {
+   3.5708836368035145`*^9, 3.570883667859514*^9}, {3.570886246514514*^9, 
+   3.5708862505345144`*^9}, 3.5708864461815143`*^9, {3.5891135957451315`*^9, 
+   3.589113597574314*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+     "Sometimes", " ", "the", " ", "Solve", " ", "command", " ", "cannot", 
+      " ", "be", " ", "used"}], " ", "..."}], " ", "MMA", " ", "cannot", " ", 
+    "solve", " ", "the", " ", "system", " ", "of", " ", 
+    RowBox[{"equations", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"soln", "=", 
+    RowBox[{
+     RowBox[{"Solve", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gradF", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", 
+          RowBox[{"\[Lambda]", "*", 
+           RowBox[{"gradG", "[", 
+            RowBox[{"x", ",", "y"}], "]"}]}]}], ",", 
+         RowBox[{
+          RowBox[{"g", "[", 
+           RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "0"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Lambda]", ",", "x", ",", "y"}], "}"}]}], "]"}], "//", 
+     "N"}]}], " ", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   StyleBox[
+    RowBox[{"(*", " ", 
+     RowBox[{
+      RowBox[{
+      "Once", " ", "you", " ", "have", " ", "waited", " ", "long", " ", 
+       "enough"}], ",", " ", 
+      RowBox[{
+      "go", " ", "to", " ", "the", " ", "top", " ", "menu", " ", "and", " ", 
+       "select", " ", 
+       StyleBox[
+        RowBox[{"Evaluation", " ", "/", " ", "Abort"}],
+        FontFamily->"Verdana",
+        FontWeight->"Plain"], 
+       StyleBox[" ",
+        FontFamily->"Verdana",
+        FontWeight->"Plain"], 
+       StyleBox["Evaluation",
+        FontFamily->"Verdana",
+        FontWeight->"Plain"]}]}], 
+     StyleBox[" ",
+      FontFamily->"Verdana",
+      FontWeight->"Plain"], "*)"}],
+    Background->RGBColor[0., 1., 0.]]}]}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Attempting", " ", "to", " ", "solve", " ", "for", " ", "roots", " ", 
+    "via", " ", "the", " ", "FindRoot", " ", "command"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"pltF", "=", 
+     RowBox[{"ContourPlot", "[", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"x", ",", "y"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+       RowBox[{"AspectRatio", "\[Rule]", "Automatic"}], ",", 
+       RowBox[{"Contours", "\[Rule]", "25"}], ",", 
+       RowBox[{"ColorFunction", "\[Rule]", "\"\<NeonColors\>\""}], ",", 
+       RowBox[{"BaseStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"\"\<Verdana\>\"", ",", "14"}], "}"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pltG", "=", 
+     RowBox[{"ContourPlot", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"g", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "0"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"y", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"ContourStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"Blue", ",", "Thick"}], "}"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"Show", "[", 
+    RowBox[{"pltF", ",", "pltG"}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.570883670830514*^9, 3.570883689719514*^9}, {
+  3.570883747686514*^9, 3.570883748190514*^9}, {3.570886261347514*^9, 
+  3.570886278335514*^9}, {3.570886355375514*^9, 3.570886437528514*^9}, {
+  3.570886670861514*^9, 3.570886675109514*^9}, {3.58911361023658*^9, 
+  3.589113611887745*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"The", " ", 
+     RowBox[{"FindRoot", "[", "]"}], " ", "command", " ", "can", " ", "be", 
+     " ", "used", " ", "to", " ", "solve", " ", "the", " ", 
+     RowBox[{"equations", ".", "  ", 
+      RowBox[{"FindRoot", "[", "]"}]}], " ", "requires", " ", "an", " ", 
+     "initial", " ", "estimate", " ", "for", " ", "each", " ", "variable"}], 
+    ",", " ", 
+    RowBox[{"i", ".", "e", ".", " ", "\[Lambda]"}], ",", " ", "x", ",", " ", 
+    RowBox[{"and", " ", 
+     RowBox[{"y", "."}]}]}], "  ", "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "Use", " ", "your", " ", "graph", " ", "to", " ", "intelligently", " ", 
+     "select", " ", "an", " ", "estimate", " ", "for", " ", "x", " ", "and", 
+     " ", "y"}], ",", " ", 
+    RowBox[{
+     RowBox[{"i", ".", "e", ".", " ", "xEst"}], " ", "and", " ", 
+     RowBox[{"yEst", ".", "  ", "The"}], " ", "initial", " ", "estimate", " ",
+      "for", " ", "\[Lambda]", " ", "is", " ", "1."}]}], " ", "*)"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"xEst", " ", "=", " ", "t"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"yEst", " ", "=", " ", "t"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"FindRoot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"gradF", "[", 
+          RowBox[{"x", ",", "y"}], "]"}], "-", 
+         RowBox[{"\[Lambda]", "*", 
+          RowBox[{"gradG", "[", 
+           RowBox[{"x", ",", "y"}], "]"}]}]}], "\[Equal]", "0"}], ",", 
+       RowBox[{
+        RowBox[{"g", "[", 
+         RowBox[{"x", ",", "y"}], "]"}], "\[Equal]", "0"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"\[Lambda]", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "xEst"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", "yEst"}], "}"}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.589113626149171*^9, 3.5891136272032766`*^9}}]
+}, Open  ]],
+
+Cell["", "Subsection",
+ CellChangeTimes->{{3.5650181832901*^9, 3.5650181942573223`*^9}, {
+   3.565018254382701*^9, 3.565018282011718*^9}, {3.5650193890033665`*^9, 
+   3.565019402654154*^9}, {3.5650197545320573`*^9, 3.5650198157499886`*^9}, {
+   3.5650199121791515`*^9, 3.5650199523826714`*^9}, {3.565020074022888*^9, 
+   3.565020111652259*^9}, 3.5661471674908667`*^9},
+ FontFamily->"Verdana",
+ FontSize->12,
+ FontColor->RGBColor[1, 1, 0],
+ Background->RGBColor[1, 1, 0]]
+}, Open  ]]
+},
+WindowSize->{1280, 1002},
+WindowMargins->{{Automatic, -1288}, {Automatic, -65}},
+Magnification:>FEPrivate`If[
+  FEPrivate`Equal[FEPrivate`$VersionNumber, 6.], 1.5, 1.5 Inherited],
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 471, 6, 121, "Title"],
+Cell[1053, 30, 1039, 19, 117, "Text"],
+Cell[CellGroupData[{
+Cell[2117, 53, 191, 4, 54, "Subsection"],
+Cell[2311, 59, 1022, 25, 128, "Input"],
+Cell[3336, 86, 844, 22, 72, "Input"],
+Cell[4183, 110, 626, 17, 98, "Input"],
+Cell[4812, 129, 799, 23, 99, "Input"],
+Cell[5614, 154, 1074, 31, 99, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6725, 190, 127, 2, 54, "Subsection"],
+Cell[6855, 194, 1444, 23, 71, "Input"],
+Cell[8302, 219, 1412, 39, 129, "Input"],
+Cell[9717, 260, 539, 15, 71, "Input"],
+Cell[10259, 277, 1026, 27, 98, "Input"],
+Cell[11288, 306, 1166, 30, 98, "Input"]
+}, Open  ]],
+Cell[12469, 339, 470, 9, 76, "Subsection"],
+Cell[CellGroupData[{
+Cell[12964, 352, 352, 5, 40, "Subsection"],
+Cell[13319, 359, 1331, 25, 103, "Input"],
+Cell[14653, 386, 778, 23, 98, "Input"],
+Cell[15434, 411, 1022, 28, 100, "Input"],
+Cell[16459, 441, 815, 23, 71, "Input"],
+Cell[17277, 466, 810, 23, 71, "Input"],
+Cell[18090, 491, 664, 16, 71, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18791, 512, 387, 5, 54, "Subsection"],
+Cell[19181, 519, 1484, 28, 103, "Input"],
+Cell[20668, 549, 1659, 46, 125, "Input"],
+Cell[22330, 597, 610, 16, 83, "Input"],
+Cell[22943, 615, 1363, 39, 98, "Input"]
+}, Open  ]],
+Cell[24321, 657, 470, 9, 76, "Subsection"],
+Cell[CellGroupData[{
+Cell[24816, 670, 411, 5, 40, "Subsection"],
+Cell[25230, 677, 1533, 30, 104, "Input"],
+Cell[26766, 709, 1484, 38, 127, "Input"],
+Cell[28253, 749, 530, 15, 74, "Input"],
+Cell[28786, 766, 405, 11, 71, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[29228, 782, 247, 5, 54, "Subsection"],
+Cell[29478, 789, 1369, 27, 104, "Input"],
+Cell[30850, 818, 1027, 28, 100, "Input"],
+Cell[31880, 848, 1139, 32, 125, "Input"],
+Cell[33022, 882, 779, 20, 73, "Input"],
+Cell[33804, 904, 711, 16, 71, "Input"],
+Cell[34518, 922, 1055, 26, 71, "Input"],
+Cell[35576, 950, 1034, 27, 71, "Input"],
+Cell[36613, 979, 1271, 36, 98, "Input"],
+Cell[37887, 1017, 2257, 58, 206, "Input"]
+}, Open  ]],
+Cell[40159, 1078, 470, 9, 76, "Subsection"],
+Cell[CellGroupData[{
+Cell[40654, 1091, 440, 6, 40, "Subsection"],
+Cell[41097, 1099, 2882, 57, 233, "Input"],
+Cell[43982, 1158, 638, 18, 71, "Input"],
+Cell[44623, 1178, 1181, 32, 98, "Input"],
+Cell[45807, 1212, 774, 19, 125, "Input"],
+Cell[46584, 1233, 667, 17, 98, "Input"],
+Cell[47254, 1252, 1204, 35, 125, "Input"],
+Cell[48461, 1289, 934, 26, 74, "Input"],
+Cell[49398, 1317, 1647, 50, 104, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[51082, 1372, 513, 8, 54, "Subsection"],
+Cell[51598, 1382, 2175, 40, 155, "Input"],
+Cell[53776, 1424, 750, 18, 98, "Input"],
+Cell[54529, 1444, 1147, 30, 206, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[55713, 1479, 405, 7, 54, "Subsection"],
+Cell[56121, 1488, 3454, 80, 290, "Input"],
+Cell[59578, 1570, 927, 26, 71, "Input"],
+Cell[60508, 1598, 1290, 37, 152, "Input"],
+Cell[61801, 1637, 1697, 46, 179, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[63535, 1688, 634, 12, 54, "Subsection"],
+Cell[64172, 1702, 2670, 69, 241, "Input"],
+Cell[66845, 1773, 1750, 51, 152, "Input"],
+Cell[68598, 1826, 1928, 50, 179, "Input"],
+Cell[70529, 1878, 2073, 52, 287, "Input"]
+}, Open  ]],
+Cell[72617, 1933, 470, 9, 76, "Subsection"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

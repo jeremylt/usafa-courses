@@ -1,0 +1,197 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 243 / 253} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 13.1 - Vector Functions and Space Curves \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Explain why it is important to use parametric equations in vector form for curves in $3$D-space.
+
+\item Explain the geometric significance of the position vector.
+
+\item Calculate the point(s) of intersection of $2$ curves or a curve and surface.
+
+\item Calculate the collision point(s) of two objects moving along curves.
+
+\item Give the parametric equation of and graph the curve of intersection of two $3$D surfaces.
+
+\item Understand Table $1$ on page $830$.
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problems}
+
+Have your homework ready for me to collect and your reading notes ready for me to review.\\
+
+Calculate the distance between the skew lines $L_1: \langle 2 + t, 2 + 3 t, 2 - t \rangle$ and $L_2: \langle 3 + 2 s, 1 + s, -1 + 4 s \rangle$.
+
+Given: $L_1: \langle 2 + t, 2 + 3 t, 2 - t \rangle$ and $L_2: \langle 3 + 2 s, 1 + s, -1 + 4 s \rangle$
+
+Want: Distance between the lines\\
+
+Relationships: $D = \frac{\left| a x_1 + b y_1 + c z_1 + d \right|}{\sqrt{a^2 + b^2 + c^2}}$\\
+
+Solve: $L_1$ and $L_2$ are skew implies that they are on parallel planes. Therefore, both planes must have a normal vector orthogonal to both $L_1$ and $L_2$, and thus, orthogonal to both $\vec{v_1} = \langle 1, 3, -1 \rangle$ and $\vec{v_2} = \langle 2, 1, 4 \rangle$.
+
+$\vec{n} = \vec{v_1} \times \vec{v_2} = \left| \begin{array}{ccc}
+\hat{\imath} & \hat{\jmath} & \hat{k}\\
+1 & 3 & -1 \\
+2 & 1 & 4 \end{array} \right| = \langle 12 + 1, -2 -4, 1 - 6 \rangle = \langle 13, -6, -5 \rangle$
+
+If $s = 0$, then $L_2 \left( 0 \right) = \left( 3, 1, -1 \right)$ and $P_2: 13 \left( x - 3 \right) - 6 \left( y - 1 \right) - 5 \left( z + 1 \right) = 0$ or  $P_2: 13 x - 6 y - 5 z -38 = 0$.
+
+If $t = 0$, then $L_1 \left( 0 \right) = \left( 2, 2, 2 \right)$.
+
+The distance between $L_1 \left( 0 \right)$ and $P_2$ is given by:
+
+$D = \frac{\left| 13 \left( 2 \right) - 6 \left( 2 \right) - 5 \left( 2 \right) -38 \right|}{\sqrt{169 + 36 + 25}} = \frac{34}{\sqrt{230}}$
+
+English: The distance between the two skew lines is $\frac{34}{\sqrt{230}}$.
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Vector Functions and Space Curves}
+
+It is quite natural to extend from lines in $3$-space to curves in $3$-space.\\
+
+As you read, you no doubt noticed that limits and continuity work as you would expect (differentiation and integration can't be that far behind at this point.).
+
+\subsection{Collision}
+
+Let's start with Stewart Section 13.1 Problem 48. Two particles travel along the space curves $\vec{r_1} = \langle t, t^2, t^3 \rangle$ and $\vec{r_2} = \langle 1 + 2 t, 1 + 6 t, 1 + 14 t \rangle$. Do the particles collide? Do their paths intersect?\\
+
+Given: $\vec{r_1} = \langle t, t^2, t^3 \rangle$ and $\vec{r_2} = \langle 1 + 2 t, 1 + 6 t, 1 + 14 t \rangle$
+
+Want: Point of intersection or collision\\
+
+Note: Particles collide if the curves intersect at the same time.\\
+
+Solve: If the particles collide, then $t = 1 + 2 t$, or $t = -1$. However, $\vec{r_1} \left( -1 \right) = \langle -1, 1, -1 \rangle$ and $\vec{r_2} = \langle -1, -5, -13 \rangle$. Therefore the particles do not collide.
+
+If the curves intersect, then $t = 1 + 2 s$ and $t^2 = 1 + 6 s$. Thus, $4 s^2 - 2 s = 0$ or $s = 0,\frac{1}{2}$ and $t = 1, 2$. $\vec{r_1} \left( 1 \right) = \langle 1, 1, 1 \rangle$ and $\vec{r_2} \left( 0 \right) = \langle 1, 1, 1 \rangle$. $\vec{r_1} \left( 2 \right) = \langle 2, 4, 8 \rangle$ and $\vec{r_2} \left( \frac{1}{2} \right) = \langle 2, 4, 8 \rangle$.
+
+English: Therefore, the curves intersect at $\left( 1, 1, 1 \right)$ and $\left( 2, 4, 8 \right)$; however, particles traveling along the curves do not collide.\\
+
+\subsection{Curves of Intersection}
+
+I find the most difficult part of this section to be finding parametric equations for curves of intersection between surfaces. This another good type of problem to use Mathematic on, if needed.\\
+
+Stewart Section 13.1 Problem 45. Sketch the curve of intersection of the circular cylinder $x^2 + y^2 = 4$ and the parabolic cylinder $z = x^2$. Find parametric equations for this curve and use these equations (and a computer) to graph the curve.\\
+
+Given: $x^2 + y^2 = 4$ and $z = x^2$
+
+Want: Parametric equations for the curve of intersection\\
+
+Picture: Mathematica\\
+
+Solve: The curve of intersection must be a circle of radius $4$ when projected onto the $xy$-plane. Therefore, $x \left( t \right) = 2 cos \left( t \right)$ and $y \left( t \right) = 2 sin \left( t \right)$, where $0 \leq t \leq \pi$. $z = x^2$, so $z = 4 cos \left( t \right) ^2$.
+
+English: The curve of intersection is given by $\vec{r} \left( t \right) = \langle 2 cos \left( t \right), 2 sin \left( t \right), 4 cos \left( t \right) ^2 \rangle$.\\
+
+Now that we have the curve of intersection, let's graph it in Mathematica and see if it matches our previous graph.
+
+%----------------------------------------------------------------------------------------
+%	Before Next Time
+%----------------------------------------------------------------------------------------
+
+\section{Before Next Time}
+
+%------------------------------------------------
+\subsection{Today}
+
+Webwork: Lesson 4 Problems 1 - 7
+
+%------------------------------------------------
+\subsection{T Day}
+
+Reading/Notes: Section 13.2
+
+Webwork: Lesson 4 Problems 8 - 11
+
+Stewart: Section 13.1 Problems 21-26, 46, 47
+
+Mathematica: Stewart Section 12.6 Problem 33, Stewart Section 13.1 Problem 32
+
+%------------------------------------------------
+\subsection{This Weekend}
+
+Review: Section 13.1/12.6 Page 830
+
+\end{document}

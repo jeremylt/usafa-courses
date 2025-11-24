@@ -1,0 +1,372 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\usepackage{multicol} % Use multiple columns on a page
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Project Part 1 \\ % The section title
+\textsc{Solution}\\ %add your name!!
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{RSA Cryptosystem and Chinese Remainder Theorem Background} % Note: This command starts a new section
+
+\subsection{References}
+
+Fill in detailed documentation here
+
+\subsection{RSA Cryptosystem}
+
+The RSA cryptosystem is one of the most widely used public key cryptosystems. It is named after its three inventors, Ron Rivest, Adi Shamir, and Leonard Adleman. This project will walk you through the basic mathematics underlying this cryptosystem.\\
+
+Someone wishes to securely send to us a numerical message, $M$, by converting it to codetext, $C$. We can use a pair of ``large'' prime numbers $p$ and $q$ to create a pair of keys for secure transmission of this message. The first key will be shared publicly so that anyone can encrypt a message sent to us. The second key will be kept private so that only we can decrypt the message sent to us.\\
+
+Here is how we implement RSA:
+
+\begin{enumerate}
+
+\item Pick the ``large'' primes $p$ and $q$
+
+\item Calculate the integer $n = p \cdot q$
+
+\item Pick an encryption exponent $e$ such that $1 < e < n$, $gcd \left( e, p - 1 \right) = 1$, and $gcd \left( e, q - 1 \right) = 1$
+
+\item Calculate a decryption exponent $d$ such that $e \cdot d \equiv_{\left(p - 1 \right)\left( q - 1 \right)} 1$
+
+\item $\left( n, e \right)$ is our public key, which we share with others
+
+\item $\left( p, q, d \right)$ is our private key, which we keep secret
+
+\item People encrypt messages to us in codetext by calculating $C \equiv_n M^e$
+
+\begin{enumerate}
+
+\item Letters are encrypted in pairs
+
+\item ``AZ'' becomes $M = 0126$
+
+\end{enumerate}
+
+\item We decrypt codetext by calculating $M \equiv_n C^d$
+
+\end{enumerate}
+
+\subsection{Chinese Remainder Theorem}
+
+The Chinese Remainder Theorem lets us solve a system of equations in modular arithmetic. We will use a simplified version of the Chinese Remainder Theorem in this exercise:\\
+
+Let $p, q$ be primes, and let $a, b$ be integers such that $0 \leq a < p$ and $0 \leq b < q$. Then there exists an integer $x$ such that $x \equiv_p a$ and $x \equiv_q b$.
+
+\subsection{Given Theorems and Definitions}
+
+You will need the following theorems and definitions to prove the statements in this project.\\
+
+\newtheorem*{CONG}{Definition 1}
+
+\begin{CONG}
+Let $x, m, n$ be integers such that $x \equiv_m n$ and $0 \leq n < m$. Then $x = k \cdot m + n$, where $k$ is an integer.
+\end{CONG}
+
+\vspace{5mm}
+
+\newtheorem*{INV}{Definition 2}
+
+\begin{INV}
+Let $p$ be a prime and let $a$ be a integer such that $0 \leq a < p$. Then there exists an integer $b$, where $0 \leq b < p$ such that $a b \equiv_p 1$. That is to say, $a$ has an inverse $mod$ $p$.
+\end{INV}
+
+\vspace{5mm}
+
+\newtheorem*{FLT}{Fermat's Little Theorem}
+
+\begin{FLT}
+Let $p$ be a prime, and let $a$ be an integer such that $0 \leq a < p$. Then $a^{p - 1} \equiv_p 1$.
+\end{FLT}
+
+\vspace{5mm}
+
+\newtheorem*{DIV}{Theorem 1}
+
+\begin{DIV}
+Let $p$ and $q$ be primes and let $a$ be an integer. If $a$ is a multiple of $p$ and $a$ is a multiple of $q$, then $a$ is a multiple of $p q$.
+\end{DIV}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Person 1 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 1 - RSA Encryption}
+\horrule{0.5pt} \\
+
+Modular Arithmetic: % This will get you warmed up on modular arithmetic and give you some hints on how to solve the third proof
+
+\begin{multicols}{3}
+
+\begin{enumerate}
+
+\item $2^0 \equiv_3 0$
+
+\item $2^1 \equiv_3 2$
+
+\item $2^2 \equiv_3 1$
+
+\end{enumerate}
+
+\columnbreak
+
+\begin{enumerate}
+
+\item $2^0 \equiv_5 0$
+
+\item $2^1 \equiv_5 2$
+
+\item $2^2 \equiv_5 4$
+
+\item $2^3 \equiv_5 3$
+
+\item $2^4 \equiv_5 1$
+
+\end{enumerate}
+
+\columnbreak
+
+\begin{enumerate}
+
+\item $2^{2 \cdot 4} \equiv_3 1$
+
+\item $2^{2 \cdot 4} - 1 \equiv_3 0$
+
+\item $2^{2 \cdot 4} - 1 \equiv_5 0$
+
+\item $2^{2 \cdot 4} - 1 \equiv_{15} 0$
+
+\end{enumerate}
+
+~\\ % This is just here for aesthetics
+
+\end{multicols}
+
+Proofs: % Here are a few proofs
+
+\begin{enumerate}
+
+\item Clam: Let $p$ be a prime and let $a$ be an integer such that $0 \leq a < p$. Then $a^p \equiv_p a$. [Hint: Fermat's Little Theorem]\\
+
+Proof: Let $p$ be a prime and let $a$ be an integer such that $0 \leq a < p$. Then $a^p \equiv_p a$. We will prove this directly. We know from Fermat's Little Theorem that $a^{p - 1} \equiv_p 1$. Multiplying each side by $a$, we see that $a^p \equiv_p a$. If $p$ is a prime and $a$ is an integer such that $0 \leq a < p$, then $a^p \equiv_p a$. $\blacksquare$
+
+\item Clam: Let $p, q$ be primes and let $a$ be an integer such that $0 \leq a < p < q$. Then $a ^{\left( p - 1 \right) \left( q - 1 \right)} \equiv_{p q} 1$. [Hint: Definition 1 and Theorem 1]\\
+
+Proof: Let $p, q$ be primes and let $a$ be an integer such that $0 \leq a < p < q$. Then $a ^{\left( p - 1 \right) \left( q - 1 \right)} \equiv_{p q} 1$. We will prove this directly.\\
+
+We know from Fermat's Little Theorem that $a^{p - 1} \equiv_p 1$, so it must also be the case that $a^{\left( p - 1 \right) \left( q - 1 \right)} \equiv_p 1^{q - 1} \equiv_p 1$. Similarly, $a^{\left( p - 1 \right) \left( q - 1 \right)} \equiv_q 1$. From Definition 1, we can now say that $a^{\left( p - 1 \right) \left( q - 1 \right)} = p j + 1$ and $a^{\left( p - 1 \right) \left( q - 1 \right)} = q k + 1$, where $j$ and $k$ are integers. Simplifying, we see that $a^{\left( p - 1 \right) \left( q - 1 \right)} - 1 = p j = q k$. Thus, $a^{\left( p - 1 \right) \left( q - 1 \right)}$ is a multiple of $p$ and $q$.\\
+
+Therefore, by Theorem 1, $a^{\left( p - 1 \right) \left( q - 1 \right)}$ is a multiple of $p q$ or $a^{\left( p - 1 \right) \left( q - 1 \right)} = p q l$, where $l$ is an integer. Applying Definition 1, we see that $a^{\left( p - 1 \right) \left( q - 1 \right)} - 1 \equiv_{p q} 0$ or $a^{\left( p - 1 \right) \left( q - 1 \right)} \equiv_{p q} 1$. If $p, q$ are primes and $a$ is an integer such that $0 \leq a < p < q$, then $a ^{\left( p - 1 \right) \left( q - 1 \right)} \equiv_{p q} 1$. $\blacksquare$
+
+\item Clam: Let $M, e, d,$ and $n$ be the variables discussed in the explanation of the RSA cryptosystem. Then $\left( M^e \right)^d \equiv_n M$. [Hint: Use Proof 2]\\
+
+Proof: Let $M, e, d,$ and $n$ be the variables discussed in the explanation of the RSA cryptosystem. Then $\left( M^e \right)^d \equiv_n M$. We will prove this directly. We know that $n = p q$ and $e d \equiv_{\left( p - 1 \right) \left( q - 1 \right)} 1$. By Definition 1, $e d = \left( p - 1 \right) \left( q - 1 \right) k + 1$ for some integer $k$. Simplifying, $\left( M^e \right)^d \equiv_{p q} M^{\left( p - 1 \right) \left( q - 1 \right) k + 1}$ or $\left( M^e \right)^d \equiv_{p q} \left( M^{\left( p - 1 \right) \left( q - 1 \right)} \right)^k \cdot M$. Applying Proof 2, we see that $\left( M^e \right)^d \equiv_{p q} \left( 1 \right)^k \cdot M$ or $\left( M^e \right)^d \equiv_{p q} M$. Thus, if $M, e, d,$ and $n$ are the variables discussed in the explanation of the RSA cryptosystem, then $\left( M^e \right)^d \equiv_n M$. $\blacksquare$
+
+\end{enumerate}
+
+Exercise:\\ % Practice time
+
+Encrypt the message ``ATTACK AT DAWN'' using the public key $\left( n = 125,590,273,  e = 7 \right)$.\\
+
+\begin{tabular}{c|c|c}
+
+Pair of Letters & Numerical Value & $M^e$\\
+
+\hline
+
+AT & $0120$ & $114221617$ \\
+
+TA & $2001$ & $15569347$ \\
+
+CK & $0311$ & $43143276$ \\
+
+AT & $0120$ & $114221617$ \\
+
+DA & $0401$ & $92995906$ \\
+
+WN & $2314$ & $71779350$
+
+\end{tabular}\\
+
+Codetext: ``$114221617, 15569347, 43143276, 114221617, 92995906, 71779350$''
+
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Person 2 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 2 - Chinese Remainder Theorem}
+\horrule{0.5pt} \\
+
+Modular Arithmetic: % This will get you warmed up on modular arithmetic and give you some hints on how to solve the proofs
+
+\begin{multicols}{3}
+
+\begin{enumerate}
+
+\item $3 \cdot k \equiv_3 0$
+
+\item $5 \cdot 2 \equiv_3 1$
+
+\item $5 \cdot k \equiv_5 0$
+
+\item $3 \cdot 2 \equiv_5 1$
+
+\end{enumerate}
+
+\columnbreak
+
+\begin{enumerate}
+
+\item $1 \equiv_3 1$
+
+\item $1 + 3 \equiv_3 1$
+
+\item $1 + 4 \cdot 3 \equiv_3 1$
+
+\item $1 \cdot 5 \cdot 2 + 4 \cdot 3 \cdot 2 \equiv_3 1$
+
+\end{enumerate}
+
+\columnbreak
+
+\begin{enumerate}
+
+\item $4 \equiv_5 4$
+
+\item $5 + 4 \equiv_5 4$
+
+\item $1 \cdot 5 + 4 \equiv_5 4$
+
+\item $1 \cdot 5 \cdot 2 + 4 \cdot 3 \cdot 2 \equiv_5 4$
+
+\end{enumerate}
+
+\end{multicols}
+
+Proofs: % Here are a few proofs
+
+\begin{enumerate}
+
+\item Claim: Let $p, q$ be primes, and let $a, b$ be integers such that $0 \leq a < p$ and $0 \leq b < q$. Then there exists an integer $x$ such that $x \equiv_p a$ and $x \equiv_q b$. [Hint: follow the pattern of the modular arithmetic above]\\
+
+Proof: Let $p, q$ be primes, and let $a, b$ be integers such that $0 \leq a < p$ and $0 \leq b < q$. Then there exists an integer $x$ such that $x \equiv_p a$ and $x \equiv_q b$. Let $x = a \cdot q^{p - 1} + b \cdot p^{q - 1}$. Applying modular arithmetic, we see that $x = a \cdot q^{p - 1} + b \cdot p^{q - 1} \equiv_p a \cdot q^{p - 1}$, and applying Fermat's Little Theorem, we see that $x = a \cdot q^{p - 1} + b \cdot p^{q - 1} \equiv_p a \cdot 1 \equiv_p a$. Thus $x \equiv_p a$. Similarly, $x \equiv_q b$. Thus, if $p, q$ are primes and  $a, b$ are integers such that $0 \leq a < p$ and $0 \leq b < q$, then there exists an integer $x$ such that $x \equiv_p a$ and $x \equiv_q b$. $\blacksquare$
+
+\item An Efficient Algorithm: This can be more efficiently solved with $x = a + p ^ {q - 1} \left( b - a \right)$. Prove this value of $x$ also satisfies $x \equiv_p a$ and $x \equiv_q b$. [Hint: Fermat's Little Theorem]\\
+
+Proof: Let $p, q$ be primes, and let $a, b$ be integers such that $0 \leq a < p$ and $0 \leq b < q$. Then there exists an integer $x$ such that $x \equiv_p a$ and $x \equiv_q b$. Let $x = a + p ^ q \left( b - a \right)$. Applying modular arithmetic, we see that $x = a + p ^ {q - 1} \left( b - a \right) \equiv_p a$. Thus $x \equiv_p a$. By Fermat's Little Theorem, $x = a + p^{q - 1} \left( b - a \right) \equiv_q a + 1 \left( b - a \right)$. Thus, $x \equiv_q b$. Thus, if $p, q$ are primes and  $a, b$ are integers such that $0 \leq a < p$ and $0 \leq b < q$, then there exists an integer $x$ such that $x \equiv_p a$ and $x \equiv_q b$. $\blacksquare$
+
+\end{enumerate}
+
+Exercise:\\ % Practice time
+
+Find solutions to the following systems of equations:
+
+\begin{enumerate}
+
+\item $x \equiv_5 4, x \equiv_7 6, x = 4 \cdot 7^4 + 6 \cdot 5^6 = 103354 \equiv_{35} 34$
+
+\item $x \equiv_7 3, x \equiv_{11} 8, x = 3 \cdot 11^6 + 8 \cdot 7^{10} = 2265116675 \equiv_{77} 52$
+
+\item $x \equiv_5 2, x \equiv_{11} 5, x = 2 \cdot 11^4 + 5 \cdot 5^{10} = 48857407 \equiv_{55} 27$
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Joint Work
+%----------------------------------------------------------------------------------------
+
+\section{Joint - Efficient Decryption}
+\horrule{0.5pt} \\
+
+You will need to work together in order to accomplish this final component of the project, efficient decryption.\\
+
+The Chinese Remainder Theorem can be used for efficient decryption because if $x \equiv_p C^d$ and $x \equiv_q C^d$, then $x \equiv_{p q} C^d$. (It is worth pondering why this is the case.) It is significantly easier to calculate modular exponentiation with smaller moduli.\\
+
+Decrypt the message ``$30201049,53701258,71497305,7670333,46659718$'' given the private key $\left( p = 5,021, q = 25,013, d = 107,623,063 \right)$.\\
+
+\begin{tabular}{c|c|c}
+
+Numbers & $a + p^{q-1} \left( b - a \right)$ & Letters\\
+
+\hline
+
+$30201049$ & $805 + 5021 \left( 805 - 805 \right) = 805$ & HE \\
+
+$53701258$ & $1212 + 5021 \left( 1212 - 1212 \right) = 1212$ & LL \\
+
+$71497305$ & $1523 + 1523 \left( 1523 - 1523 \right) = 1523$ & OW \\
+ 
+$7670333$ & $1518 + 1518 \left( 1518 - 1518 \right) = 1518$  & OR \\
+ 
+$46659718$ & $1204 + 1204 \left( 1204 - 1204 \right) = 1204$ & LD
+
+\end{tabular}\\
+
+Message: ``HELLO WORLD''
+
+\end{document}

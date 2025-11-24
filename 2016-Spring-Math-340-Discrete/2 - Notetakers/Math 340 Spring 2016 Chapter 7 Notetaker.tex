@@ -1,0 +1,323 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{multirow}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Chapter 7 - Graphs and Trees \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+In this chapter we will focus on Graph Theory.
+
+%----------------------------------------------------------------------------------------
+%	Section 7.1
+%----------------------------------------------------------------------------------------
+
+\section{Section 7.1 - Graph Theory}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Graph - 
+
+\item Vertices - 
+
+\item Edges - 
+
+\item Loop - 
+
+\item Multiple Edges - 
+
+\item Adjacent Nodes - 
+
+\item Walk - 
+
+\begin{enumerate}
+
+\item Closed - 
+
+\item Length - 
+
+\item Trivial Walk - 
+
+\end{enumerate}
+
+\item Trail - 
+
+\item Path - 
+
+\item Circuit - 
+
+\item Trivial Circuit - 
+
+\item Eulerian - 
+
+\item Cycle - 
+
+\item Simple Graph - 
+
+\item Directed Graph - 
+
+\item Incident - 
+
+\item Degree - 
+
+\item Connected - 
+
+\item Subgraph - 
+
+\item Connected Component - 
+
+\item Eulerian Graph - 
+
+\end{enumerate}
+
+This is a very large number of definitions. Today we will focus on fleshing out all of these definitions. Grab a friend, a portion of board-space, and a few definitions. Write the definitions of these terms and draw a graph to illuminate your definition.
+
+\section{Section 7.2 - Proofs About Graphs and Trees}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Tree - 
+
+\item Leaves - 
+
+\item Spanning Tree - 
+
+\item Weighted Graph - 
+
+\item Minimal Spanning Tree - 
+
+\end{enumerate}
+
+Today we will focus on graph theory proofs. I encourage you to look at the proofs in the book. I will do an example proof by contrapositive (remember those?) and then you will do a proof by induction.\\
+
+Proof: For every connected graph $G$ with at least one edge, if $G$ has no cycles, then $G$ has at least one vertex of degree $1$. We will prove this by contrapositive. The contrapositive of this statement is: If every vertex of $G$ has degree at least $2$, then $G$ has a cycle.\\
+
+Let $n$ be the number of vertices in $G$, and choose $v_0$ to be any vertex in $G$. We will choose vertices to build a walk. Since $v_0$ has degree of at least $2$, we can choose vertex $v_1$ to be the other endpoint of an edge incident with $v_0$. Since $v_1$ has degree of at least $2$ and we have already used the edge $\left[ v_0, v_1 \right]$, we can choose vertex $v_2$ to be the second endpoint of a different edge incident with $v_1$. We can continue in this fashion until vertex $v_n$ is chosen. The is walk uses $n + 1$ vertices, but $G$ only has $n$ vertices, so by the pigeonhole principle there must be a value $j$ such that $v_i = v_j$ for some $i < j$. This means that there is a cycle in $G$.\
+
+Therefore, the contrapositive and the original statement is true. For every connected graph $G$ with at least one edge, if $G$ has no cycles, then $G$ has at least one vertex of degree $1$. $\blacksquare$\\
+
+Now try these proofs by induction:\\
+
+Claim: For every tree $G$ with at least one edge, $G$ has at least two leaves.\\
+
+Proof: \\
+
+Claim: If $T$ is a tree with $n$ edges, then $T$ has $n + 1$ vertices.\\
+
+Proof: 
+
+\section{Section 7.3 - Isomorphism and Planarity}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Isomorphic - 
+
+\item Planar - 
+
+\item Embedding - 
+
+\item Bipartite - 
+
+\item Complete Graph - 
+
+\item Complete Bipartite Graph - 
+
+\end{enumerate}
+
+How can we verify that two graphs are the same?  Consider the following three graphs:\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {1};
+  \node[main node] (2) [right of=1] {2};
+  \node[main node] (3) [above of=2] {3};
+  \node[main node] (4) [right of=3] {4};
+  \node[main node] (5) [right of=2] {5};
+  \node[main node] (6) [right of=5] {6};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    (2) edge (3)
+        edge (5)
+    (3) edge (4)
+    (4) edge (5)
+    (5) edge (6);
+\end{tikzpicture}\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {a};
+  \node[main node] (2) [right of=1] {b};
+  \node[main node] (3) [above of=2] {e};
+  \node[main node] (4) [right of=3] {d};
+  \node[main node] (5) [right of=2] {c};
+  \node[main node] (6) [right of=4] {f};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    (2) edge (3)
+        edge (5)
+    (3) edge (4)
+    (4) edge (5)
+    (4) edge (6);
+\end{tikzpicture}\\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+
+  \node[main node] (1) {u};
+  \node[main node] (2) [right of=1] {v};
+  \node[main node] (3) [above of=2] {y};
+  \node[main node] (4) [right of=3] {x};
+  \node[main node] (5) [right of=2] {w};
+  \node[main node] (6) [left of=3] {z};
+
+  \path[every node/.style={font=\sffamily\small}]
+    (1) edge (2)
+    (2) edge (3)
+        edge (5)
+    (3) edge (4)
+    (3) edge (6)
+    (4) edge (5);
+\end{tikzpicture}\\
+
+Which two of these graphs are the same? Which are different? How can we tell?\\
+
+Given three houses, can you connect water, electricity, and gas to all three houses without one service's utilities crossing over or under the others? In other words, is the graph $K_{3, 3}$ planar?\\
+
+What about $K_4$? $K_5$?
+
+\section{Section 7.6 - Binary Trees}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Binary Tree - 
+
+\item Level - 
+
+\item Height - 
+
+\item Binary Search Tree - 
+
+\end{enumerate}
+
+Consider the list $8, 9, 4, 5, 7, 2, 1, 3, 0, 10, 6$. Put these entries in a binary search tree in the order that they are presented here.\\
+
+List the elements of the binary search tree from a preorder, postorder, and inorder traversal.\\
+
+Create binary trees representing the following expressions:\\
+
+$4 + \left( 2 \cdot 3 \right)$
+
+$\left( 4 + 2 \right) \cdot 3$\\
+
+List the elements of the binary tree from a preorder, postorder, and inorder traversal.\\
+
+And now it's time for some tree proofs:\\
+
+Claim: For all $n \geq 1$, any nonempty binary tree of height $n$ has no more than $2^{n - 1}$ leaves.\\
+
+Proof: \\
+
+Claim: If a list of $n$ distinct numbers is stored in a binary search tree $T$, then the height of $T$ is at least $\lfloor \log_2 n \rfloor + 1$.\\
+
+Proof: 
+
+\section{Section 7.7 - Hamiltonian Cycles and the TSP}
+
+Definitions:
+
+\begin{enumerate}
+
+\item Path - 
+
+\item Cycle - 
+
+\item Hamiltonian Cycle - 
+
+\item Hamiltonian Graph - 
+
+\end{enumerate}
+
+Interestingly, there is no simple result that tells us if a graph is Hamiltonian, unlike with Eulerian graphs.\\
+
+With these definitions, we will investigate a Traveling Salesperson Problem with some live data.
+
+\end{document}

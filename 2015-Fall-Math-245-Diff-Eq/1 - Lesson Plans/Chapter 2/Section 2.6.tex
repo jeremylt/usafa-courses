@@ -1,0 +1,163 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Short Sectioned Assignment
+% LaTeX Template
+% Version 1.0 \left( 5/5/12 \right)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker \left( http://www.howtotex.com \right)
+%
+% License:
+% CC BY-NC-SA 3.0 \left( http://creativecommons.org/licenses/by-nc-sa/3.0/ \right)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{fancyhdr} % Custom headers and footers
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{figure}{section} % Number figures within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+\numberwithin{table}{section} % Number tables within sections \left( i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4 \right)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 245} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\huge Section 2.6 - A Numerical Method \\ % The section title
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Objectives
+%----------------------------------------------------------------------------------------
+
+\section{Objectives}
+
+\begin{enumerate}
+
+\item Explain the idea behind Euler's method in words
+
+\item Understand the difference between a numerical solution and an analytic solution, to include the concept of error
+
+\item Implement Euler's method for an IVP (a) by calculating one or two steps by hand or with a calculator or (b) using MATLAB
+
+\item Understand the advantages and disadvantages of Euler's method, to include its accuracy
+
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%	Warm Up Problems
+%----------------------------------------------------------------------------------------
+
+\section{Warm Up Problem}
+
+Given: $y \frac{dx}{dy} - x = 2 y^2$ and $x \left( 1 \right) = 5$\\
+
+Want: Fully describe this DE by order, type, linearity, homogeneity, and autonomy. For what intervals to unique solutions exist? Solve the IVP. What interval does this solution exist upon?\\
+
+Solve:\\
+
+First order, linear, nonhomogeneous, nonautonomous ODE
+
+Intervals for which unique solutions exist - $\left( - \infty, 0 \right)$ and $\left( 0, \infty \right)$
+
+First, standard form: $\frac{dx}{dy} - \frac{1}{y}x = 2 y$
+
+Complimentary Solution: $x_c \left( y \right) = A_0 e^{-\int - \frac{1}{y} dx} = A_0 y$
+
+Particular Solution: Integrating factor - $\frac{1}{y}$
+
+$x_p = u \left( y \right) y = \left( \int 2 y \frac{1}{y} dy \right) y = 2 y^2$
+
+$x \left( y \right) = x_c + x_p = A_0 y + 2 y^2$
+
+IVP: $x \left( 1 \right) = A_0 + 2 = 5$ so $A_0 = 3$
+
+Solution: $x \left( y \right) = 2 y^2 + 3 y$ on $\left( 0, \infty \right)$
+
+%----------------------------------------------------------------------------------------
+%	New Stuff
+%----------------------------------------------------------------------------------------
+
+\section{Euler's Method}
+
+Do you remember drawing solution curves on direction fields? How did we do that?\\
+
+We followed the slope at each point until we were close enough to another slope to change direction.\\
+
+Euler's method is doing this numerically rather than graphically.\\
+
+Euler's method creates a series of tangent lines to approximate the solution curve. What are the one and two term Taylor Polynomials expanded upon $x_0$?\\
+
+$y \left( x \right) \approx y_0 + y' \left( x_0 \right) \frac{x - x_0}{1}$\\
+
+$y \left( x \right) \approx y_0 + y' \left( x_0 \right) \frac{h}{1} + y'' \left( x_0 \right) \frac{\left( x - x_0 \right) ^2}{2}$\\
+
+Converting this to `step' notation:\\
+
+$y_n = y_{n - 1} + y' \left( x_{n - 1}, y_{n - 1} \right) h$\\
+
+What kind of error do we get each step? Overall?\\
+
+Local: $O \left( h^2 \right)$, Global: $O \left( h \right)$\\
+
+Let's try this by hand and by MATLAB:\\
+
+Given: $y' = cos \left( x y \right)$ and $y \left( 1 \right) = 1$\\
+
+Want: Estimate $y \left( 2 \right)$ with two steps of Euler's method\\
+
+Solve:\\
+
+$y_0 = 1$, $x_0 = 1$, and $h = 0.5$
+
+$x_1 = 1.5$
+
+$y_1 = y_0 + y' \left( x_0, y_0 \right) h = 1 + cos \left( 1 \right) 0.5$
+
+$x_2 = 2.0$
+
+$y_2 = y_1 + y' \left( x_1, y_1 \right) h = 1 + cos \left( 1 \right) 0.5 + cos \left( 1.5, 1 + cos \left( 1 \right) 0.5 \right) 0.5$
+
+\end{document}

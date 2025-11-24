@@ -1,0 +1,290 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[paper=letter, fontsize=12pt]{scrartcl} % Letter paper and 12pt font size
+
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath,amsfonts,amsthm,amssymb,amsthm} % Math packages
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\normalfont\scshape} % Make all sections the default font and small caps
+
+\usepackage{graphicx} % Pictures
+
+\usepackage{fancyhdr} % Custom headers and footers
+\usepackage{multicol} % Use multiple columns on a page
+\pagestyle{fancyplain} % Makes all pages in the document conform to the custom headers and footers
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[C]{} % Empty center footer
+\fancyfoot[R]{\thepage} % Page numbering for right footer
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{13.6pt} % Customize the height of the header
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\usepackage[
+top    = 2.50cm,
+bottom = 3.00cm,
+left   = 3.00cm,
+right  = 3.00cm]{geometry}
+
+%----------------------------------------------------------------------------------------
+%	Title
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\title{	
+\normalfont \normalsize 
+\textsc{Math 340} \\ [18pt] % Class name
+\horrule{0.5pt} \\[0.4cm] % Thin top horizontal rule
+\large Project Part 2 \\ % The section title
+\textsc{Person 1 - Name 1 here}\\ %add your name!!
+\textsc{Person 2 - Name 2 here}\\ %add your name!!
+\textsc{Person 3 - Name 3 here}\\ %add your name!!
+\textsc{\today}
+\horrule{2pt} \\[0.5cm] % Thick bottom horizontal rule
+}
+\date{\vspace{-10ex}}
+
+\begin{document}
+
+\maketitle % Print the title
+
+%----------------------------------------------------------------------------------------
+%	Body
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	Assignment Information
+%----------------------------------------------------------------------------------------
+
+\section{Set Theory and Relational Databases} % Note: This command starts a new section
+
+\subsection{References}
+
+Fill in detailed documentation here
+
+\subsection{Relational Databases}
+
+Relational Databases are built upon sets and relations. Records (tuples) are organized in tables (sets). Keys (specific elements of the tuples) are used to uniquely identify records. There is a function from the set of keys to the set of records. Keys also establish relationships (relations) between different tables of records (sets of tuples). These relationships (relations) can be one-to-one (functions), one-to-many (relations), or many-to-many (also relations).\\
+
+To emphasize the connection between relational databases and sets and relations, consider the fact that the records actually represent relations between different sets of attributes. Bob Smith's record relates `Bob' from the set of all first names and `Smith' from the set of all last names. Relational databases built upon sets and relations.\\
+
+In order to simplify our databases and make them easier to work with, we will follow a few simple rules. As a caveat, the relational database we will build will be rather simplistic and will emphasize the set theory used in relational databases.
+
+\begin{enumerate}
+
+\item All records will have only one item from each attribute set. For example, if we were recording names and phone numbers in records of the form (First Name, Last Name, Phone Number), we could have (Bob, Smith, $123-456-7890$) would be a permissible record, but (Bob, Smith, $123-456-7890$ $123-456-7899$) would not.
+
+\item Keys must be unique identifiers for a record. No two records are allowed to have the same key. For example, if we have records of the form (First Name, Last Name), we can't use First Name as the key if our set of records contains (Bob, Smith) and (Bob, Johnson).
+
+\item All records will have the key listed first. For example, if our records contained names and social security numbers and we were using social security number as the primary key, then we would generate records with the form (SSAN, First Name, Last Name).
+
+\end{enumerate}
+
+\subsection{Notation}
+
+We will use the following notation in this project:
+
+\begin{enumerate}
+
+\item $R$ - A set of records (tuples)
+
+\item $r \left[ n \right]$ - The $n$th entry in the record $r$
+
+\item $K$ - A set of key values for a record
+
+\item $S$ - A set of non-key values for a record
+
+\item $F$ - A function between two sets
+
+\item $M$ - A relation between sets that is not a function
+
+\end{enumerate}
+
+\newpage % Note: This is a page break
+
+%----------------------------------------------------------------------------------------
+%	Person 1 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 1 - One-to-One Relationships}
+\horrule{0.5pt} \\
+
+Proofs:
+
+\begin{enumerate}
+
+\item Let $F$ be the relation that maps elements from $K$, the set of keys in use, to $R$, the set of all possible records. Prove that $F : K \rightarrow R$ is a function.
+
+\item Consider the functions $F_1 : K \rightarrow R_1$  and $F_2 : K \rightarrow R_2$. Prove that $F_3 = \lbrace \left( k, r_1, r_2 \right) \in K \times R_1 \times R_2 \vert \left( k, r_1 \right) \in F_1 $ and $ \left( k, r_2 \right) \in F_2 \rbrace$ is a function.
+
+\item Consider the relation $M = \lbrace \left( r_1, r_2 \right) \in \left( K \times S_1 \times S_2 \right) \times \left( K \times S_1 \times S_2 \right) \vert r_1 \left[ 1 \right] = r_2 \left[ 1 \right] \rbrace$. Determine and prove what type of relation $M$ forms on $\left( K \times S_1 \times S_2 \right)$.
+
+\end{enumerate} 
+
+Application:
+
+\begin{enumerate}
+
+\item What does the second proof tell us in terms of records and keys? Provide an example in which this might be helpful.
+
+\item What does the third proof tell us about organizing a set of records?
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Person 2 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 2 - One-to-Many Relationships}
+\horrule{0.5pt} \\
+
+Proofs:
+
+\begin{enumerate}
+
+\item Consider the functions $F_1 : K \rightarrow R_1$ where $R_1 \subseteq K \times S$ and $F_2 : S \rightarrow R_2$. Prove that $F_3 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F_1 $ and $ \left( s, r \right) \in F_2 \rbrace$ is a function.
+
+\item Consider the function $F : K \rightarrow R_1$ where $R_1 \subseteq K \times S$ and is onto (every element in $S$ is mapped to). Also consider the relation $M_1 = \lbrace \left( s, r \right) \in  S \times R_2 \vert s = r \left[ 1 \right] \rbrace$. $M_1$ is not a function, but every element in the domain, $S$, is related to at least one element in the codomain, $R_2$. Prove that $M_2 = \lbrace \left( k, r \right) \in K \times R_2 \vert \left( k, \left( k, s \right) \right) \in F $ and $ \left( s, r \right) \in M_1 \rbrace$ is not a function.
+
+\item Consider the relation $M = \lbrace \left( r_1, r_2 \right) \in \left( K \times \mathbb{N} \times S \right) \times \left( K \times \mathbb{N} \times S \right) \vert r_1 \left[ 1 \right] < r_2 \left[ 1 \right] \rbrace$. Determine and prove what type of order $M$ forms on $\left( K \times \mathbb{N} \times S \right)$.
+
+\end{enumerate}
+
+Application:
+
+\begin{enumerate}
+
+\item What does the first proof tell us in terms of records and keys?
+
+\item What does the second proof tell us in terms of records and keys?
+
+\item What does the third proof tell us about organizing a set of records?
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Person 3 Work
+%----------------------------------------------------------------------------------------
+
+\section{Person 3 - Expanding Databases}
+\horrule{0.5pt} \\
+
+Proofs:
+
+\begin{enumerate}
+
+\item Consider the functions $F_1 : K_1 \rightarrow R$ and $F_2 : K_2 \rightarrow R$, where $K_1 \cap K_2 = \lbrace \rbrace$. Prove that $F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function.
+
+\item Consider the functions $F_1 : K_1 \rightarrow R_1$ and $F_2 : K_2 \rightarrow R_2$, where $R_1, R_2 \subseteq R_3$ and $K_1 \cap K_2 = \lbrace \rbrace$. Prove that $F_3 = \lbrace \left( k, r \right) \in \left( K_1 \cup K_2 \right) \times R_3 \vert \left( k, r \right) \in F_1 $ or $ \left( k, r \right) \in F_2 \rbrace$ is a function.
+
+\item Consider the relation $M = \lbrace \left( r_1, r_2 \right) \in \left( \mathbb{N} \rightarrow R \right) \times \left( \mathbb{N} \rightarrow R \right) \vert r_1 \left[ 0 \right] \leq r_2 \left[ 0 \right] \rbrace$. Determine and prove what type of order $M$ forms on $\left( \mathbb{N} \rightarrow R \right)$.
+
+\end{enumerate}
+
+Application:
+
+\begin{enumerate}
+
+\item What does the first proof tell us in terms of records and keys?
+
+\item What does the second proof tell us in terms of records and keys?
+
+\item What does the third proof tell us about organizing a set of records?
+
+\end{enumerate}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	Joint Work
+%----------------------------------------------------------------------------------------
+
+\section{Joint - Example}
+\horrule{0.5pt} \\
+
+In the joint exercise we will make a database from the collection of data presented to you. We will go through a series of exercises that will build up the database, modify the database, and query the database.
+
+\begin{enumerate}
+
+\item Build the Database
+
+In these exercises we will build our database.
+
+\begin{enumerate}
+
+\item Consider the first set of data. Create a list of tuples that describe the records in our database. e.g. ([Key] Id Number: Integer, Last Name: String, First Name: String). You should have two tables for student data (confidential and public data), one table for professor data, and one table for class data. You may add additional information, such as unique ID number to establish a primary key.
+
+\item Make an Entity Relationship diagram that shows the relationships between our different data tables. See the sample below.
+
+\begin{centering}
+
+\includegraphics[scale=0.57]{ERDiagram.png}
+
+\end{centering}
+
+\item Fill in the data tables that form our database and list them. Use only the data from the first set of data.
+
+\end{enumerate}
+
+\item Sorting the Data
+
+In these exercises we will sort tables in our database. For these items, consider some of the exercises done in the individual parts.
+
+\begin{enumerate}
+
+\item Provide a relation that imposes a strict total order upon the set of professor data. Show the professor data sorted by that relation.
+
+\item Provide a relation that imposes a partial order upon the set of class data. Show the class data sorted by that relation.
+
+\item Provide a relation that imposes an equivalence relation upon the set of student data. Show the student data sorted by that relation.
+
+\end{enumerate}
+
+\item Query the Database
+
+In these exercises we will query our database. For these items, consider some of the exercises done in the individual parts.
+
+\begin{enumerate}
+
+\item Create a query that returns information from both student tables. That is, make a function from the set of keys for students to a set of tuples of your creation that returns the full student record.
+
+\item Create a query that returns student schedules. That is, make a relation from the set of keys for students to a set of tuples of your creation that returns full student schedules.
+
+\item Create a query that returns class roster. That is, make a relation from the set of keys for classes to a set of tuples of your creation that returns full class rosters.
+
+\item Create a query that returns professor schedules. That is, make a relation from the set of keys for professors to a set of tuples of your creation that returns full professor schedules.
+
+\item Provide a sample result from these four queries. That is, provide the full record for a single student, provide the full schedule for a single student, provide a full class roster for a single class, and provide the full schedule for a single professor.
+
+\end{enumerate}
+
+\item Modify the Database
+
+In these exercises we will modify our database to include additional student data.
+
+\begin{enumerate}
+
+\item Add the data from second set of data to the database. List any tables that were modified by the additional information.
+
+\item Provide a sample result for each of the three queries above that changes with the new data.
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
